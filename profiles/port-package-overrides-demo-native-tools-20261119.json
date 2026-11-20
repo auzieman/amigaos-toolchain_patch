@@ -390,6 +390,10 @@
     "openssl": {
       "spec": "profiles/sbuild/openssl-quilt.json",
       "purpose": "Detect unsupported register-clearing mitigation with the actual bootstrap target compiler; record limitation"
+    },
+    "uchardet": {
+      "binary_nmu": 2,
+      "binary_nmu_reason": "Frozen native libuchardet0 is 0.0.8-1+b2; groff's build root needs same-version Multi-Arch:same coinstallation (dose, recondition-20261120-001). Standard binary rebuild only, no source/ABI change."
     }
   }
 }
