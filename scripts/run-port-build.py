@@ -9,7 +9,8 @@ import hashlib
 import json
 import subprocess
 import time
-from debian.deb822 import Dsc
+from debian.deb822 import Dsc, Packages
+from cross_build_roles import indep_cross_installable, reduce_dependencies
 from pathlib import Path
 from patch_series_preflight import validate_patch_series
 from compiler_input_preflight import validate_compiler_inputs
@@ -267,9 +268,24 @@ try:
         receipt = a.base / prepared[name]['receipt']
         record = json.loads(receipt.read_text())
         with (receipt.parent / record['prepared_source']['path']).open() as stream:
-            return 'arch=all' in str(Dsc(stream).get('Package-List', ''))
-    split_indep = [n for n in plan['packages'] if n not in plan.get('indep_packages', []) and split_indep_source(n)]
+            source = Dsc(stream)
+        if 'arch=all' not in str(source.get('Package-List', '')):
+            return False
+        # Split only when Build-Depends-Indep cannot be met by the cross build; otherwise
+        # one cross build produces both halves and needs no native copy of its libraries.
+        if not source.get('Build-Depends-Indep'):
+            return 'full'
+        reduced = reduce_dependencies(source['Build-Depends-Indep'], registry.get(name, {}).get('build_profiles', 'cross,nocheck'))
+        blocking = indep_cross_installable(reduced, native_records)
+        r.setdefault('split_reasons', {})[name] = blocking
+        return 'split' if blocking else 'full'
+    with (a.native_audit / 'NativePackages').open() as stream:
+        native_records = [dict(x) for x in Packages.iter_paragraphs(stream)]
+    patched_kind = {n: split_indep_source(n) for n in plan['packages'] if n not in plan.get('indep_packages', [])}
+    split_indep = [n for n, kind in patched_kind.items() if kind == 'split']
+    full_build = [n for n, kind in patched_kind.items() if kind == 'full']
     r['split_indep_sources'] = split_indep
+    r['full_build_sources'] = full_build
     for stage, bootstrap in [('binary-rebuilds', False), ('base-libraries', True), ('data-packages', False), ('desktop-services', False)]:
         receipt_index = None  # Refresh once per stage, including newly completed builds.
         names = binary_rebuilds if stage=='binary-rebuilds' else (plan.get('bootstrap_packages', []) if bootstrap else plan['packages'])
@@ -300,6 +316,7 @@ try:
             run_prefix=prefix + '-' + stage, unit_prefix=prefix + '-' + stage + '-build')
         batch['build_mode'] = 'indep' if indep else 'cross'
         batch['arch_only'] = stage in ('binary-rebuilds', 'desktop-services')
+        batch['full_build_sources'] = full_build
         batch['prior_failures']=historical_failures + [x for x in r['fallout'] if x.get('input_fingerprint') and x.get('failure_category')!='archive-acquisition']
         batch_path = a.output / (stage + '-plan.json')
         batch_path.write_text(json.dumps(batch, indent=2) + '\n')

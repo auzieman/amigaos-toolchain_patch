@@ -58,3 +58,47 @@ def multiarch_index_risks(native_path, target_path):
     from debian.deb822 import Packages
     with open(native_path) as native, open(target_path) as target:
         return multiarch_version_risks(Packages.iter_paragraphs(native), Packages.iter_paragraphs(target))
+
+
+def reduce_dependencies(deps, profiles, host='powerpcspe', build='amd64'):
+    """Debian's own reduction of architecture and build-profile restrictions."""
+    return subprocess.check_output(['perl', '-e', REDUCE], text=True,
+        input=json.dumps({'deps': deps, 'profiles': [x for x in profiles.split(',') if x], 'host': host, 'build': build}))
+
+
+def indep_cross_installable(reduced, native_records, build='amd64'):
+    """Whether reduced Build-Depends-Indep can be installed in a cross build root.
+
+    A build tool qualifies when it is Multi-Arch: foreign, explicitly native, or an
+    Architecture: all package whose own dependencies all qualify one level down
+    (python3-sphinx fails: its python3 would resolve for the target). Returns the
+    clauses that do not qualify; empty means one cross build can produce both halves.
+    """
+    native = {}
+    for record in native_records:
+        if record.get('Architecture') in (build, 'all'):
+            native.setdefault(record['Package'], record)
+
+    def names(field):
+        for clause in filter(None, (c.strip() for c in field.split(','))):
+            yield clause, [re.match(r'[a-z0-9][a-z0-9+.-]*(?::[a-z0-9-]+)?', alt.strip()).group(0)
+                           for alt in clause.split('|')]
+
+    def foreign(name):
+        package, _, qualifier = name.partition(':')
+        record = native.get(package)
+        if qualifier in ('native', build):
+            return True
+        multi_arch = (record or {}).get('Multi-Arch')
+        return multi_arch == 'foreign' or (qualifier == 'any' and multi_arch == 'allowed')
+
+    def qualifies(name):
+        record = native.get(name.partition(':')[0])
+        if foreign(name):
+            return True
+        if record is None or record.get('Architecture') != 'all':
+            return False
+        return all(any(foreign(alt) or native.get(alt.partition(':')[0], {}).get('Architecture') == 'all'
+                       for alt in alts) for _, alts in names(record.get('Depends', '')))
+
+    return [clause for clause, alts in names(reduced) if not any(qualifies(alt) for alt in alts)]
