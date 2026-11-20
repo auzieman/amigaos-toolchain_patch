@@ -6,6 +6,10 @@ installed-state rewriting or manual target package installation is performed.
 """
 import argparse,hashlib,json,os,pwd,re,shutil,subprocess
 from pathlib import Path
+from debian.deb822 import Packages, Dsc
+from binary_package_completeness import package_set
+from prepared_source_reuse import verify_prepared
+from build_input_gate import starting_build_hook
 from apt_archive_cache import prepare as prepare_apt_cache, retain as retain_apt_cache, refresh as refresh_apt_cache, mapped_root_ids
 from native_archive_recovery import requests_for_failure
 from sbuild_local_repository import prepare as prepare_local_repository
@@ -60,8 +64,9 @@ try:
   assert sha(receipt)==item['sha256']
   record=json.loads(receipt.read_text());assert record['status']=='debian-packages-built-not-target-installed'
   assert bool(record.get('build_root_only'))==bool(item.get('build_root_only')), 'Bootstrap-only input requires explicit role'
+  assert bool(record.get('native_dependency_provider'))==bool(item.get('native_dependency_provider')), 'Native dependency provider requires explicit role'
   if record.get('build_root_only'):
-   assert set(item['packages']) <= {'tabor-spe-libgcc-s1','tabor-spe-libstdc++6','tabor-spe-libatomic1'}
+   assert set(item['packages']) <= {'tabor-spe-libgcc-s1','tabor-spe-libstdc++6','tabor-spe-libatomic1','tabor-spe-libatomic-dev'}
   found=set()
   for name,entry in record['packages'].items():
    if not name.endswith('.deb') or (item.get('files') and name not in item['files']):continue
@@ -71,7 +76,7 @@ try:
    src=receipt.parent/name;assert sha(src)==entry['sha256']
    assert subprocess.check_output(['dpkg-deb','-f',str(src),'Package'],text=True).strip()==package
    arch=subprocess.check_output(['dpkg-deb','-f',str(src),'Architecture'],text=True).strip()
-   assert arch=='powerpcspe' or (arch=='all' and item.get('allow_arch_all'))
+   assert arch=='powerpcspe' or (arch=='all' and item.get('allow_arch_all')) or (arch=='amd64' and item.get('native_dependency_provider'))
    assert not (extras/name).exists();shutil.copyfile(src,extras/name)
    found.add(package)
    r['extra_package_inputs'].append({'file':name,'sha256':entry['sha256'],'receipt_sha256':sha(receipt)})
@@ -97,7 +102,14 @@ try:
  root_tar=root_receipt.parent/'trixie-amd64.tar';assert sha(root_tar)==root_record['sha256']
  r['native_root_receipt_sha256']=sha(root_receipt);r['native_root_sha256']=sha(root_tar)
  dsc=sources/component['dsc']
- if spec.get('quilt_patch_series'):
+ reused_source=False
+ if spec.get('prepared_source_input') and not spec.get('prepare_only'):
+  dsc,prepared_record=verify_prepared(a.base,spec['prepared_source_input'],component,spec)
+  r['prepared_source_input']=spec['prepared_source_input']
+  for key in ('patched_source','source_version','upstream_debian_source_version'):
+   if key in prepared_record:r[key]=prepared_record[key]
+  reused_source=True;save()
+ if spec.get('quilt_patch_series') and not reused_source:
   series_spec=spec['quilt_patch_series'];series_path=a.project/series_spec['path']
   assert sha(series_path)==series_spec['sha256']
   series=json.loads(series_path.read_text());assert series['version']==component['version']
@@ -114,11 +126,11 @@ try:
    assert run(['quilt','push'],'quilt-patch-apply-'+str(index),env={**os.environ,'QUILT_PATCHES':'debian/patches','QUILT_PATCH_OPTS':'--fuzz=0'},cwd=tree)==0
   patched=sources/'patched-output';patched.mkdir()
   for entry in component['files']:
-   if '.orig.tar.' in entry['filename']:os.link(sources/entry['filename'],patched/entry['filename'])
+   if re.search(r'\.orig(?:-[a-zA-Z0-9+.-]+)?\.tar\.',entry['filename']):os.link(sources/entry['filename'],patched/entry['filename'])
   assert run(['dpkg-source','-b',tree],'source-package',env={**os.environ,'XZ_OPT':'-T1'},cwd=patched)==0
   dsc=patched/component['dsc'];assert dsc.exists()
   r['patched_source']={'dsc':str(dsc.relative_to(a.output)),'sha256':sha(dsc),'version':component['version'],'quilt_series':series_spec,'patches':series['patches'],'preserve_debian_version':True}
- if spec.get('source_patch'):
+ if spec.get('source_patch') and not reused_source:
   patch_spec=spec['source_patch'];patch=a.project/patch_spec['path'];assert sha(patch)==patch_spec['sha256']
   tree=sources/'patched-source'
   assert run(['dpkg-source','--no-check','-x',dsc,tree],'source-extract')==0
@@ -146,12 +158,14 @@ try:
   if preserve:
    destination=sources/'debian-patched-output';destination.mkdir()
    for item in component['files']:
-    if '.orig.tar.' in item['filename']:os.link(sources/item['filename'],destination/item['filename'])
+    if re.search(r'\.orig(?:-[a-zA-Z0-9+.-]+)?\.tar\.',item['filename']):os.link(sources/item['filename'],destination/item['filename'])
   assert run(['dpkg-source','-b',tree],'source-package',{**os.environ,'XZ_OPT':'-T1'},cwd=destination)==0
   candidates=list(destination.glob('*.dsc')) if preserve else [x for x in sources.glob('*.dsc') if x.name!=component['dsc']]
   assert len(candidates)==1;dsc=candidates[0]
   r['upstream_debian_source_version']=component['version'];r['source_version']=version
+  prior_quilt = {k: v for k, v in r.get('patched_source', {}).items() if k in ('quilt_series', 'patches')}
   r['patched_source']={'dsc':str(dsc.relative_to(a.output)),'sha256':sha(dsc),'patch_sha256':sha(patch),'version':version,'preserve_debian_version':preserve}
+  r['patched_source'].update(prior_quilt)
  if spec.get('prepare_only'):
   r.update(status='debian-source-prepared-not-built',prepared_source={'path':str(dsc.relative_to(a.output)),'sha256':sha(dsc)})
   raise SourcePreparationComplete()
@@ -181,6 +195,14 @@ try:
  core_packages=list(extras.glob('crossbuild-essential-powerpcspe_*.deb'))
  assert any(subprocess.check_output(['dpkg-deb','-f',str(package),'Version'],text=True).strip()==core_version for package in core_packages), 'Pinned cross-build core package missing from verified inputs'
  config.write_text("$crossbuild_core_depends = { powerpcspe => ['crossbuild-essential-powerpcspe:native (= "+core_version+")'] };\n1;\n")
+ jobs_count=int(spec.get('build_jobs',8))
+ assert 1<=jobs_count<=8
+ with config.open('a') as f:
+  f.write("$build_environment = { 'OMP_NUM_THREADS' => '"+str(jobs_count)+"' };\n1;\n")
+ if spec.get('qemu_cpu'):
+  assert spec['qemu_cpu']=='e500v2', 'Unsupported target CPU override'
+  with config.open('a') as f:
+   f.write("$build_environment->{'QEMU_CPU'} = 'e500v2';\n1;\n")
  with config.open('a') as f:
   f.write("$unshare_tmpdir_template = '"+str(build_tmp)+"/tmp.sbuild.XXXXXXXXXX';\n1;\n")
  with config.open('a') as f:
@@ -196,6 +218,25 @@ try:
   r['shared_sdk']=shared_sdk;save()
   with config.open('a') as f:
    f.write("push @{$unshare_bind_mounts}, { directory => '"+str(sdk_path)+"', mountpoint => '/usr/lib/tabor-spe-toolchain' };\n1;\n")
+  # The SDK is already installed in the frozen dpkg status database, but apt's
+  # resolver also needs its exact version in an enabled Packages index.
+  sdk_repo=spec['shared_sdk_repository']
+  repo_name=sdk_repo['directory']
+  assert re.fullmatch(r'tabor-gcc14-repository-[0-9]{8}-[0-9]{3}',repo_name)
+  repo=a.base.parent.parent/repo_name
+  assert repo.is_dir() and not repo.is_symlink()
+  sdk_deb=repo/('tabor-spe-toolchain_'+shared_sdk['version']+'_amd64.deb')
+  assert sha(sdk_deb)==shared_sdk['package_sha256']==sdk_repo['package_sha256']
+  index=repo/'Packages'
+  assert sha(index)==sdk_repo['packages_sha256']
+  with index.open() as stream:
+   matches=[entry for entry in Packages.iter_paragraphs(stream,use_apt_pkg=False)
+            if entry.get('Package')=='tabor-spe-toolchain' and entry.get('Version')==shared_sdk['version']
+            and entry.get('Architecture')=='amd64' and entry.get('SHA256')==shared_sdk['package_sha256']]
+  assert len(matches)==1 and Path(matches[0]['Filename']).name==sdk_deb.name
+  r['shared_sdk_repository']={'directory':repo_name,'packages_sha256':sha(index),'package_sha256':sha(sdk_deb)};save()
+  with config.open('a') as f:
+   f.write("push @{$unshare_bind_mounts}, { directory => '"+str(repo)+"', mountpoint => '/srv/tabor-sdk-packages' };\n1;\n")
  if local_repository:
   with config.open('a') as f:
    f.write("push @{$unshare_bind_mounts}, { directory => '"+str(local_repository)+"', mountpoint => '/srv/tabor-extra-packages' };\n1;\n")
@@ -208,16 +249,20 @@ try:
    assert sha(a.project/evidence['path'])==evidence['sha256']
   r['configure_cache']=cache_spec;r['configure_cache_values']=values
   with config.open('a') as f:
-   f.write("$build_environment = { 'xorg_cv_malloc0_returns_null' => '"+values['xorg_cv_malloc0_returns_null']+"' };\n1;\n")
+   f.write("$build_environment->{'xorg_cv_malloc0_returns_null'} = '"+values['xorg_cv_malloc0_returns_null']+"';\n1;\n")
  owner=pwd.getpwnam('owner');os.chown(a.output,owner.pw_uid,owner.pw_gid)
  # CROSSBUILD_CORE_DEPENDS is a documented sbuild per-port extension. Every
  # entry names a real installed/package-managed tool or target development pkg.
  # --nolog also prevents sbuild mail; stdout is retained locally instead.
+ build_profiles=spec.get('build_profiles','cross,nocheck')
+ build_options='nocheck parallel='+str(jobs_count)
+ if 'nodoc' in build_profiles.split(','):
+  build_options+=' nodoc'
  cmd=['runuser','-u','owner','--','env','SBUILD_CONFIG='+str(config),
-      'DEB_BUILD_OPTIONS=nocheck parallel=4','sbuild','--chroot-mode=unshare','--chroot='+str(root_tar),
+      'DEB_BUILD_OPTIONS='+build_options,'OMP_NUM_THREADS='+str(jobs_count),'sbuild','--chroot-mode=unshare','--chroot='+str(root_tar),
       '--build=amd64','--host='+spec.get('host_architecture','powerpcspe'),'--dist=trixie',
-      '--profiles='+spec.get('build_profiles','cross,nocheck'),
-      '--build-dep-resolver=apt','--no-apt-clean','--no-run-lintian','--nolog','--jobs=4',
+      '--profiles='+build_profiles,
+      '--build-dep-resolver=apt','--no-apt-clean','--no-run-lintian','--nolog','--jobs='+str(jobs_count),
       '--build-dir='+str(a.output),str(dsc)]
  if spec.get('binary_nmu'):
   assert not spec.get('indep_only') and 0<int(spec['binary_nmu'])<1000
@@ -226,8 +271,17 @@ try:
  # Keep signed snapshot indexes and ordinary dependency/setup semantics.
  cmd[-1:-1]=["--chroot-setup-commands=echo 'Acquire::Retries \"5\";' > /etc/apt/apt.conf.d/80tabor-download-retries"]
  if spec.get('indep_only'):cmd[-1:-1]=['--arch-all','--no-arch-any']
- else:cmd[-1:-1]=['--no-arch-all']
+ elif spec.get('binary_nmu'):cmd[-1:-1]=['--no-arch-all']
+ else:cmd[-1:-1]=['--arch-all','--arch-any']
  if local_repository:cmd[-1:-1]=['--extra-repository=deb [trusted=yes] file:/srv/tabor-extra-packages ./']
+ if shared_sdk:cmd[-1:-1]=['--extra-repository=deb [trusted=yes] file:/srv/tabor-sdk-packages ./']
+ for dependency in spec.get('extra_build_depends',[]):
+  assert re.fullmatch(r'[a-z0-9][a-z0-9+.-]*(?::(?:native|amd64))?',dependency)
+  cmd[-1:-1]=['--add-depends='+dependency]
+ if spec.get('build_input_checks'):
+  cmd[-1:-1]=['--starting-build-commands='+starting_build_hook(spec['build_input_checks'])]
+  r['build_input_checks']=spec['build_input_checks']
+  r['build_input_gate_sha256']=sha(a.project/'scripts/build_input_gate.py')
  r['status']='sbuild-running';save()
  result=run(cmd,'sbuild',os.environ.copy())
  if result and spec.get('native_archive_recovery'):
@@ -240,7 +294,7 @@ try:
   if requests:
    cache_output=a.output/'native-acquisition-recovery'
    code=run(['python3',a.project/'scripts/cache-frozen-native-archives.py','--audit',audit,
-    '--lock',a.project/spec['base_lock'],'--cache',cache_base/'pool','--output',cache_output,
+    '--lock',a.project/spec.get('native_archive_lock',spec['base_lock']),'--cache',cache_base/'pool','--output',cache_output,
     '--exact-file-cdn',*requests],'native-cache-recovery')
    assert code==0, 'Frozen native cache recovery integrity/provenance failure'
    recovered=json.loads((cache_output/'receipt.json').read_text())
@@ -256,10 +310,23 @@ try:
  packages={f.name:{'sha256':sha(f),'bytes':f.stat().st_size} for f in a.output.glob('*.deb')}
  assert packages,'sbuild returned success without binary artifacts'
  r.update(status='debian-packages-built-not-target-installed',packages=packages)
+ if spec.get('host_architecture','powerpcspe')=='amd64' and not spec.get('indep_only'):
+  r['native_dependency_provider']=True
+ r['installer_packages']={f.name:{'sha256':sha(f),'bytes':f.stat().st_size} for f in a.output.glob('*.udeb')}
+ declared=Dsc(dsc.open()).get('Package-List','')
+ produced=[subprocess.check_output(['dpkg-deb','-f',str(f),'Package'],text=True).strip() for pattern in ('*.deb','*.udeb') for f in a.output.glob(pattern)]
+ def arch_matches(host,pattern):
+  return subprocess.run(['dpkg-architecture','-a'+host,'-i'+pattern],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL).returncode==0
+ r['package_set']=package_set(declared,produced,spec.get('host_architecture','powerpcspe'),arch_matches)
+ r['binary_output_mode']='indep-only' if spec.get('indep_only') else 'arch-only-binnmu' if spec.get('binary_nmu') else 'arch-and-indep'
+ r['omitted_binary_packages']=spec.get('omitted_binary_packages',[])
  r['build_metadata']={f.name:sha(f) for pattern in ['*.buildinfo','*.changes'] for f in a.output.glob(pattern)}
  save()
- assert run(['python3',a.project/'scripts/inspect-spe-package-payloads.py','--receipt',a.output/'receipt.json',
-             '--output',a.output/'payload-inspection.json'],'payload-inspection')==0
+ inspection=['python3',a.project/'scripts/inspect-spe-package-payloads.py','--receipt',a.output/'receipt.json',
+             '--output',a.output/'payload-inspection.json']
+ if spec.get('host_architecture','powerpcspe')=='amd64' and not spec.get('indep_only'):
+  inspection.append('--allow-native-amd64')
+ assert run(inspection,'payload-inspection')==0
  r['payload_inspection_sha256']=sha(a.output/'payload-inspection.json')
 except SourcePreparationComplete:
  pass

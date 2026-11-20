@@ -77,6 +77,7 @@
     "fonts-dejavu-core",
     "enlightenment",
     "terminology",
+    "terminology-data",
     "mesa-utils",
     "firmware-amd-graphics"
   ],
@@ -114,5 +115,17 @@
   "prepared_xorg_profiles": [
     "profiles/images/a1222-xorg-fbdev.conf",
     "profiles/images/a1222-xorg-modesetting-software.conf"
-  ]
+  ],
+  "graphical_login": {
+    "packages": [
+      "lightdm",
+      "lightdm-gtk-greeter"
+    ],
+    "acceptance": "LightDM greeter renders on the A1222 and starts the Enlightenment session with working keyboard and pointer input",
+    "requires": [
+      "Xorg smoke test",
+      "GTK3 runtime closure",
+      "PAM and logind session integration"
+    ]
+  }
 }

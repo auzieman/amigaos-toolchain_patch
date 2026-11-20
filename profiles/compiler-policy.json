@@ -1,7 +1,50 @@
 {
   "required_gcc_major": 14,
-  "qualification_status": "pending",
-  "qualified_sdk_receipt": null,
+  "qualification_status": "passed",
+  "qualified_sdk_receipt": "work/gcc14-sdk-package-20261113-005/receipt.json",
   "scope": "User direction: all new powerpcspe distribution compilation uses qualified GCC14. GCC8 artifacts are retained historical bootstrap evidence only.",
-  "qualified_sdk_receipt_sha256": null
+  "qualified_sdk_receipt_sha256": "3b84e9688f961b1b30ceb1225fc41c51a1268d7cb80949d31ed70d8aa64c26e1",
+  "qualification_evidence": "docs/builds/gcc14-zero-regs-20261113/README.md",
+  "sbuild_consumer_qualification": "passed",
+  "physical_exact_sdk_validation": "not-run",
+  "sbuild_consumer_evidence": [
+    "docs/builds/gcc14-zero-regs-20261113/qualification.json",
+    "docs/builds/gcc14-zero-regs-20261113/installed-qualification-008.json",
+    "docs/builds/gcc14-zero-regs-20261113/package-consumer-qualification.json",
+    "docs/builds/gcc14-zero-regs-20261113/artifact-reuse-review.md"
+  ],
+  "qualification_sources": [
+    "db5.3",
+    "systemd",
+    "libaio",
+    "libedit",
+    "openssl",
+    "libssh",
+    "lvm2",
+    "cryptsetup",
+    "util-linux",
+    "e2fsprogs"
+  ],
+  "qualification_producer_scope": "Reviewed development-library chain required to complete systemd full consumer qualification and OpenSSH prerequisites; no broad consumer gate bypass.",
+  "accepted_artifact_compilers": [
+    {
+      "sdk_receipt_sha256": "95081b3e65158005bac6c76875857dd994d2812f359fcf864ef9dc4a6a0a842a",
+      "gcc_major": 14,
+      "version": "14.2.0+spe3",
+      "review_status": "accepted",
+      "abi_review": "unchanged",
+      "evidence": "docs/builds/gcc14-zero-regs-20261113/artifact-reuse-review.md",
+      "reason": "Qualified apt-sysroot SDK; later0019 and0020 fix compilation ICEs without ABI changes. Reuse only inspected successful packages matching source/version/profiles/patches/binary revision."
+    },
+    {
+      "sdk_receipt_sha256": "2b43453f772fe7713cf7a956ec02a1e7f8089e5d4c448cd01a4b3a6ca233b6a3",
+      "gcc_major": 14,
+      "version": "14.2.0+spe4",
+      "review_status": "accepted",
+      "abi_review": "unchanged",
+      "evidence": "docs/builds/gcc14-zero-regs-20261113/artifact-reuse-review.md",
+      "reason": "Qualified permutation-fix SDK;0020 adds the missing register-clearing hook while leaving default ABI and previous successful package outputs valid."
+    }
+  ],
+  "consumer_qualification_scope": "Full normal OpenSSL built with SDK5, hardening retained; full Berkeley DB SDK4 artifact reused under explicit unchanged-ABI review; systemd bootstrap SDK4 passes affected logind compilation. Full systemd runtime/features remain an independent package/image closure gate, not a hold on unrelated compiler-qualified builds."
 }

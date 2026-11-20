@@ -1,0 +1,33 @@
+{
+  "stage": "working-x86-after-first-bind",
+  "pci": {
+    "vendor": "0x1002",
+    "device": "0x67ff",
+    "revision": "0xff",
+    "subsystem_vendor": "0x1002",
+    "subsystem_device": "0x0b04",
+    "resource": "0x00000000e0000000 0x00000000efffffff 0x000000000014220c\n0x0000000000000000 0x0000000000000000 0x0000000000000000\n0x00000000f0000000 0x00000000f01fffff 0x000000000014220c\n0x0000000000000000 0x0000000000000000 0x0000000000000000\n0x000000000000e000 0x000000000000e0ff 0x0000000000040101\n0x00000000f7e00000 0x00000000f7e3ffff 0x0000000000040200\n0x00000000000c0000 0x00000000000dffff 0x0000000000000212\n0x0000000000000000 0x0000000000000000 0x0000000000000000\n0x0000000000000000 0x0000000000000000 0x0000000000000000\n0x0000000000000000 0x0000000000000000 0x0000000000000000\n0x0000000000000000 0x0000000000000000 0x0000000000000000\n0x0000000000000000 0x0000000000000000 0x0000000000000000\n0x0000000000000000 0x0000000000000000 0x0000000000000000",
+    "enable": "1",
+    "current_link_speed": "8.0 GT/s PCIe",
+    "current_link_width": "8",
+    "dma_mask_bits": "40",
+    "consistent_dma_mask_bits": "40",
+    "power/control": "auto",
+    "power/runtime_status": "active",
+    "config_first256_hex": "0210ff6707041000ff000003100080000c0000e0000000000c0000f00000000001e000000000e0f7000000000210040b0000e4f748000000000000000b0100000000000000000000095008000210040b015803f60800000010a01200a18f2c010f29090083084400400083100000000000000000000000000000000080097000400400000e00000003001f000000000000000000000000000000000000000000050081000000e0fe00000000230000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "command": "0x407",
+    "status": "0x10"
+  },
+  "smc": {
+    "reset": "0x40000000",
+    "clock": "0x1000000",
+    "pc": "0x20564",
+    "events": "0xe0084",
+    "status": "0x3",
+    "flags": "0x1"
+  },
+  "firmware_info": "VCE feature version: 0, firmware version: 0x351a0300\nUVD feature version: 0, firmware version: 0x01821000\nMC feature version: 0, firmware version: 0x01b4df80\nME feature version: 49, firmware version: 0x000000a7\nPFP feature version: 49, firmware version: 0x000000fe\nCE feature version: 49, firmware version: 0x0000008c\nRLC feature version: 1, firmware version: 0x0000003f\nRLC SRLC feature version: 0, firmware version: 0x00000000\nRLC SRLG feature version: 0, firmware version: 0x00000000\nRLC SRLS feature version: 0, firmware version: 0x00000000\nRLCP feature version: 0, firmware version: 0x00000000\nRLCV feature version: 0, firmware version: 0x00000000\nMEC feature version: 49, firmware version: 0x000002da\nMEC2 feature version: 49, firmware version: 0x000002da\nIMU feature version: 0, firmware version: 0x00000000\nSOS feature version: 0, firmware version: 0x00000000\nASD feature version: 0, firmware version: 0x00000000\nTA XGMI feature version: 0x00000000, firmware version: 0x00000000\nTA RAS feature version: 0x00000000, firmware version: 0x00000000\nTA HDCP feature version: 0x00000000, firmware version: 0x00000000\nTA DTM feature version: 0x00000000, firmware version: 0x00000000\nTA RAP feature version: 0x00000000, firmware version: 0x00000000\nTA SECUREDISPLAY feature version: 0x00000000, firmware version: 0x00000000\nSMC feature version: 0, program: 0, firmware version: 0x001d1800 (29.24.0)\nSDMA0 feature version: 31, firmware version: 0x0000003a\nSDMA1 feature version: 0, firmware version: 0x0000003a\nVCN feature version: 0, firmware version: 0x00000000\nDMCU feature version: 0, firmware version: 0x00000000\nDMCUB feature version: 0, firmware version: 0x00000000\nTOC feature version: 0, firmware version: 0x00000000\nMES_KIQ feature version: 0, firmware version: 0x00000000\nMES feature version: 0, firmware version: 0x00000000\nVPE feature version: 0, firmware version: 0x00000000\nVBIOS version: 113-xxx-Xxx\n",
+  "power_info": "GFX Clocks and Power:\n\t625 MHz (MCLK)\n\t214 MHz (SCLK)\n\t335 MHz (PSTATE_SCLK)\n\t625 MHz (PSTATE_MCLK)\n\t800 mV (VDDGFX)\n\t9.69 W (current SoC)\n\nGPU Temperature: 30 C\nGPU Load: 0 %\nMEM Load: 1 %\n\nUVD: Powered down\n\nVCE: Powered down\nClock Gating Flags Mask: 0x3fbcf\n\tGraphics Fine Grain Clock Gating: Off\n\tGraphics Medium Grain Clock Gating: On\n\tGraphics Medium Grain memory Light Sleep: On\n\tGraphics Coarse Grain Clock Gating: On\n\tGraphics Coarse Grain memory Light Sleep: On\n\tGraphics Coarse Grain Tree Shader Clock Gating: Off\n\tGraphics Coarse Grain Tree Shader Light Sleep: Off\n\tGraphics Command Processor Light Sleep: On\n\tGraphics Run List Controller Light Sleep: On\n\tGraphics 3D Coarse Grain Clock Gating: Off\n\tGraphics 3D Coarse Grain memory Light Sleep: Off\n\tMemory Controller Light Sleep: On\n\tMemory Controller Medium Grain Clock Gating: On\n\tSystem Direct Memory Access Light Sleep: Off\n\tSystem Direct Memory Access Medium Grain Clock Gating: On\n\tBus Interface Medium Grain Clock Gating: Off\n\tBus Interface Light Sleep: On\n\tUnified Video Decoder Medium Grain Clock Gating: On\n\tVideo Compression Engine Medium Grain Clock Gating: On\n\tHost Data Path Light Sleep: On\n\tHost Data Path Medium Grain Clock Gating: On\n\tDigital Right Management Medium Grain Clock Gating: Off\n\tDigital Right Management Light Sleep: Off\n\tRom Medium Grain Clock Gating: On\n\tData Fabric Medium Grain Clock Gating: Off\n\tVCN Medium Grain Clock Gating: Off\n\tHost Data Path Deep Sleep: Off\n\tHost Data Path Shutdown: Off\n\tInterrupt Handler Clock Gating: Off\n\tJPEG Medium Grain Clock Gating: Off\n\tRepeater Fine Grain Clock Gating: Off\n\tPerfmon Clock Gating: Off\n\tAddress Translation Hub Medium Grain Clock Gating: Off\n\tAddress Translation Hub Light Sleep: Off\n\n",
+  "vbios_sha256": "732cd33075ad1ccd16e906acc5f9b0f0cae9945d1d2caca0f3bbf62cddcaa000",
+  "kernel": "6.12.94+deb13-amd64"
+}

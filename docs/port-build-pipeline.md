@@ -1,5 +1,31 @@
 # Scripted Debian port build cycle
 
+## Current workspace and retained history
+
+On the R730, `/srv/data1/tabor-build/linux-live-001/current` points to the
+current (or last completed) controller run. Inspect `current/receipt.json`
+for its actual status and `current/fallout.json` for failures. `queued`, when
+present, points to the next submitted run and is removed when that run starts.
+These are atomic navigation links into existing evidence; no source/cache,
+package or build root is moved or duplicated to create a view.
+
+The project checkout owns recipes; `submissions/<run>/project` freezes their
+exact inputs. `work/<run>` retains logs/results, not an independent distro.
+Source/download caches and the read-only SDK are shared. sbuild roots remain
+isolated so installed dependencies from one source cannot leak into another.
+A final distribution is an explicitly selected, signed package archive and a
+normally installed apt/dpkg root, not a union of work directories. Archive
+admission rejects unqualified compiler/bootstrap inputs and conflicting versions
+or bytes for the same package/architecture, and records binary-selection.json.
+That guard does not itself qualify an installed image.
+
+Reuse indexing now reads successful receipts once per stage, grouped by source,
+instead of reparsing the complete history separately for every selected source.
+The next stage refreshes the index to include newly completed builds. Existing
+source/profile/patch/compiler checks remain in place. No bulk history/cache
+cleanup is authorized by this layout change; acceptance and liveness must be
+established before removing job-owned intermediate files.
+
 Submit the reviewed recipe, rather than launching builds package by package:
 
 ```sh

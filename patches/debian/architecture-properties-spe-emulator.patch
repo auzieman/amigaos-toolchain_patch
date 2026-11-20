@@ -1,0 +1,11 @@
+--- a/debian/control
++++ b/debian/control
+@@ -62,7 +62,7 @@
+ Multi-Arch: same
+ Depends:
+  ${shlibs:Depends},
+- native-architecture | native-architecture-is-amd64 [i386] | native-architecture-is-x32 [i386] | native-architecture-is-armhf [armel] | native-architecture-is-mips64el [mipsel] | native-architecture-is-ppc64 [powerpc] | native-architecture-is-sparc64 [sparc] | qemu-user | qemu-user-static,
++ native-architecture | native-architecture-is-amd64 [i386] | native-architecture-is-x32 [i386] | native-architecture-is-armhf [armel] | native-architecture-is-mips64el [mipsel] | native-architecture-is-ppc64 [powerpc] | native-architecture-is-sparc64 [sparc] | qemu-user [!powerpcspe] | qemu-user-static [!powerpcspe] | tabor-qemu-spe [powerpcspe],
+ # The dependency ensures that either the architecture we use for installing is
+ # the native architecture or the native architecture is sibling architecture of
+ # the package architecture that is known to reliably run its code or a qemu is

@@ -1,0 +1,31 @@
+# tracer: nop
+#
+# entries-in-buffer/entries-written: 19/19   #P:2
+#
+#                                _-----=> irqs-off/BH-disabled
+#                               / _----=> need-resched
+#                              | / _---=> hardirq/softirq
+#                              || / _--=> preempt-depth
+#                              ||| / _-=> migrate-disable
+#                              |||| /     delay
+#           TASK-PID     CPU#  |||||  TIMESTAMP  FUNCTION
+#              | |         |   |||||     |         |
+              sh-284     [001] d....   939.042860: amdgpu_device_wreg: 0x67ff, 0x000001ac, 0x80000004
+              sh-284     [001] d....   939.352673: amdgpu_device_wreg: 0x67ff, 0x000001ac, 0x80000004
+              sh-284     [001] .....   939.352685: amdgpu_device_wreg: 0x67ff, 0x00000092, 0x00000000
+              sh-284     [001] d....   939.354612: amdgpu_device_wreg: 0x67ff, 0x000001ad, 0x00000000
+              sh-284     [001] .n...   941.969370: amdgpu_device_wreg: 0x67ff, 0x000000a4, 0x000000f4
+              sh-284     [001] .n...   944.590696: amdgpu_device_wreg: 0x67ff, 0x00000095, 0x00000000
+              sh-284     [001] .n...   944.590701: amdgpu_device_wreg: 0x67ff, 0x00000094, 0x00000252
+              sh-284     [001] .n...   949.820430: amdgpu_device_wreg: 0x67ff, 0x000000a4, 0x00400000
+              sh-284     [001] .n...   952.440924: amdgpu_device_wreg: 0x67ff, 0x00000095, 0x00000000
+              sh-284     [001] .n...   952.440928: amdgpu_device_wreg: 0x67ff, 0x00000094, 0x00000253
+              sh-284     [001] .n...   957.666589: amdgpu_device_wreg: 0x67ff, 0x000000a4, 0x000000f4
+              sh-284     [001] .n...   960.284481: amdgpu_device_wreg: 0x67ff, 0x00000095, 0x00000000
+              sh-284     [001] .n...   960.284486: amdgpu_device_wreg: 0x67ff, 0x00000094, 0x00000250
+              sh-284     [001] .n...   965.796503: amdgpu_device_wreg: 0x67ff, 0x000000a4, 0x00383000
+              sh-284     [001] .n...   968.414144: amdgpu_device_wreg: 0x67ff, 0x00000095, 0x00000000
+              sh-284     [001] .n...   968.414148: amdgpu_device_wreg: 0x67ff, 0x00000094, 0x00000251
+              sh-284     [001] .n...   973.638266: amdgpu_device_wreg: 0x67ff, 0x000000a4, 0x0000047e
+              sh-284     [001] .n...   976.255934: amdgpu_device_wreg: 0x67ff, 0x00000095, 0x00000000
+              sh-284     [001] .n...   976.255939: amdgpu_device_wreg: 0x67ff, 0x00000094, 0x00000254

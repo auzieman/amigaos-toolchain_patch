@@ -1,0 +1,57 @@
+amdgpu_device_rreg
+amdgpu_device_wreg
+amdgpu_iv
+amdgpu_bo_create
+amdgpu_cs
+amdgpu_cs_ioctl
+amdgpu_sched_run_job
+amdgpu_vm_grab_id
+amdgpu_vm_bo_map
+amdgpu_vm_bo_unmap
+amdgpu_vm_bo_update
+amdgpu_vm_bo_mapping
+amdgpu_vm_bo_cs
+amdgpu_vm_update_ptes
+amdgpu_vm_set_ptes
+amdgpu_vm_copy_ptes
+amdgpu_vm_flush
+amdgpu_pasid_allocated
+amdgpu_pasid_freed
+amdgpu_bo_list_set
+amdgpu_cs_bo_status
+amdgpu_bo_move
+amdgpu_ib_pipe_sync
+amdgpu_reset_reg_dumps
+enable
+filter
+name: amdgpu_vm_set_ptes
+ID: 1236
+format:
+	field:unsigned short common_type;	offset:0;	size:2;	signed:0;
+	field:unsigned char common_flags;	offset:2;	size:1;	signed:0;
+	field:unsigned char common_preempt_count;	offset:3;	size:1;	signed:0;
+	field:int common_pid;	offset:4;	size:4;	signed:1;
+
+	field:u64 pe;	offset:8;	size:8;	signed:0;
+	field:u64 addr;	offset:16;	size:8;	signed:0;
+	field:u32 count;	offset:24;	size:4;	signed:0;
+	field:u32 incr;	offset:28;	size:4;	signed:0;
+	field:u64 flags;	offset:32;	size:8;	signed:0;
+	field:bool immediate;	offset:40;	size:1;	signed:0;
+
+print fmt: "pe=%010Lx, addr=%010Lx, incr=%u, flags=%llx, count=%u, immediate=%d", REC->pe, REC->addr, REC->incr, REC->flags, REC->count, REC->immediate
+name: amdgpu_vm_bo_map
+ID: 1242
+format:
+	field:unsigned short common_type;	offset:0;	size:2;	signed:0;
+	field:unsigned char common_flags;	offset:2;	size:1;	signed:0;
+	field:unsigned char common_preempt_count;	offset:3;	size:1;	signed:0;
+	field:int common_pid;	offset:4;	size:4;	signed:1;
+
+	field:struct amdgpu_bo * bo;	offset:8;	size:4;	signed:0;
+	field:long start;	offset:12;	size:4;	signed:1;
+	field:long last;	offset:16;	size:4;	signed:1;
+	field:u64 offset;	offset:24;	size:8;	signed:0;
+	field:u64 flags;	offset:32;	size:8;	signed:0;
+
+print fmt: "bo=%p, start=%lx, last=%lx, offset=%010llx, flags=%llx", REC->bo, REC->start, REC->last, REC->offset, REC->flags

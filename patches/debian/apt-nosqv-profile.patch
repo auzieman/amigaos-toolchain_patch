@@ -1,0 +1,26 @@
+--- a/debian/rules
++++ b/debian/rules
+@@ -30,8 +30,16 @@
+ 	dh_install --remaining
+ 	install -m 644 debian/apt.conf.autoremove debian/apt/etc/apt/apt.conf.d/01autoremove
+ 
++# Honor the declared nosqv profile even when the native build root has sqv.
++ifneq ($(filter pkg.apt.nosqv,$(DEB_BUILD_PROFILES)),)
++configure_openpgp_flags = -DSQV_EXECUTABLE:FILEPATH=SQV_EXECUTABLE-NOTFOUND
++openpgp_depends = gpgv
++else
++openpgp_depends = $(shell test -e /usr/bin/sqv && echo "sqv (>= 1.3.0)" || echo gpgv)
++endif
++
+ override_dh_gencontrol:
+-	dh_gencontrol -- -Vapt:keyring="$(shell ./vendor/getinfo keyring-package)" -Vopenpgp:Depends="$(shell test -e /usr/bin/sqv && echo "sqv (>= 1.3.0)" || echo gpgv)"
++	dh_gencontrol -- -Vapt:keyring="$(shell ./vendor/getinfo keyring-package)" -Vopenpgp:Depends="$(openpgp_depends)"
+ 
+ override_dh_installcron:
+ 	dh_installcron --name=apt-compat
+@@ -58,4 +66,4 @@
+ endif
+ 
+ override_dh_auto_configure-arch override_dh_auto_configure-indep:
+-	dh_auto_configure -- -DCMAKE_BUILD_RPATH_USE_ORIGIN=ON $(configure_doc_flags) $(configure_test_flags)
++	dh_auto_configure -- -DCMAKE_BUILD_RPATH_USE_ORIGIN=ON $(configure_doc_flags) $(configure_test_flags) $(configure_openpgp_flags)

@@ -1,0 +1,41 @@
+{
+  "scope": "GCC14 Debian bash-static diagnostic boot; not an installed Debian base",
+  "kernel_sha256": "b54b8b7cc596484b76bbcc2385e97f136cdb3119ced1f9729c63aaf640d97abb",
+  "package": "bash-static_5.2.37-2_powerpcspe.deb",
+  "package_sha256": "c6d2d0ec6bec19a7e161490d1e1c9c32dae20f80ccbd5e658279061c49274e77",
+  "build_receipt_sha256": "e6e4feb93b56d8e92e58c4b74a03b428f5b0bd1bc39512c8992944754774e52c",
+  "compiler": {
+    "gcc_major": 14,
+    "sdk_receipt_sha256": "95081b3e65158005bac6c76875857dd994d2812f359fcf864ef9dc4a6a0a842a"
+  },
+  "command": [
+    "qemu-system-ppc",
+    "-M",
+    "ppce500",
+    "-cpu",
+    "e500v2",
+    "-accel",
+    "tcg",
+    "-smp",
+    "2",
+    "-m",
+    "512M",
+    "-display",
+    "none",
+    "-monitor",
+    "none",
+    "-nic",
+    "none",
+    "-no-reboot",
+    "-serial",
+    "stdio",
+    "-kernel",
+    "/srv/data1/tabor-build/linux-live-001/work/qemu-live-007/output/vmlinux",
+    "-initrd",
+    "/srv/data1/tabor-build/linux-live-001/work/base-boot-probe-20261114-001/probe.cpio",
+    "-append",
+    "console=ttyS0,115200 rdinit=/init panic=-1"
+  ],
+  "passed": true,
+  "serial_sha256": "e0603c2799c69f5901ad8dc67ab961730cf1838e7e1376edb3c22d3da96820bf"
+}

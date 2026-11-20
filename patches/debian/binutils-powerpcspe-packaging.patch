@@ -1,0 +1,45 @@
+--- a/debian/rules
++++ b/debian/rules
+@@ -105,7 +105,7 @@
+ NATIVE_ARCHS ?= amd64 i386 arm64 armhf armel ppc64el s390x
+ NATIVE_ARCHS += alpha arc hppa loong64 m68k powerpc ppc64 \
+ 	riscv64 sh4 sparc sparc64 x32
+-NATIVE_ARCHS += hurd-amd64 hurd-i386
++NATIVE_ARCHS += hurd-amd64 hurd-i386 powerpcspe
+ #NATIVE_ARCHS += nios2 or1k s390 sparc
+ 
+ # don't generate the control file entries for native packages which are never
+--- a/debian/control
++++ b/debian/control
+@@ -1187,3 +1187,31 @@
+ Depends: binutils-mipsisa64r6el-linux-gnuabi64 (= ${binary:Version})
+ Description: GNU binary utilities, for mipsisa64r6el-linux-gnuabi64 target (debug symbols)
+  This package provides debug symbols for binutils-mipsisa64r6el-linux-gnuabi64.
++
++Package: binutils-powerpc-linux-gnuspe
++Priority: optional
++Architecture: powerpcspe
++Multi-Arch: allowed
++Depends: binutils-common (= ${binary:Version}),
++  ${shlibs:Depends}, ${extraDepends}, ${goldnat:Depends},
++Suggests: binutils-doc (= ${source:Version}), ${goldnat:Suggests},
++Provides: 
++Breaks: binutils (<< 2.29-6), binutils-dev (<< 2.38.50.20220609-2)
++Replaces: binutils (<< 2.29-6), binutils-dev (<< 2.38.50.20220609-2)
++Built-Using: ${Built-Using}
++Description: GNU binary utilities, for powerpc-linux-gnuspe target
++ This package provides GNU assembler, linker and binary utilities
++ for the powerpc-linux-gnuspe target.
++ .
++ You don't need this package unless you plan to cross-compile programs
++ for powerpc-linux-gnuspe and powerpc-linux-gnuspe is not your native
++ platform.
++
++Package: binutils-powerpc-linux-gnuspe-dbg
++Section: debug
++Priority: optional
++Architecture: powerpcspe
++Multi-Arch: foreign
++Depends: binutils-powerpc-linux-gnuspe (= ${binary:Version})
++Description: GNU binary utilities, for powerpc-linux-gnuspe target (debug symbols)
++ This package provides debug symbols for binutils-powerpc-linux-gnuspe.

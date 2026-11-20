@@ -1,0 +1,37 @@
+{
+  "package": "glibc",
+  "source_lock": "profiles/debian-trixie.lock.json",
+  "source_cache": "tabor-source-cache",
+  "extra_receipts": [],
+  "scope": "Normal libc runtime and installer outputs; omit only libc-devtools through an implemented packaging profile, preserving audit/SELinux/capabilities",
+  "native_root_receipt": "work/gcc14-shared-buildd-20261113-008/receipt.json",
+  "native_root_receipt_sha256": "8ee155e6af0c7b3ad8fa668ef282f938aaa75384d2e9abe2c1ee3bcb7bde1d05",
+  "host_architecture": "powerpcspe",
+  "native_toolchain_inputs": [
+    {
+      "receipt": "work/gcc14-sdk-package-20261113-005/receipt.json",
+      "receipt_sha256": "3b84e9688f961b1b30ceb1225fc41c51a1268d7cb80949d31ed70d8aa64c26e1",
+      "file": "tabor-spe-toolchain_14.2.0+spe5_amd64.deb"
+    }
+  ],
+  "base_lock": "profiles/trixie-spe-gcc14-base.lock.json",
+  "uapi_version": "6.12.115-2+spe1",
+  "cross_core_version": "1.0+spe12",
+  "native_archive_lock": "profiles/trixie-spe-base.lock.json",
+  "build_profiles": "cross,nocheck,nobiarch,pkg.glibc.nodevtools",
+  "quilt_patch_series": {
+    "path": "patches/glibc/runtime-series.json",
+    "sha256": "eaf77102ef8f554e71384816e1f28aff2087354fbd69aa0fea31e24a0a8b9d8f"
+  },
+  "source_patch": {
+    "path": "patches/glibc/0009-gcc14-base-runtime-packaging.patch",
+    "sha256": "992cf10ccab3aec7d00fc9b3de71c00aff051ff73bf1cb737df5a913ae043663",
+    "version": "2.41-12+deb13u4",
+    "preserve_debian_version": true,
+    "changelog_entry": "Build normal SPE runtime and installer libraries independently of the optional libc-devtools GD dependency.",
+    "prepare_debian_control": true
+  },
+  "omitted_binary_packages": [
+    "libc-devtools"
+  ]
+}

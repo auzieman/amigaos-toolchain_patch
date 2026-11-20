@@ -1,0 +1,27 @@
+{
+  "package": "llvm-toolchain-19",
+  "source_lock": "profiles/desktop-full-desktop.lock.json",
+  "source_cache": "desktop-full-desktop-source-cache-001",
+  "extra_receipts": [],
+  "scope": "LLVM 19 native documentation tools for SPE cross build",
+  "native_root_receipt": "work/gcc14-shared-buildd-20261113-008/receipt.json",
+  "native_root_receipt_sha256": "8ee155e6af0c7b3ad8fa668ef282f938aaa75384d2e9abe2c1ee3bcb7bde1d05",
+  "host_architecture": "powerpcspe",
+  "native_toolchain_inputs": [
+    {
+      "receipt": "work/gcc14-sdk-package-20261113-005/receipt.json",
+      "receipt_sha256": "3b84e9688f961b1b30ceb1225fc41c51a1268d7cb80949d31ed70d8aa64c26e1",
+      "file": "tabor-spe-toolchain_14.2.0+spe5_amd64.deb"
+    }
+  ],
+  "base_lock": "profiles/trixie-spe-gcc14-base.lock.json",
+  "uapi_version": "6.12.115-2+spe1",
+  "cross_core_version": "1.0+spe12",
+  "native_archive_lock": "profiles/trixie-spe-base.lock.json",
+  "source_patch": {
+    "path": "patches/debian/llvm19-native-doc-tools-20261119.patch",
+    "sha256": "7468604257a5e9839df1742bcb8da945f5d5237087e1781dc25a539bfbdf5ede",
+    "version": "1:19.1.7-3+spe2",
+    "changelog_entry": "Separate native Python generators/development tools from target libpython headers and libraries; preserve normal LLVM outputs."
+  }
+}

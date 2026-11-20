@@ -1,0 +1,12 @@
+--- a/gcc/config/powerpcspe/powerpcspe.cc
++++ b/gcc/config/powerpcspe/powerpcspe.cc
+@@ -38733,6 +38733,9 @@
+       vmode = GET_MODE (target);
+       gcc_assert (GET_MODE_NUNITS (vmode) == 2);
+       dmode = mode_for_vector (GET_MODE_INNER (vmode), 4).require ();
++      /* Merge patterns require GPR operands, not vector memory operands. */
++      op0 = force_reg (vmode, op0);
++      op1 = force_reg (vmode, op1);
+       x = gen_rtx_VEC_CONCAT (dmode, op0, op1);
+       v = gen_rtvec (2, GEN_INT (perm0), GEN_INT (perm1));
+       x = gen_rtx_VEC_SELECT (vmode, x, gen_rtx_PARALLEL (VOIDmode, v));

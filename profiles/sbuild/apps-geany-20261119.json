@@ -1,0 +1,15 @@
+{
+  "defaults": "profiles/sbuild/libx11.json",
+  "registry": "profiles/port-package-overrides.json",
+  "scope": "Single normal Geany build after a fresh dose audit finds libgtk-3-dev:powerpcspe installable",
+  "packages": ["geany"],
+  "bootstrap_packages": [],
+  "concurrency": 1,
+  "build_jobs": {"geany": 2},
+  "configure_cache_sources": [],
+  "force_full_rebuild": ["geany"],
+  "prefetch_frozen_native_archives": true,
+  "require_clean_predecessor": false,
+  "max_failed_attempts": 1,
+  "bootstrap": false
+}

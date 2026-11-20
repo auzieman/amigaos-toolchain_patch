@@ -1,0 +1,31 @@
+{
+  "defaults": "profiles/sbuild/libx11.json",
+  "registry": "profiles/port-package-overrides-native-gir-20261119.json",
+  "scope": "Chromium LLVM and Rust dependency producers from APT fallout",
+  "packages": [
+    "libjsoncpp",
+    "libpfm4",
+    "libgit2",
+    "http-parser",
+    "llvm-toolchain-19",
+    "rustc"
+  ],
+  "bootstrap_packages": [],
+  "concurrency": 2,
+  "build_jobs": {
+    "libjsoncpp": 2,
+    "libpfm4": 2,
+    "libgit2": 2,
+    "http-parser": 2,
+    "llvm-toolchain-19": 2,
+    "rustc": 2
+  },
+  "configure_cache_sources": [],
+  "patch_series": {},
+  "require_patched_sources": [],
+  "force_full_rebuild": [],
+  "prefetch_frozen_native_archives": true,
+  "require_clean_predecessor": false,
+  "max_failed_attempts": 2,
+  "bootstrap": false
+}

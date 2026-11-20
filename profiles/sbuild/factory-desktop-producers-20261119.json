@@ -1,0 +1,27 @@
+{
+  "defaults": "profiles/sbuild/libx11.json",
+  "registry": "profiles/port-package-overrides.json",
+  "scope": "Frozen desktop source intake: libdecor, gspell, GEGL and requested Pluma, Debian dependency gated",
+  "packages": [
+    "libdecor-0",
+    "gspell",
+    "gegl",
+    "pluma"
+  ],
+  "bootstrap_packages": [],
+  "concurrency": 2,
+  "build_jobs": {
+    "libdecor-0": 2,
+    "gspell": 2,
+    "gegl": 2,
+    "pluma": 2
+  },
+  "configure_cache_sources": [],
+  "patch_series": {},
+  "require_patched_sources": [],
+  "force_full_rebuild": [],
+  "prefetch_frozen_native_archives": true,
+  "require_clean_predecessor": false,
+  "max_failed_attempts": 2,
+  "bootstrap": false
+}

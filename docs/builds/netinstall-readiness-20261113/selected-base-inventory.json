@@ -1,0 +1,128 @@
+{
+  "scope": "Selected accepted build receipts, including recorded bootstrap profiles; inventory only, not apt dependency resolution or installation acceptance. Architecture-all packages may come from frozen Debian metadata.",
+  "present": {
+    "apt": [
+      {
+        "receipt": "work/port-gcc14-boot-media-20261113-003-desktop-services-apt/receipt.json",
+        "file": "apt_3.0.3_powerpcspe.deb",
+        "sha256": "287fa213cb412e55022c9d46e3bf69a717ff011ff163dbdff1e33ec7b4f28c51",
+        "profiles": "cross,nocheck",
+        "build_root_only": false
+      }
+    ],
+    "bash": [
+      {
+        "receipt": "work/port-gcc14-boot-media-20261113-003-desktop-services-bash/receipt.json",
+        "file": "bash_5.2.37-2_powerpcspe.deb",
+        "sha256": "dc7fdc273a0b7709119dbe934280e8d67eb687c8f91edc2d64a91f1ee049bf35",
+        "profiles": "cross,nocheck",
+        "build_root_only": false
+      }
+    ],
+    "coreutils": [
+      {
+        "receipt": "work/port-gcc14-boot-media-20261113-003-desktop-services-coreutils/receipt.json",
+        "file": "coreutils_9.7-3_powerpcspe.deb",
+        "sha256": "693e8d9f94eb9298a9a8c1c0a4e1da69c30295838c5b2f56872f667a3c93790a",
+        "profiles": "cross,nocheck",
+        "build_root_only": false
+      }
+    ],
+    "dpkg": [
+      {
+        "receipt": "work/port-gcc14-boot-media-20261113-003-desktop-services-dpkg/receipt.json",
+        "file": "dpkg_1.22.22_powerpcspe.deb",
+        "sha256": "5886c128bc34db7abc4f22f588c5695f2e407bc6aa930550fbeb12d485c678f1",
+        "profiles": "cross,nocheck",
+        "build_root_only": false
+      }
+    ],
+    "systemd-sysv": [
+      {
+        "receipt": "work/port-gcc14-workstation-blockers-20261113-003-base-libraries-systemd/receipt.json",
+        "file": "systemd-sysv_257.13-1~deb13u1_powerpcspe.deb",
+        "sha256": "dd1d85afe03926dfbce3dc57ec0f171ac3aa89f71010118f3e599895a10475a6",
+        "profiles": "cross,nocheck,noinsttest,stage1",
+        "build_root_only": false
+      }
+    ],
+    "udev": [
+      {
+        "receipt": "work/port-gcc14-workstation-blockers-20261113-003-base-libraries-systemd/receipt.json",
+        "file": "udev_257.13-1~deb13u1_powerpcspe.deb",
+        "sha256": "96a9f16a42a5f77d94bd655e4de98b33d0d285e18dca8d16bef696c3d55135f6",
+        "profiles": "cross,nocheck,noinsttest,stage1",
+        "build_root_only": false
+      }
+    ],
+    "ifupdown": [
+      {
+        "receipt": "work/port-gcc14-workstation-factory-20261113-001-desktop-services-ifupdown/receipt.json",
+        "file": "ifupdown_0.8.44+deb13u1_powerpcspe.deb",
+        "sha256": "aa24669c6dc881b6d59db2cb8e98791c1c30fca6d624634db75cb16819c8cc0e",
+        "profiles": "cross,nocheck",
+        "build_root_only": false
+      }
+    ],
+    "dhcpcd-base": [
+      {
+        "receipt": "work/port-gcc14-workstation-factory-20261113-001-desktop-services-dhcpcd/receipt.json",
+        "file": "dhcpcd-base_10.1.0-11+deb13u4_powerpcspe.deb",
+        "sha256": "ce226d7b5a16ea8250bb5191109c8b9841875f6a5ce8959a1d3785aaed2b965d",
+        "profiles": "cross,nocheck",
+        "build_root_only": false
+      }
+    ],
+    "less": [
+      {
+        "receipt": "work/port-gcc14-workstation-factory-20261113-001-desktop-services-less/receipt.json",
+        "file": "less_668-1_powerpcspe.deb",
+        "sha256": "24d1c19a02aefe266c0cc39e2409bd6db23d94c7ea04e456ed01eb190a106036",
+        "profiles": "cross,nocheck",
+        "build_root_only": false
+      }
+    ],
+    "base-files": [
+      {
+        "receipt": "work/port-gcc14-workstation-factory-20261113-001-desktop-services-base-files/receipt.json",
+        "file": "base-files_13.8+deb13u7_powerpcspe.deb",
+        "sha256": "6ed0dff430c485c69d438cdc8cdb0b7bc32beba189bc18dcfd51ee671c715604",
+        "profiles": "cross,nocheck",
+        "build_root_only": false
+      }
+    ],
+    "base-passwd": [
+      {
+        "receipt": "work/port-gcc14-boot-media-20261113-003-desktop-services-base-passwd/receipt.json",
+        "file": "base-passwd_3.6.7_powerpcspe.deb",
+        "sha256": "65746dfccb9d27b56f441b100683b80e1e7b3f1901632876455fbbd35b2b9a58",
+        "profiles": "cross,nocheck",
+        "build_root_only": false
+      }
+    ],
+    "dash": [
+      {
+        "receipt": "work/port-gcc14-workstation-factory-20261113-001-desktop-services-dash/receipt.json",
+        "file": "dash_0.5.12-12_powerpcspe.deb",
+        "sha256": "237df831886152c22f9bfd56655edafec6d029ac2125917b372b0d12225aca04",
+        "profiles": "cross,nocheck",
+        "build_root_only": false
+      }
+    ]
+  },
+  "absent_from_selected_builds": [
+    "iproute2",
+    "openssh-server",
+    "ca-certificates",
+    "locales",
+    "nano",
+    "libc6",
+    "libc-bin",
+    "libgcc-s1",
+    "libstdc++6",
+    "gpgv",
+    "perl-base",
+    "passwd",
+    "login"
+  ]
+}

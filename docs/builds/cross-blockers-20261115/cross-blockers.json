@@ -1,0 +1,23 @@
+{
+  "defaults": "profiles/sbuild/libx11.json",
+  "registry": "profiles/port-package-overrides.json",
+  "packages": [
+    "gobject-introspection",
+    "subunit"
+  ],
+  "bootstrap_packages": [
+    "gobject-introspection"
+  ],
+  "configure_cache_sources": [
+    "libxxf86dga",
+    "libxres",
+    "xorg-server"
+  ],
+  "concurrency": 1,
+  "prefetch_frozen_native_archives": true,
+  "run_prefix": "cross-blockers-20261115-004",
+  "unit_prefix": "tabor-cross-blockers",
+  "scope": "Shared prerequisite repair and retry of fixed base/X/E lists; genuine bootstrap flags retained",
+  "max_failed_attempts": 3,
+  "retry_release_reason": "Changed source patches: nogir cross bootstrap without execution wrapper; native Python build tooling for subunit"
+}

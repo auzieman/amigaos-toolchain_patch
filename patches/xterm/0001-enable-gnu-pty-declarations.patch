@@ -1,0 +1,13 @@
+diff --git a/debian/rules b/debian/rules
+--- a/debian/rules
++++ b/debian/rules
+@@ -15,6 +15,9 @@
+ HTML2TEXT:=lynx -dump -nolist -display_charset=utf-8
+ 
+ DEBTREEDIR:=$(CURDIR)/debian/tmp
++
++# Expose glibc pseudoterminal declarations in this cross build.
++CPPFLAGS += -D_GNU_SOURCE
+ 
+ DESKTOP_FLAGS = --vendor debian \
+ 		--dir=$(DEBTREEDIR)/usr/share/applications

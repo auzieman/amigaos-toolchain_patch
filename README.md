@@ -19,8 +19,9 @@ exports to assemble the distribution.
 - Target: `powerpcspe` / `powerpc-linux-gnuspe`, ELF32 big endian, SPE GPR float.
 - Required distribution compiler: **GCC14**, with Trixie-era glibc2.41 and kernel6.12.
 - The GCC14 SPE thunk fix and full C++ rebuild/link/QEMU checks pass.
-- Directed rounding under the tested QEMU remains an open qualification gate;
-  SDK/runtime packaging and clean-root migration are not complete.
+- A private QEMU SPE rounding-state correction passes all nine C ABI checks.
+- GCC14 SDK/runtime packages and an apt-installed clean root are built;
+  normal sbuild zlib passes; the broader GCC14 rebuild is now in progress.
 - The next image milestone is a real apt/dpkg-managed Debian base with console,
   networking, apt and SSH; software X11/Enlightenment follow. 3D is deferred.
 - Earlier GCC8 packages are preserved bootstrap evidence, not final GCC14 outputs.

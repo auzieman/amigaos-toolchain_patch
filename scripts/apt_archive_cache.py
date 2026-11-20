@@ -14,6 +14,10 @@ def exchange(pool, directories):
     count = 0
     for directory in directories:
         for archive in directory.glob('*.deb'):
+            # sbuild generates these per job under identical names/versions.
+            # Sharing one can substitute another source's Build-Depends.
+            if archive.name.startswith('sbuild-build-depends-'):
+                continue
             if archive.is_symlink() or not archive.is_file():
                 continue
             try:

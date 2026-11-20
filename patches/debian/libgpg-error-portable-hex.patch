@@ -1,0 +1,18 @@
+--- a/src/gen-lock-obj.sh
++++ b/src/gen-lock-obj.sh
+@@ -75,7 +75,14 @@
+ if $CC -c conftest.$ac_ext; then :
+   ac_mtx_size=$($OBJDUMP -j .bss -t conftest.$ac_objext \
+          | $AWK $AWK_OPTION '
+-/mtx$/ { mtx_size = int("0x" $5) }
++/mtx$/ {
++  mtx_size = 0
++  for (i = 1; i <= length($5); i++) {
++    digit = index("0123456789abcdef", tolower(substr($5, i, 1))) - 1
++    if (digit < 0) exit 1
++    mtx_size = mtx_size * 16 + digit
++  }
++}
+ END { print mtx_size }')
+ else
+     echo "Can't determine mutex size"

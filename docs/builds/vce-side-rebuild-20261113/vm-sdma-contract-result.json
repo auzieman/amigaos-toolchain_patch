@@ -1,0 +1,23 @@
+{
+  "source_sha256": "9138b98488b43231c686ba462fe3cb432940de40f4125af5b78b6626296e2791",
+  "header_sha256": "0894d7a36e6c6fbdf2db660220b83450313159145ebb3afb9106065bc2be296c",
+  "gcc_major": "14.2.0",
+  "sdk_receipt_sha256": "2b43453f772fe7713cf7a956ec02a1e7f8089e5d4c448cd01a4b3a6ca233b6a3",
+  "results": [
+    {
+      "architecture": "native",
+      "exit": 0,
+      "stdout": "PASS 576 exact-emitter cases; high addresses and flags preserved\n"
+    },
+    {
+      "architecture": "spe",
+      "exit": 0,
+      "stdout": "PASS 576 exact-emitter cases; high addresses and flags preserved\n"
+    }
+  ],
+  "limits": [
+    "exact numeric packet emitters extracted; kernel allocation, scheduler and hardware swap not executed",
+    "PTE COPY payload serialization modeled independently, not complete VM updater",
+    "not hardware PTE readback or VA mapping proof"
+  ]
+}

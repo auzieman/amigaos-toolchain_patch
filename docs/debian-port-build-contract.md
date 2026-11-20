@@ -51,7 +51,8 @@ installed in the eventual system.
 ## Transition from bootstrap to normal package building
 
 1. Pin and validate patched compiler/binutils, Linux headers and bootstrap libc.
-   Current compiler is corrected GCC8.5; modern GCC restoration remains separate.
+   Current target compilation requires qualified GCC14 as selected in
+   profiles/compiler-policy.json. GCC8 bootstrap results remain historical.
 2. Index produced real packages and their sources in a private apt repository
    with architecture/version identities and provenance. Retain bootstrap/full
    distinctions and publish only verified artifacts. Configure repository trust

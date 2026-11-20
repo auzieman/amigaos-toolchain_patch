@@ -1,0 +1,56 @@
+--- a/debian/control
++++ b/debian/control
+@@ -13,14 +13,14 @@
+  pkg-config,
+  systemd-dev (>= 255~rc1-1),
+ Build-Depends-Arch:
+- libcmap-dev,
+- libcorosync-common-dev,
+- libcpg-dev,
+- libdlm-dev (>> 2),
+- libdlmcontrol-dev,
++ libcmap-dev <!pkg.lvm2.nocluster>,
++ libcorosync-common-dev <!pkg.lvm2.nocluster>,
++ libcpg-dev <!pkg.lvm2.nocluster>,
++ libdlm-dev (>> 2) <!pkg.lvm2.nocluster>,
++ libdlmcontrol-dev <!pkg.lvm2.nocluster>,
+  libedit-dev,
+- libquorum-dev,
+- libsanlock-dev,
++ libquorum-dev <!pkg.lvm2.nocluster>,
++ libsanlock-dev <!pkg.lvm2.nocluster>,
+  libselinux1-dev,
+  libsystemd-dev,
+  libudev-dev,
+@@ -96,6 +96,7 @@
+  This package includes the D-Bus daemon.
+ 
+ Package: lvm2-lockd
++Build-Profiles: <!pkg.lvm2.nocluster>
+ Architecture: linux-any
+ Pre-Depends:
+  ${misc:Pre-Depends},
+--- a/debian/rules
++++ b/debian/rules
+@@ -48,8 +48,8 @@
+ 	--enable-cmdlib
+ 	--enable-dmeventd
+ 	--enable-editline
+-	--enable-lvmlockd-dlm
+-	--enable-lvmlockd-sanlock
++	$(if $(filter pkg.lvm2.nocluster,$(DEB_BUILD_PROFILES)),--disable-lvmlockd-dlm,--enable-lvmlockd-dlm)
++	$(if $(filter pkg.lvm2.nocluster,$(DEB_BUILD_PROFILES)),--disable-lvmlockd-sanlock,--enable-lvmlockd-sanlock)
+ 	--enable-lvmpolld
+ 	--enable-notify-dbus
+ 	--enable-pkgconfig
+@@ -89,6 +89,10 @@
+ override_dh_auto_configure: $(patsubst %,dh_auto_configure.%,$(BUILDS))
+ override_dh_auto_build:     $(patsubst %,dh_auto_build.%,$(BUILDS))
+ override_dh_auto_install:   $(patsubst %,dh_auto_install.%,$(BUILDS))
++ifneq (,$(filter pkg.lvm2.nocluster,$(DEB_BUILD_PROFILES)))
++	# Remove only install files belonging to the omitted cluster daemon.
++	while read -r path; do rm -f "debian/build/install_deb/$$path"; done < debian/lvm2-lockd.install
++endif
+ 
+ dh_auto_configure.%:
+ 	mkdir -p debian/build/build_$*

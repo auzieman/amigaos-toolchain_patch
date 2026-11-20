@@ -1,0 +1,24 @@
+From: Tabor SPE toolchain project
+Subject: [PATCH] powerpcspe: use stack backchain for depth-zero PIC return address
+
+Carry the PowerPC count-zero frame correction into the restored SPE backend.
+With stack protection FRAME_GROWS_DOWNWARD makes frame_pointer_rtx name the
+local frame area, not the backchain. Loading a caller through that address
+reads an uninitialized stack slot. The GCC14 protected PIC reproducer emits
+lwz r9,16(r1) followed by lwz r31,4(r9); glibc dlsym likewise crashes when
+Perl loads FileHandle/IO under both user and full-system e500v2 QEMU.
+Use the actual stack pointer for count zero. Preserve deeper frame walking,
+stack protection and the other target backends.
+
+--- a/gcc/config/powerpcspe/powerpcspe.cc
++++ b/gcc/config/powerpcspe/powerpcspe.cc
+@@ -28091,3 +28091,9 @@
+       cfun->machine->ra_needs_full_frame = 1;
+ 
++      /* Stack protection makes FRAME name locals, not the backchain.
++         At depth zero the current SP names the actual saved backchain.  */
++      if (count == 0)
++        frame = stack_pointer_rtx;
++
++
+       return

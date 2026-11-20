@@ -1,0 +1,22 @@
+--- a/debian/control
++++ b/debian/control
+@@ -1,7 +1,7 @@
+ Source: qrencode
+ Priority: optional
+ Maintainer: NIIBE Yutaka <gniibe@fsij.org>
+-Build-Depends: debhelper (>= 13~), pkgconf, libpng-dev, libsdl2-dev, debhelper-compat (= 13)
++Build-Depends: debhelper (>= 13~), pkgconf, libpng-dev, libsdl2-dev <!nocheck>, debhelper-compat (= 13)
+ Standards-Version: 4.5.1
+ Section: libs
+ Homepage: https://fukuchi.org/works/qrencode/index.html.en
+--- a/debian/rules
++++ b/debian/rules
+@@ -9,7 +9,7 @@
+ 	dh $@
+ 
+ override_dh_auto_configure:
+-	dh_auto_configure -- --with-tests
++	dh_auto_configure -- --$(if $(filter nocheck,$(DEB_BUILD_OPTIONS)),without,with)-tests
+ 
+ override_dh_auto_test:
+ 	dh_auto_test

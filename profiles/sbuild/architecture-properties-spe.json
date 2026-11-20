@@ -1,0 +1,13 @@
+{
+  "package": "architecture-properties",
+  "uapi_version": "6.12.115-2+spe1",
+  "source_lock": "profiles/closure-prerequisite-sources.lock.json",
+  "source_cache": "closure-source-cache-003",
+  "source_patch": {
+    "path": "patches/debian/architecture-properties-spe-emulator.patch",
+    "sha256": "02d87db5a847107f73de4d2b0165170ef83e96534540bf2eb9562a21b80f0c55",
+    "version": "0.2.6",
+    "preserve_debian_version": true,
+    "changelog_entry": "Require the qualified SPE emulator when the cross execution wrapper cannot run natively."
+  }
+}

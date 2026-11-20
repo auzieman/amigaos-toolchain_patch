@@ -1,0 +1,105 @@
+--- a/debian/control
++++ b/debian/control
+@@ -4,11 +4,12 @@
+ Build-Depends: gettext, dpkg (>= 1.18.7), dpkg-dev (>= 1.17.14), xz-utils, file, quilt,
+  autoconf, gawk, debhelper-compat (= 13), rdfind, symlinks, netbase, gperf, bison,
+  linux-libc-dev (>= 3.9) [linux-any],
+- libaudit-dev [linux-any], libcap-dev [linux-any] <!stage2>, libselinux1-dev [linux-any] <!stage2>,
++ libaudit-dev [linux-any] <!stage2>, libcap-dev [linux-any] <!stage2>, libselinux1-dev [linux-any] <!stage2>,
+  mig-for-host (>= 1.8+git20200618-7~) [hurd-any], gnumach-dev (>= 2:1.8+git20200710-2~) [hurd-any],
+  hurd-dev (>= 1:0.9.git20201127-4~) [hurd-any] | hurd-headers-dev [hurd-any],
+- binutils-for-host (>= 2.38),
+- g++-14-for-host, g++-14-multilib [amd64 i386 mips mipsel mipsn32 mipsn32el mips64 mips64el mipsr6 mipsr6el mipsn32r6 mipsn32r6el mips64r6 mips64r6el powerpc ppc64 s390x sparc sparc64 x32] <!nobiarch>,
++ binutils-for-host (>= 2.38) [!powerpcspe],
++ tabor-spe-toolchain (>= 14.2.0+spe5) [powerpcspe],
++ g++-14-for-host [!powerpcspe], g++-14-multilib [amd64 i386 mips mipsel mipsn32 mipsn32el mips64 mips64el mipsr6 mipsr6el mipsn32r6 mipsn32r6el mips64r6 mips64r6el powerpc ppc64 s390x sparc sparc64 x32] <!nobiarch>,
+  g++-14-for-host (>= 14.1.0-4) [arm64],
+  python3:native,
+  libidn2-0 (>= 2.0.5~) <!nocheck>,
+@@ -157,7 +158,7 @@
+  slow services like LDAP, NIS or NIS+.
+ 
+ Package: libc6
+-Architecture: amd64 arc arm64 armel armhf hppa i386 loong64 m68k mips mipsel mipsn32 mipsn32el mips64 mips64el mipsr6 mipsr6el mipsn32r6 mipsn32r6el mips64r6 mips64r6el nios2 powerpc ppc64 ppc64el riscv64 sparc sparc64 s390x sh3 sh4 x32
++Architecture: amd64 arc arm64 armel armhf hppa i386 loong64 m68k mips mipsel mipsn32 mipsn32el mips64 mips64el mipsr6 mipsr6el mipsn32r6 mipsn32r6el mips64r6 mips64r6el nios2 powerpc powerpcspe ppc64 ppc64el riscv64 sparc sparc64 s390x sh3 sh4 x32
+ Section: libs
+ Priority: optional
+ Multi-Arch: same
+@@ -187,7 +188,7 @@
+  and the standard math library, as well as many others.
+ 
+ Package: libc6-dev
+-Architecture: amd64 arc arm64 armel armhf hppa i386 loong64 m68k mips mipsel mipsn32 mipsn32el mips64 mips64el mipsr6 mipsr6el mipsn32r6 mipsn32r6el mips64r6 mips64r6el nios2 powerpc ppc64 ppc64el riscv64 sparc sparc64 s390x sh3 sh4 x32
++Architecture: amd64 arc arm64 armel armhf hppa i386 loong64 m68k mips mipsel mipsn32 mipsn32el mips64 mips64el mipsr6 mipsr6el mipsn32r6 mipsn32r6el mips64r6 mips64r6el nios2 powerpc powerpcspe ppc64 ppc64el riscv64 sparc sparc64 s390x sh3 sh4 x32
+ Section: libdevel
+ Priority: optional
+ Multi-Arch: same
+@@ -202,7 +203,7 @@
+  and link programs which use the standard C library.
+ 
+ Package: libc6-dbg
+-Architecture: amd64 arc arm64 armel armhf hppa i386 loong64 m68k mips mipsel mipsn32 mipsn32el mips64 mips64el mipsr6 mipsr6el mipsn32r6 mipsn32r6el mips64r6 mips64r6el nios2 powerpc ppc64 ppc64el riscv64 sparc sparc64 s390x sh3 sh4 x32
++Architecture: amd64 arc arm64 armel armhf hppa i386 loong64 m68k mips mipsel mipsn32 mipsn32el mips64 mips64el mipsr6 mipsr6el mipsn32r6 mipsn32r6el mips64r6 mips64r6el nios2 powerpc powerpcspe ppc64 ppc64el riscv64 sparc sparc64 s390x sh3 sh4 x32
+ Section: debug
+ Priority: optional
+ Multi-Arch: same
+@@ -215,7 +216,7 @@
+ 
+ Package: libc6-udeb
+ Package-Type: udeb
+-Architecture: amd64 arc arm64 armel armhf hppa i386 loong64 m68k mips mipsel mipsn32 mipsn32el mips64 mips64el mipsr6 mipsr6el mipsn32r6 mipsn32r6el mips64r6 mips64r6el nios2 powerpc ppc64 ppc64el riscv64 sparc sparc64 s390x sh3 sh4 x32
++Architecture: amd64 arc arm64 armel armhf hppa i386 loong64 m68k mips mipsel mipsn32 mipsn32el mips64 mips64el mipsr6 mipsr6el mipsn32r6 mipsn32r6el mips64r6 mips64r6el nios2 powerpc powerpcspe ppc64 ppc64el riscv64 sparc sparc64 s390x sh3 sh4 x32
+ Section: debian-installer
+ Priority: optional
+ Provides: libc6, libc-udeb, libnss-dns-udeb, libnss-files-udeb
+--- a/debian/control.in/main
++++ b/debian/control.in/main
+@@ -4,11 +4,12 @@
+ Build-Depends: gettext, dpkg (>= 1.18.7), dpkg-dev (>= 1.17.14), xz-utils, file, quilt,
+  autoconf, gawk, debhelper-compat (= 13), rdfind, symlinks, netbase, gperf, bison,
+  linux-libc-dev (>= 3.9) [linux-any],
+- libaudit-dev [linux-any], libcap-dev [linux-any] <!stage2>, libselinux1-dev [linux-any] <!stage2>,
++ libaudit-dev [linux-any] <!stage2>, libcap-dev [linux-any] <!stage2>, libselinux1-dev [linux-any] <!stage2>,
+  mig-for-host (>= 1.8+git20200618-7~) [hurd-any], gnumach-dev (>= 2:1.8+git20200710-2~) [hurd-any],
+  hurd-dev (>= 1:0.9.git20201127-4~) [hurd-any] | hurd-headers-dev [hurd-any],
+- binutils-for-host (>= 2.38),
+- g++@DEB_GCC_VERSION@-for-host, g++@DEB_GCC_VERSION@-multilib [amd64 i386 mips mipsel mipsn32 mipsn32el mips64 mips64el mipsr6 mipsr6el mipsn32r6 mipsn32r6el mips64r6 mips64r6el powerpc ppc64 s390x sparc sparc64 x32] <!nobiarch>,
++ binutils-for-host (>= 2.38) [!powerpcspe],
++ tabor-spe-toolchain (>= 14.2.0+spe5) [powerpcspe],
++ g++@DEB_GCC_VERSION@-for-host [!powerpcspe], g++@DEB_GCC_VERSION@-multilib [amd64 i386 mips mipsel mipsn32 mipsn32el mips64 mips64el mipsr6 mipsr6el mipsn32r6 mipsn32r6el mips64r6 mips64r6el powerpc ppc64 s390x sparc sparc64 x32] <!nobiarch>,
+  g++@DEB_GCC_VERSION@-for-host (>= 14.1.0-4) [arm64],
+  python3:native,
+  libidn2-0 (>= 2.0.5~) <!nocheck>,
+--- a/debian/rules.d/control.mk
++++ b/debian/rules.d/control.mk
+@@ -2,7 +2,7 @@
+ libc0_3_archs := hurd-i386 hurd-amd64
+ libc6_archs   := amd64 arc arm64 armel armhf hppa i386 loong64 m68k \
+                  mips mipsel mipsn32 mipsn32el mips64 mips64el mipsr6 mipsr6el \
+-                 mipsn32r6 mipsn32r6el mips64r6 mips64r6el nios2 powerpc ppc64 ppc64el riscv64 \
++                 mipsn32r6 mipsn32r6el mips64r6 mips64r6el nios2 powerpc powerpcspe ppc64 ppc64el riscv64 \
+                  sparc sparc64 s390x sh3 sh4 x32
+ libc6_1_archs := alpha
+ 
+--- /dev/null
++++ b/debian/sysdeps/powerpcspe.mk
+@@ -0,0 +1,9 @@
++# Experimental Tabor/e500v2 SPE ABI; do not use generic PowerPC multilib.
++# The qualified GCC14 SDK supplies the unversioned SPE compiler entrypoints.
++CC = $(DEB_HOST_GNU_TYPE)-gcc
++CXX = $(DEB_HOST_GNU_TYPE)-g++
++# Select explicit cross binutils for target linker-script generation.
++export OBJCOPY = $(DEB_HOST_GNU_TYPE)-objcopy
++export OBJDUMP = $(DEB_HOST_GNU_TYPE)-objdump
++extra_cflags = -mcpu=8548 -mabi=spe -mspe -mfloat-gprs=double -mlong-double-128
++extra_config_options = --disable-multi-arch --disable-werror
+--- a/debian/rules.d/control.mk
++++ b/debian/rules.d/control.mk
+@@ -3,6 +3,6 @@
+ libc6_archs   := amd64 arc arm64 armel armhf hppa i386 loong64 m68k \
+                  mips mipsel mipsn32 mipsn32el mips64 mips64el mipsr6 mipsr6el \
+-                 mipsn32r6 mipsn32r6el mips64r6 mips64r6el nios2 powerpc ppc64 ppc64el riscv64 \
++                 mipsn32r6 mipsn32r6el mips64r6 mips64r6el nios2 powerpc powerpcspe ppc64 ppc64el riscv64 \
+                  sparc sparc64 s390x sh3 sh4 x32
+ libc6_1_archs := alpha
+ 

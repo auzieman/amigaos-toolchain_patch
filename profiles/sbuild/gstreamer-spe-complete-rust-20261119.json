@@ -1,0 +1,24 @@
+{
+  "package": "gstreamer1.0",
+  "source_patch": {
+    "path": "patches/debian/gstreamer-spe-complete-rust-20261119.patch",
+    "sha256": "2a239392d9af44080ae843d9c11664a7a3e8383d9c499dee33d213a7fd4f8c5b",
+    "version": "1.26.2-2+spe3",
+    "changelog_entry": "Require the complete pinned SPE Rust support package and native introspection tools."
+  },
+  "source_lock": "profiles/gstreamer-spe-sources.lock.json",
+  "source_cache": "desktop-full-desktop-source-cache-001",
+  "uapi_version": "6.12.115-2+spe1",
+  "build_input_checks": [
+    {
+      "package": "tabor-rust-spe-cross",
+      "version": "1.85.1+spe2",
+      "files": {},
+      "rust_spe_modes": [
+        "unwind",
+        "abort",
+        "test"
+      ]
+    }
+  ]
+}

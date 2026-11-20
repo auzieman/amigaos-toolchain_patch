@@ -1,0 +1,18 @@
+{
+  "version": "2.41-12+deb13u4",
+  "purpose": "Existing SPE runtime restoration carried as Debian quilt patches; GCC14/full Debian packaging is registered separately.",
+  "patches": [
+    {
+      "path": "patches/glibc/0001-restore-historical-e500-sysdeps.patch",
+      "sha256": "141c17f4275a0e70c863702edb23ba743d7c72a40d812107f7ca2d6bd5ab08c8"
+    },
+    {
+      "path": "patches/glibc/0002-powerpc-restore-spe-selection-and-state.patch",
+      "sha256": "aa9b1b61ff308f757f76529407b8278d4ae2f090d19f02c26990651fa3ca6634"
+    },
+    {
+      "path": "patches/glibc/0003-e500-port-internal-syscall-interface.patch",
+      "sha256": "cb2f7e97722413cc4dc2a8519840fb4bde88c0d3a06d71b5daf3acea319f9e80"
+    }
+  ]
+}

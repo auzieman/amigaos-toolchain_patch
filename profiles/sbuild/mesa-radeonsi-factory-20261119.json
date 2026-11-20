@@ -1,0 +1,23 @@
+{
+  "defaults": "profiles/sbuild/libx11.json",
+  "registry": "profiles/port-package-overrides-radeonsi-20261119.json",
+  "scope": "Candidate Debian Mesa RadeonSI package build with complete console-tested source delta and X11 support",
+  "packages": [
+    "mesa"
+  ],
+  "bootstrap_packages": [],
+  "concurrency": 1,
+  "build_jobs": {
+    "mesa": 2
+  },
+  "configure_cache_sources": [],
+  "patch_series": {},
+  "require_patched_sources": [],
+  "force_full_rebuild": [
+    "mesa"
+  ],
+  "prefetch_frozen_native_archives": true,
+  "require_clean_predecessor": false,
+  "max_failed_attempts": 2,
+  "bootstrap": false
+}

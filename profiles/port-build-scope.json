@@ -19,12 +19,22 @@
     "gem2deb": "Ruby packaging helper; review native role instead of automatically porting a Ruby toolchain.",
     "ruby3.3": "No selected desktop runtime requires Ruby at this stage; base C libraries use their supported bootstrap profiles when necessary.",
     "sphinx": "Native documentation helper is already provisioned; no further target documentation-tool port is selected.",
-    "gobject-introspection": "Review native generator versus required target library role before scheduling this chain.",
     "systemtap": "Do not build a target tracing suite automatically; establish any required SDK/header-only output first."
   },
   "not_selected": [
     "new Fortran/Go/Java compiler or runtime port",
     "target web server stack for optional plugin outputs",
     "full VM132 application inventory before the desktop works"
+  ],
+  "boot_environment_reference": "profiles/images/a1222-debian-parity.json",
+  "required_introspection_producer": "gobject-introspection provides target libgirepository/development and Multi-Arch:same GIR packaging dependencies; native generators remain native.",
+  "selected_workstation_applications": [
+    "geany",
+    "gimp",
+    "libreoffice"
+  ],
+  "requested_ports_pending_target_review": [
+    "midori or firefox-esr",
+    "Zed editor (not the Debian OCaml library zed)"
   ]
 }

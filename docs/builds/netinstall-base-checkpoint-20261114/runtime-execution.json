@@ -1,0 +1,82 @@
+{
+  "status": "final-libc-and-gcc-runtime-execution-passed",
+  "scope": "Diagnostic extracted library root, not an installed base or system boot",
+  "inputs": [
+    {
+      "file": "libc6_2.41-12+deb13u4_powerpcspe.deb",
+      "sha256": "a8aa43797709a69566ff943f9f67f6524045e054194922a9a7af723c0a8eebd0"
+    },
+    {
+      "file": "libatomic1_14.2.0+spe1_powerpcspe.deb",
+      "sha256": "55c9b3df02b9003b2469fffffe2dc7970347cfbeab9e01126258f530fa4f5ef7"
+    },
+    {
+      "file": "libstdc++6_14.2.0+spe1_powerpcspe.deb",
+      "sha256": "543b5e93fe130a1e35db25b32758afbed17517d03c711351e4f9859a26d8ac7a"
+    },
+    {
+      "file": "libgcc-s1_14.2.0+spe1_powerpcspe.deb",
+      "sha256": "a45ea42a93a2bd4ea033447d1eec6110213b48e8bbe10df93b960853f0c0c8cd"
+    }
+  ],
+  "results": [
+    {
+      "command": [
+        "/srv/data1/tabor-shared-sdk/26ffb70b80ed99a56a5a8f091efb40162d61786ed00a0e138dea90228c746f3f/usr/lib/tabor-spe-toolchain/bin/powerpc-linux-gnuspe-gcc",
+        "-mcpu=8548",
+        "-mabi=spe",
+        "-mspe",
+        "-mfloat-gprs=double",
+        "-mlong-double-128",
+        "-D_TIME_BITS=64",
+        "-D_FILE_OFFSET_BITS=64",
+        "/srv/data1/tabor-build/linux-live-001/work/final-runtime-execution-20261114-001/probe.c",
+        "-o",
+        "/srv/data1/tabor-build/linux-live-001/work/final-runtime-execution-20261114-001/probe"
+      ],
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "command": [
+        "/srv/data1/tabor-build/linux-live-001/work/qemu-spe-rounding-20261113-001/build/qemu-ppc",
+        "-cpu",
+        "e500v2",
+        "-L",
+        "/srv/data1/tabor-build/linux-live-001/work/final-runtime-execution-20261114-001/root",
+        "/srv/data1/tabor-build/linux-live-001/work/final-runtime-execution-20261114-001/probe"
+      ],
+      "exit": 0,
+      "output": "C_RUNTIME_OK time_t=8 value=3.75\n"
+    },
+    {
+      "command": [
+        "/srv/data1/tabor-shared-sdk/26ffb70b80ed99a56a5a8f091efb40162d61786ed00a0e138dea90228c746f3f/usr/lib/tabor-spe-toolchain/bin/powerpc-linux-gnuspe-g++",
+        "-mcpu=8548",
+        "-mabi=spe",
+        "-mspe",
+        "-mfloat-gprs=double",
+        "-mlong-double-128",
+        "-D_TIME_BITS=64",
+        "-D_FILE_OFFSET_BITS=64",
+        "/srv/data1/tabor-build/linux-live-001/work/final-runtime-execution-20261114-001/probe.cpp",
+        "-o",
+        "/srv/data1/tabor-build/linux-live-001/work/final-runtime-execution-20261114-001/probe"
+      ],
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "command": [
+        "/srv/data1/tabor-build/linux-live-001/work/qemu-spe-rounding-20261113-001/build/qemu-ppc",
+        "-cpu",
+        "e500v2",
+        "-L",
+        "/srv/data1/tabor-build/linux-live-001/work/final-runtime-execution-20261114-001/root",
+        "/srv/data1/tabor-build/linux-live-001/work/final-runtime-execution-20261114-001/probe"
+      ],
+      "exit": 0,
+      "output": "CXX_RUNTIME_OK 3.75\n"
+    }
+  ]
+}

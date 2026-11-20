@@ -8,6 +8,8 @@ import shlex
 import subprocess
 import tarfile
 from pathlib import Path
+from patch_series_preflight import validate_patch_series
+from compiler_input_preflight import validate_compiler_inputs
 
 p = argparse.ArgumentParser(description=__doc__)
 p.add_argument('--run-id', required=True)
@@ -32,6 +34,17 @@ assert policy['required_gcc_major'] == 14
 assert policy['qualification_status'] == 'passed' and policy.get('qualified_sdk_receipt'), 'Package compilation blocked: GCC14 SPE SDK qualification and build-root migration are pending; GCC8 is not permitted'
 
 plan = json.loads((project / a.plan).read_text())
+assert 1 <= plan['concurrency'] <= 12, 'Dispatch concurrency must be between one and twelve'
+from bounded_build_dispatch import completed_jobs
+list(completed_jobs([], lambda _: 0, plan['concurrency'], lambda _: None, lambda: False))
+validate_patch_series(project, plan)
+defaults = json.loads((project / plan['defaults']).read_text())
+validate_compiler_inputs(project, defaults, policy)
+if plan.get('qualification_only'):
+    selected = set(plan['packages']) | set(plan.get('bootstrap_packages', []))
+    assert selected and selected <= set(policy.get('qualification_sources', [])), 'Qualification retry exceeds reviewed source set'
+else:
+    assert policy.get('sbuild_consumer_qualification') == 'passed', 'Broad queue blocked pending normal GCC14 sbuild consumer qualification'
 builder = json.loads((project / 'profiles/images/debian-package-builder.json').read_text())
 requested = set(plan['packages']) | set(plan.get('bootstrap_packages', []))
 assert requested <= set(builder['packages']), 'Plan sources absent from builder inventory: ' + str(sorted(requested - set(builder['packages'])))
@@ -54,7 +67,6 @@ for unit in ['tabor-port-pipeline', 'tabor-port-pipeline-next', 'tabor-ready-bat
 snapshot = base + '/submissions/' + a.run_id + '/project'
 remote(['python3', '-c', 'from pathlib import Path;Path(' + repr(snapshot) + ').mkdir(parents=True,exist_ok=False)'])
 payload = io.BytesIO()
-defaults = json.loads((project / 'profiles/sbuild/libx11.json').read_text())
 paths = ['scripts', 'profiles', 'patches', 'packaging', 'bench']
 if defaults.get('configure_cache'):
     paths += [x['path'] for x in defaults['configure_cache']['evidence']]
@@ -73,4 +85,8 @@ command=['systemd-run', '--unit='+submission_unit, '--collect',
     '--output', base + '/work/' + a.run_id]
 if a.after_run:command.extend(['--after-receipt',base+'/work/'+a.after_run+'/receipt.json'])
 remote(command,root=True)
+if a.after_run:
+    remote(['python3', '-c',
+        'import sys;sys.path.insert(0,' + repr(snapshot + '/scripts') + ');'
+        'from build_workspace import point;point(' + repr(base) + ',"queued",' + repr(base + '/work/' + a.run_id) + ')'], root=True)
 print('Submitted scoped Debian port pipeline:', a.run_id)

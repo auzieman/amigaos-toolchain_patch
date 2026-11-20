@@ -1,0 +1,21 @@
+{
+  "defaults": "profiles/sbuild/libx11.json",
+  "registry": "profiles/port-package-overrides.json",
+  "scope": "Single Mesa demo utility producer for bounded A1222 GL renderer diagnosis; dose gated, no compositor activation",
+  "packages": [
+    "mesa-demos"
+  ],
+  "bootstrap_packages": [],
+  "concurrency": 1,
+  "build_jobs": {
+    "mesa-demos": 2
+  },
+  "configure_cache_sources": [],
+  "patch_series": {},
+  "require_patched_sources": [],
+  "force_full_rebuild": [],
+  "prefetch_frozen_native_archives": true,
+  "require_clean_predecessor": false,
+  "max_failed_attempts": 2,
+  "bootstrap": false
+}

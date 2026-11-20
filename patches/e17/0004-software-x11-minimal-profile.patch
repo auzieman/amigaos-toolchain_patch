@@ -1,0 +1,76 @@
+--- a/debian/control
++++ b/debian/control
+@@ -7,15 +7,16 @@
+  Andreas Metzler <ametzler@debian.org>,
+ Build-Conflicts: systemctl
+ Build-Depends:
+- bluez [linux-any],
+- connman-dev,
++ bluez [linux-any] <!tabor-minimal>,
++ connman-dev <!tabor-minimal>,
+  debhelper-compat (= 13),
+  imagemagick,
+  libasound2-dev,
+- libbluetooth-dev,
++ libbluetooth-dev <!tabor-minimal>,
+  libecore-bin,
+  libeet-bin,
+  libefl-all-dev (>= 1.28.0),
++ libpixman-1-dev,
+  libexif-dev,
+  libpam0g-dev,
+  libxcb-keysyms1-dev,
+@@ -23,11 +24,11 @@
+  libxext-dev,
+  libxkbcommon-x11-dev,
+  meson,
+- rfkill,
+- systemd-dev,
++ rfkill <!tabor-minimal>,
++ systemd-dev <!tabor-minimal>,
+  uuid-dev,
+- wayland-protocols,
+- xwayland,
++ wayland-protocols <!tabor-minimal>,
++ xwayland <!tabor-minimal>,
+ Build-Depends-Indep: doxygen
+ Standards-Version: 4.6.2
+ Vcs-Git: https://salsa.debian.org/pkg-e-team/e.git
+@@ -41,8 +42,6 @@
+  default-dbus-session-bus | dbus-session-bus,
+  enlightenment-data (= ${source:Version}),
+  libedje-bin,
+- libevas1-engines-drm,
+- libevas1-engines-wayland,
+  libevas1-engines-x,
+  ${misc:Depends},
+  ${shlibs:Depends},
+--- a/debian/rules
++++ b/debian/rules
+@@ -12,7 +12,16 @@
+ 
+ override_dh_auto_configure:
+ 	dh_auto_configure --verbose -- \
+-		-Dwl=true
++		-Dwl=false \
++		-Dbluez5=false \
++		-Dconnman=false \
++		-Dsystemd=false \
++		-Delput=false \
++		-Ddevice-udev=false \
++		-Dmount-udisks=false \
++		-Dmount-eeze=false \
++		-Dbattery=false \
++		-Dgesture-recognition=false
+ 
+ execute_before_dh_install:
+ 	rm -f debian/tmp/usr/share/enlightenment/COPYING
+--- a/debian/enlightenment-data.install
++++ b/debian/enlightenment-data.install
+@@ -10,6 +10,5 @@
+ usr/share/icons
+ usr/share/locale
+ usr/share/pixmaps/enlightenment-askpass.png
+-usr/share/wayland-sessions/enlightenment-wayland.desktop
+ usr/share/xdg-desktop-portal/enlightenment-portals.conf
+ usr/share/xsessions

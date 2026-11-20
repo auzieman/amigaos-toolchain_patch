@@ -1,0 +1,25 @@
+{
+  "package": "nano",
+  "source_lock": "profiles/base-image-seeds-20261113.lock.json",
+  "source_cache": "base-image-source-cache-20261113",
+  "extra_receipts": [],
+  "scope": "GCC14 shared foundation for Debian sbuild consumers; pinned older library receipts are bootstrap dependency inputs and require GCC14 rebuild before final distribution acceptance.",
+  "native_root_receipt": "work/gcc14-shared-buildd-20261113-008/receipt.json",
+  "native_root_receipt_sha256": "8ee155e6af0c7b3ad8fa668ef282f938aaa75384d2e9abe2c1ee3bcb7bde1d05",
+  "host_architecture": "powerpcspe",
+  "native_toolchain_inputs": [
+    {
+      "receipt": "work/gcc14-sdk-package-20261113-005/receipt.json",
+      "receipt_sha256": "3b84e9688f961b1b30ceb1225fc41c51a1268d7cb80949d31ed70d8aa64c26e1",
+      "file": "tabor-spe-toolchain_14.2.0+spe5_amd64.deb"
+    }
+  ],
+  "base_lock": "profiles/trixie-spe-gcc14-base.lock.json",
+  "uapi_version": "6.12.115-2+spe1",
+  "cross_core_version": "1.0+spe12",
+  "native_archive_lock": "profiles/trixie-spe-base.lock.json",
+  "quilt_patch_series": {
+    "path": "patches/nano/series.json",
+    "sha256": "15ad276db78eae7117eb1ffe8185de28225d850ee8fe5a664a14eeb0a3dda264"
+  }
+}

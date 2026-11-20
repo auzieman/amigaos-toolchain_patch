@@ -1,0 +1,15 @@
+{
+  "exit": 25,
+  "root_boot_tested": false,
+  "log_sha256": "a778f0d3c7d32e55e64381f965341ccbafe740ac1acbd2ed5266b55a50ecad7a",
+  "command": [
+    "mmdebstrap",
+    "--mode=root",
+    "--architectures=powerpcspe",
+    "--variant=minbase",
+    "--include=apt,bash,coreutils,dpkg,base-passwd,passwd,login,debconf,perl-base,libpam-runtime,libpam-modules,systemd-sysv,udev,openssh-server",
+    "tabor-trixie",
+    "/srv/data1/tabor-build/linux-live-001/work/base-boot-probe-20261114-001/installed-root",
+    "deb [signed-by=/srv/data1/tabor-build/linux-live-001/work/base-boot-probe-20261114-001/repo/keyrings/tabor-archive.gpg] file:/srv/data1/tabor-build/linux-live-001/work/base-boot-probe-20261114-001/repo tabor-trixie main"
+  ]
+}

@@ -1,0 +1,60 @@
+--- a/gcc/config/powerpcspe/powerpcspe.cc
++++ b/gcc/config/powerpcspe/powerpcspe.cc
+@@ -81,6 +81,7 @@
+ #include "rtx-vector-builder.h"
+ 
+ /* This file should be included last.  */
++#include "targhooks.h"
+ #include "target-def.h"
+ 
+ #ifndef TARGET_NO_PROTOTYPE
+@@ -91,6 +92,7 @@
+ #define max(A,B)	((A) > (B) ? (A) : (B))
+ 
+ static pad_direction rs6000_function_arg_padding (machine_mode, const_tree);
++static HARD_REG_SET rs6000_spe_zero_call_used_regs (HARD_REG_SET);
+ 
+ /* Structure used to define the rs6000 stack */
+ typedef struct rs6000_stack {
+@@ -1971,6 +1973,9 @@
+ 
+ #undef TARGET_CUSTOM_FUNCTION_DESCRIPTORS
+ #define TARGET_CUSTOM_FUNCTION_DESCRIPTORS 1
++
++#undef TARGET_ZERO_CALL_USED_REGS
++#define TARGET_ZERO_CALL_USED_REGS rs6000_spe_zero_call_used_regs
+ 
+ #undef TARGET_HARD_REGNO_NREGS
+ #define TARGET_HARD_REGNO_NREGS rs6000_hard_regno_nregs_hook
+@@ -43902,6 +43907,30 @@
+ { setup_incoming_varargs (cum, arg.mode, const_cast<tree> (arg.type),
+                           pretend_size, no_rtl); }
+ 
++/* Clear the full 64-bit SPE GPR without introducing constant-pool memory
++   references after register allocation.  Keep other target modes unchanged. */
++static HARD_REG_SET
++rs6000_spe_zero_call_used_regs (HARD_REG_SET need_zeroed_hardregs)
++{
++  if (!TARGET_SPE)
++    return default_zero_call_used_regs (need_zeroed_hardregs);
++
++  HARD_REG_SET cleared;
++  CLEAR_HARD_REG_SET (cleared);
++  for (unsigned int regno = 0; regno < FIRST_PSEUDO_REGISTER; ++regno)
++    if (INT_REGNO_P (regno)
++        && TEST_HARD_REG_BIT (need_zeroed_hardregs, regno))
++      {
++        rtx reg = gen_rtx_REG (V2SImode, regno);
++        emit_insn (gen_xorv2si3 (reg, reg, reg));
++        SET_HARD_REG_BIT (cleared, regno);
++        CLEAR_HARD_REG_BIT (need_zeroed_hardregs, regno);
++      }
++  if (!hard_reg_set_empty_p (need_zeroed_hardregs))
++    cleared |= default_zero_call_used_regs (need_zeroed_hardregs);
++  return cleared;
++}
++
+ struct gcc_target targetm = TARGET_INITIALIZER;
+ 
+ #include "gt-powerpcspe.h"
+

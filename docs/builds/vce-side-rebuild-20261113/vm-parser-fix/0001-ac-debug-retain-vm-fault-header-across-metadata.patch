@@ -1,0 +1,25 @@
+--- a/src/amd/common/ac_debug.c
++++ b/src/amd/common/ac_debug.c
+@@ -117,7 +117,8 @@
+       return false;
+ 
+    while (fgets(line, sizeof(line), p)) {
+-      char *msg, len;
++      char *msg;
++      size_t len;
+ 
+       if (!line[0] || line[0] == '\n')
+          continue;
+@@ -188,7 +189,11 @@
+                   fault = true;
+             }
+          }
+-         progress = 0;
++         /* Kernel process attribution or other metadata can appear between
++          * the fault header and its address. Keep waiting for the address.
++          */
++         if (fault)
++            progress = 0;
+          break;
+       default:
+          progress = 0;

@@ -1,0 +1,46 @@
+{
+  "defaults": "profiles/sbuild/libx11.json",
+  "registry": "profiles/port-package-overrides.json",
+  "scope": "Bounded GCC14 app factory: patched EFL, measured GTK/introspection producer, then selected editor, image, browser and music sources; dose/sbuild gate each source",
+  "packages": [
+    "efl",
+    "gobject-introspection",
+    "gtk+3.0",
+    "geany",
+    "gimp",
+    "netsurf",
+    "mousepad",
+    "audacious",
+    "libreoffice"
+  ],
+  "bootstrap_packages": [],
+  "concurrency": 2,
+  "build_jobs": {
+    "efl": 2,
+    "gobject-introspection": 2,
+    "gtk+3.0": 2,
+    "geany": 2,
+    "gimp": 2,
+    "netsurf": 2,
+    "mousepad": 2,
+    "audacious": 2,
+    "libreoffice": 2
+  },
+  "configure_cache_sources": [],
+  "patch_series": {
+    "efl": {
+      "path": "patches/efl/series.json",
+      "sha256": "ef82c8f1bf2794bde1622ee812a996e08b43f5b625155ed80831e492268dbc72"
+    }
+  },
+  "require_patched_sources": [
+    "efl"
+  ],
+  "force_full_rebuild": [
+    "efl"
+  ],
+  "prefetch_frozen_native_archives": true,
+  "require_clean_predecessor": false,
+  "max_failed_attempts": 2,
+  "bootstrap": false
+}

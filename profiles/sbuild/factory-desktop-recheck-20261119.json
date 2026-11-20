@@ -1,0 +1,41 @@
+{
+  "defaults": "profiles/sbuild/libx11.json",
+  "registry": "profiles/port-package-overrides.json",
+  "scope": "Recheck requested desktop applications after shared native GIR tool repair and corrected sparse source preparation",
+  "packages": [
+    "e17",
+    "terminology",
+    "efl",
+    "gst-plugins-base1.0",
+    "gtk+3.0",
+    "geany",
+    "netsurf",
+    "audacious",
+    "mousepad",
+    "gimp",
+    "mesa-demos"
+  ],
+  "bootstrap_packages": [],
+  "concurrency": 2,
+  "build_jobs": {
+    "e17": 2,
+    "terminology": 2,
+    "efl": 2,
+    "gst-plugins-base1.0": 2,
+    "gtk+3.0": 2,
+    "geany": 2,
+    "netsurf": 2,
+    "audacious": 2,
+    "mousepad": 2,
+    "gimp": 2,
+    "mesa-demos": 2
+  },
+  "configure_cache_sources": [],
+  "patch_series": {},
+  "require_patched_sources": [],
+  "force_full_rebuild": [],
+  "prefetch_frozen_native_archives": true,
+  "require_clean_predecessor": false,
+  "max_failed_attempts": 2,
+  "bootstrap": false
+}

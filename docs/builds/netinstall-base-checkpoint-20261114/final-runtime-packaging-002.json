@@ -1,0 +1,47 @@
+{
+  "status": "debian-packages-built-not-target-installed",
+  "gcc_major": 14,
+  "build_root_only": false,
+  "compiler_receipt_sha256": "6ffbc8d139a62e6ca8c53242e8a880beb039e61f1fff9ca0901874207f6e0536",
+  "input_libraries": {
+    "libgcc_s.so.1": "81c43041424c096738b0ddab3d3cbbd480a82b913873254c4ea75d2c7d0e0c82",
+    "libstdc++.so.6.0.33": "98ef824492c7277b667d861bac7cd7d6cded3b1917077cfbfbf6ed40803f958b",
+    "libatomic.so.1.2.0": "13f719e7feabcd1b0253f5b1cdc02eb86f22037f6e2c5b3ad8d5ac1257918819",
+    "libatomic.a": "26636dcdd39b7ca8e24243ecab09241b1ee0443035249d517a7f029a84258f72"
+  },
+  "recipe_sha256": "69dd54bc96179d52c1f414fc75b614d99b976f14870dd2b9e5ff8537a9be2379",
+  "packages": {
+    "libstdc++6_14.2.0+spe2_powerpcspe.deb": {
+      "sha256": "28425bfd3e25ad2c87fdaad7902e887e46377e657fa4e13c8e8cb97a8144b173",
+      "bytes": 4814968,
+      "architecture": "powerpcspe"
+    },
+    "libatomic1_14.2.0+spe2_powerpcspe.deb": {
+      "sha256": "c2ed825df23f613ba68775915dd8be80a8a15e1daca1ecb56b48b6b31c25eedd",
+      "bytes": 48248,
+      "architecture": "powerpcspe"
+    },
+    "libatomic-14-dev_14.2.0+spe2_powerpcspe.deb": {
+      "sha256": "ad5dd1661648685b92d35b131b828e7ad5ca6004f4ebafb01ddee55521fe2df1",
+      "bytes": 48068,
+      "architecture": "powerpcspe"
+    },
+    "libgcc-s1_14.2.0+spe2_powerpcspe.deb": {
+      "sha256": "c17bc588497bc53873a35f6231981c7c0ba15a3e01f21d841d077ecd268a1aed",
+      "bytes": 194916,
+      "architecture": "powerpcspe"
+    }
+  },
+  "target_installed": false,
+  "compiler": {
+    "gcc_major": 14,
+    "sdk_receipt_sha256": "3b84e9688f961b1b30ceb1225fc41c51a1268d7cb80949d31ed70d8aa64c26e1"
+  },
+  "package": "tabor-gcc14-runtime",
+  "source_version": "14.2.0+spe2",
+  "build_profiles": "recorded-runtime-packaging",
+  "bootstrap": false,
+  "required_full_rebuild": false,
+  "scope": "Debhelper packaging of exact qualified GCC14 runtime bytes; no compiler rebuild",
+  "qualified_sdk_path": "/srv/data1/tabor-shared-sdk/26ffb70b80ed99a56a5a8f091efb40162d61786ed00a0e138dea90228c746f3f/usr/lib/tabor-spe-toolchain"
+}

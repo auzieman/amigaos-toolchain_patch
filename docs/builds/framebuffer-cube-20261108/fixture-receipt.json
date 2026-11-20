@@ -1,0 +1,23 @@
+{
+  "status": "fixture-pass",
+  "source_sha256": "69acf1c3a6b28e786af2681f0188dcbe8d606f812f0f2d9b78d1c4b3c38e9601",
+  "binary_sha256": "66fd49b68f28710759364d84320bcac46621a5527727ebc2c82955c95b8a9c92",
+  "compile": [
+    "powerpc-linux-gnu-gcc",
+    "-O2",
+    "-msoft-float",
+    "-ffreestanding",
+    "-fno-builtin",
+    "-fno-stack-protector",
+    "-nostdlib",
+    "-static",
+    "-fno-pie",
+    "-no-pie",
+    "/home/owner/fb-cube-20261108/fb-cube.c",
+    "-o",
+    "/home/owner/fb-cube-20261108/fb-cube"
+  ],
+  "stdout": "FB_CUBE_PASS frames=64 readback=PASS restored=YES cpu_only=YES\n",
+  "whole_fixture_restored": true,
+  "hardware_accessed": false
+}

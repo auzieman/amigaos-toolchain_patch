@@ -1,0 +1,106 @@
+1920x1080
+1920x1080
+1920x1080
+1920x1080
+1680x1050
+1600x900
+1440x900
+1280x800
+1280x720
+1280x720
+1280x720
+1280x720
+720x576
+720x576
+720x480
+720x480
+720x480
+720x480
+640x480
+640x480
+--- ring 0 (gfx) ---
+Last signaled fence          0x00000005
+Last emitted                 0x00000005
+Last signaled trailing fence 0x00000000
+Last emitted                 0x00000000
+Last preempted               0x00000000
+Last reset                   0x00000000
+Last both                    0x00000000
+--- ring 1 (comp_1.0.0) ---
+Last signaled fence          0x00000001
+Last emitted                 0x00000001
+--- ring 2 (comp_1.0.1) ---
+Last signaled fence          0x00000007
+Last emitted                 0x00000007
+--- ring 3 (comp_1.0.2) ---
+Last signaled fence          0x0000000b
+Last emitted                 0x0000000b
+--- ring 4 (comp_1.0.3) ---
+Last signaled fence          0x00000005
+Last emitted                 0x00000005
+--- ring 5 (comp_1.0.4) ---
+Last signaled fence          0x00000001
+Last emitted                 0x00000001
+--- ring 6 (comp_1.0.5) ---
+Last signaled fence          0x00000001
+Last emitted                 0x00000001
+--- ring 7 (comp_1.0.6) ---
+Last signaled fence          0x00000001
+Last emitted                 0x00000001
+--- ring 8 (comp_1.0.7) ---
+Last signaled fence          0x00000001
+Last emitted                 0x00000001
+--- ring 9 (kiq_0.2.1.0) ---
+Last signaled fence          0x00000000
+Last emitted                 0x00000000
+--- ring 10 (sdma0) ---
+Last signaled fence          0x00000051
+Last emitted                 0x00000051
+Last signaled trailing fence 0x00000000
+Last emitted                 0x00000000
+--- ring 11 (sdma1) ---
+Last signaled fence          0x00000080
+Last emitted                 0x00000080
+Last signaled trailing fence 0x00000000
+Last emitted                 0x00000000
+--- ring 12 (uvd) ---
+Last signaled fence          0x00000002
+Last emitted                 0x00000002
+--- ring 13 (uvd_enc0) ---
+Last signaled fence          0x00000002
+Last emitted                 0x00000002
+--- ring 14 (uvd_enc1) ---
+Last signaled fence          0x00000002
+Last emitted                 0x00000002
+--- ring 15 (vce0) ---
+Last signaled fence          0x00000002
+Last emitted                 0x00000002
+--- ring 16 (vce1) ---
+Last signaled fence          0x00000000
+Last emitted                 0x00000000
+--- ring 17 (vce2) ---
+Last signaled fence          0x00000000
+Last emitted                 0x00000000
+Usage: /opt/tabor-compute-le-20261113/usr/bin/kmscube [-ADfMmSsVvx]
+
+options:
+    -A, --atomic             use atomic modesetting and fencing
+    -c, --count              run for the specified number of frames
+    -D, --device=DEVICE      use the given device
+    -f, --format=FOURCC      framebuffer format
+    -M, --mode=MODE          specify mode, one of:
+        smooth    -  smooth shaded cube (default)
+        rgba      -  rgba textured cube
+        nv12-2img -  yuv textured (color conversion in shader)
+        nv12-1img -  yuv textured (single nv12 texture)
+    -m, --modifier=MODIFIER  hardcode the selected modifier
+    -p, --perfcntr=LIST      sample specified performance counters using
+                             the AMD_performance_monitor extension (comma
+                             separated list, shadertoy mode only)
+    -S, --shadertoy=FILE     use specified shadertoy shader
+    -s, --samples=N          use MSAA
+    -V, --video=FILE         video textured cube (comma separated list)
+    -v, --vmode=VMODE        specify the video mode in the format
+                             <mode>[-<vrefresh>]
+    -x, --surfaceless        use surfaceless mode, instead of gbm surface
+/opt/tabor-compute-le-20261113/usr/bin/kmscube: unrecognized option '--help'

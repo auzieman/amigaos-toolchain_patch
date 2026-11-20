@@ -111,3 +111,40 @@ does not authorize changing system defaults or closing the user's browsers.
 AMDGPU source/debugging workflow: use `.agents/skills/tabor-amdgpu-investigate`
 for GPU initialization/render defects and `.agents/prompts/amdgpu-investigate.md`
 for continuation. Keep physical tests distinct from generic kernel build work.
+
+Dependency output rule (user, 2026-11-19): every dependency source build must
+produce and retain every applicable Debian binary, including all development
+packages and matching Architecture: all data. Request arch-any and arch-all by
+default. Preserve package splits and index all outputs together; do not filter
+packages to a runtime allowlist. A build missing declared outputs is incomplete,
+even if compilation passed. Bootstrap/profile/arch-only passes require explicit
+completion tracking and a later full build; never silently call them complete.
+
+Factory focus (user, 2026-11-19): follow the current requested applications/GPU
+priority rather than restarting historical base-image gates. Use the maintained
+factory plan and registry, grouped shared blockers and existing verified artifacts.
+Preflight patched source metadata, actual profiles, complete binary mode, override
+dependencies and the real package pool. Qualify demonstrated compiler/runtime
+capability gaps before consumers. Keep useful active jobs and immutable submissions;
+verify fixes enter the next snapshot. Do not create another dated plan or one-off
+build engine for every retry, increase failure limits as a substitute for fixes,
+or describe preparation/queued services as compilation or accepted packages.
+
+Progress gate: before submitting another app wave, retain a machine-readable
+review of the whole selected batch's detected dependency gaps using patched
+DSCs, Build-Depends-Indep and registry overrides. Map each gap to an existing
+artifact/index issue, a queued producer, native-tool correction, or explicit
+unresolved intake/architecture blocker; include sources absent from the audit.
+Track incomplete binary sets separately. Compare with the preceding review:
+name newly accepted complete source sets, remaining gaps and regressions.
+A queued run alone does not establish progress. Do not repeat successful
+compilation after a post-build accounting failure: verify retained hashes and
+payloads, preserve the failed receipt and recover accounting when possible.
+
+Target performance: treat the board, not the build server, as the runtime budget.
+Consult Forge docs/target-performance.md and profiles/target-performance.json.
+Review CPU/ISA/endian assumptions, memory use, CPU-heavy thread pools and latency
+for requested workloads; preserve normal features and security hardening. Use
+qualified compiler defaults, not blanket -O3/fast-math/LTO/native flags. Require
+physical before/after evidence for performance claims. Share applicable fixes
+across boards, with separate ISA/ABI profiles and hardware qualification.

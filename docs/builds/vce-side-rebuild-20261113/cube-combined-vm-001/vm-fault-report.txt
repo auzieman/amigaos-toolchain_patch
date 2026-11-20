@@ -1,0 +1,748 @@
+VM fault report.
+
+Command: /opt/tabor-mesa-gcc14-combined-20261113/lib/ld.so.1 --library-path /opt/tabor-mesa-gcc14-combined-20261113/lib:/opt/tabor-mesa-gcc14-combined-20261113/usr/lib /opt/tabor-mesa-gcc14-combined-20261113/usr/bin/shader_runner_gles2 /run/cube-combined-vm-001/cube.shader_test -auto -fbo 
+Driver vendor: AMD
+Device vendor: AMD
+Device name: AMD Radeon Graphics (radeonsi, polaris11, ACO, DRM 3.61, 6.12.113-tabor-e2e-015)
+
+Failing VM page: 0x00002c00
+
+[1;33mColor buffer 0:[0m
+  Info: npix_x=250, npix_y=250, npix_z=1, array_size=1, last_level=0, nsamples=0, r8g8b8a8_unorm
+    Surf: size=262144, alignment=65536, blk_w=1, blk_h=1, bpe=4, flags=0x0
+    Layout: size=262144, alignment=65536, bankw=1, bankh=4, nbanks=16, mtilea=4, tilesplit=512, pipeconfig=5, scanout=0
+    DCC: offset=262144, size=1024, alignment=16384
+    DCCLevel[0]: enabled=1, offset=0, fast_clear_size=1024
+    Level[0]: offset=0, slice_size=262144, npix_x=250, npix_y=250, npix_z=1, nblk_x=256, nblk_y=256, mode=3, tiling_index = 14
+
+SHADER KEY
+  source_blake3 = {0x70877322, 0xa8f44589, 0xfd37d946, 0x474e04c0, 0xc62fd16a, 0x6e7a3917, 0xde0d73f6, 0xb6c06758}
+  mono.instance_divisor_is_one = 0
+  mono.instance_divisor_is_fetched = 0
+  mono.vs.fetch_opencode = 7
+  mono.vs.fix_fetch = {0.2.2.0, 0.2.2.0, 0.2.2.0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}
+  as_es = 0
+  as_ls = 0
+  as_ngg = 0
+  mono.u.vs_export_prim_id = 0
+  mono.remove_streamout = 0x0
+  opt.kill_outputs = 0x0
+  opt.kill_clip_distances = 0x0
+  opt.kill_pointsize = 0
+  opt.kill_layer = 0
+  opt.remove_streamout = 0
+  opt.ngg_culling = 0x0
+  opt.ngg_vs_streamout_num_verts_per_prim = 0
+  opt.prefer_mono = 0
+  opt.inline_uniforms = 0
+
+Vertex Shader as VS - main shader part - LLVM IR:
+
+After Spilling:
+ACO shader stage: SW (VS), HW (VERTEX_SHADER)
+BB0
+/* logical preds: / linear preds: / kind: uniform, top-level, export_end, */
+	 s1: (kill)%209:s[0],  s1: (kill)%210:s[1],  s1: %211:s[2],  s1: (kill)%212:s[3],  s1: (kill)%213:s[4],  s1: %214:s[5],  s1: (kill)%215:s[6],  s1: (kill)%216:s[7],  s1: %217:s[8],  s1: (kill)%218:s[9],  s1: (kill)%219:s[10],  s1: (kill)%220:s[11],  s4: %221:s[12-15],  s1: (kill)%222:s[16],  v1: %223:v[0],  v1: (kill)%224:v[1],  v1: (kill)%225:v[2],  v1: (kill)%226:v[3] = p_startpgm
+	s_setprio imm:3
+	p_logical_start
+	 v1: %3,  s2: (kill)%231 = v_add_co_u32 (kill)%214, (kill)%223
+	 v1: %6 = buffer_load_dword %221, %3, 0 idxen
+	 v1: %8 = buffer_load_dword %221, %3, 0 offset:4 idxen
+	 v1: %10 = buffer_load_dword (kill)%221, %3, 0 offset:8 idxen
+	 v1: %12 = p_extract %6, 1, 8, 0
+	 v1: %13 = p_insert (kill)%12, 1, 16
+	 v1: %15 = p_insert %6, 3, 8
+	 v1: %16 = v_or_b32 (kill)%15, (kill)%13
+	 v1: %18 = p_extract %6, 2, 8, 0
+	 v1: %19 = v_lshlrev_b32 8, (is16bit)(kill)%18
+	 v1: %20 = v_or_b32 (kill)%16, (kill)%19
+	 v1: %22 = v_or_b32 (kill)%20, (kill)%6 dst_sel:dword src0_sel:dword src1_sel:ubyte3
+	 v1: %23 = p_extract %8, 1, 8, 0
+	 v1: %24 = p_insert (kill)%23, 1, 16
+	 v1: %25 = p_insert %8, 3, 8
+	 v1: %26 = v_or_b32 (kill)%25, (kill)%24
+	 v1: %27 = p_extract %8, 2, 8, 0
+	 v1: %28 = v_lshlrev_b32 8, (is16bit)(kill)%27
+	 v1: %29 = v_or_b32 (kill)%26, (kill)%28
+	 v1: %31 = v_or_b32 (kill)%29, (kill)%8 dst_sel:dword src0_sel:dword src1_sel:ubyte3
+	 v1: %32 = p_extract %10, 1, 8, 0
+	 v1: %33 = p_insert (kill)%32, 1, 16
+	 v1: %34 = p_insert %10, 3, 8
+	 v1: %35 = v_or_b32 (kill)%34, (kill)%33
+	 v1: %36 = p_extract %10, 2, 8, 0
+	 v1: %37 = v_lshlrev_b32 8, (is16bit)(kill)%36
+	 v1: %38 = v_or_b32 (kill)%35, (kill)%37
+	 v1: %40 = v_or_b32 (kill)%38, (kill)%10 dst_sel:dword src0_sel:dword src1_sel:ubyte3
+	 s2: %236 = p_create_vector (kill)%217, 0
+	 s8: %42 = s_load_dwordx8 (kill)%236, 0
+	 s1: %237,  s1: %238,  s1: %239,  s1: %240,  s1: %241,  s1: %242,  s1: %243,  s1: %244 = p_split_vector (kill)%42
+	 s4: %43 = p_create_vector (kill)%237, (kill)%238, (kill)%239, (kill)%240
+	 v1: %44 = buffer_load_dword %43, %3, 0 idxen
+	 v1: %45 = buffer_load_dword %43, %3, 0 offset:4 idxen
+	 v1: %46 = buffer_load_dword (kill)%43, %3, 0 offset:8 idxen
+	 v1: %47 = p_extract %44, 1, 8, 0
+	 v1: %48 = p_insert (kill)%47, 1, 16
+	 v1: %49 = p_insert %44, 3, 8
+	 v1: %50 = v_or_b32 (kill)%49, (kill)%48
+	 v1: %51 = p_extract %44, 2, 8, 0
+	 v1: %52 = v_lshlrev_b32 8, (is16bit)(kill)%51
+	 v1: %53 = v_or_b32 (kill)%50, (kill)%52
+	 v1: %55 = v_or_b32 (kill)%53, (kill)%44 dst_sel:dword src0_sel:dword src1_sel:ubyte3
+	 v1: %56 = p_extract %45, 1, 8, 0
+	 v1: %57 = p_insert (kill)%56, 1, 16
+	 v1: %58 = p_insert %45, 3, 8
+	 v1: %59 = v_or_b32 (kill)%58, (kill)%57
+	 v1: %60 = p_extract %45, 2, 8, 0
+	 v1: %61 = v_lshlrev_b32 8, (is16bit)(kill)%60
+	 v1: %62 = v_or_b32 (kill)%59, (kill)%61
+	 v1: %64 = v_or_b32 (kill)%62, (kill)%45 dst_sel:dword src0_sel:dword src1_sel:ubyte3
+	 v1: %65 = p_extract %46, 1, 8, 0
+	 v1: %66 = p_insert (kill)%65, 1, 16
+	 v1: %67 = p_insert %46, 3, 8
+	 v1: %68 = v_or_b32 (kill)%67, (kill)%66
+	 v1: %69 = p_extract %46, 2, 8, 0
+	 v1: %70 = v_lshlrev_b32 8, (is16bit)(kill)%69
+	 v1: %71 = v_or_b32 (kill)%68, (kill)%70
+	 v1: %73 = v_or_b32 (kill)%71, (kill)%46 dst_sel:dword src0_sel:dword src1_sel:ubyte3
+	 s4: %74 = p_create_vector (kill)%241, (kill)%242, (kill)%243, (kill)%244
+	 v1: %75 = buffer_load_dword %74, %3, 0 idxen
+	 v1: %76 = buffer_load_dword %74, %3, 0 offset:4 idxen
+	 v1: %77 = buffer_load_dword (kill)%74, (kill)%3, 0 offset:8 idxen
+	 v1: %78 = p_extract %75, 1, 8, 0
+	 v1: %79 = p_insert (kill)%78, 1, 16
+	 v1: %80 = p_insert %75, 3, 8
+	 v1: %81 = v_or_b32 (kill)%80, (kill)%79
+	 v1: %82 = p_extract %75, 2, 8, 0
+	 v1: %83 = v_lshlrev_b32 8, (is16bit)(kill)%82
+	 v1: %84 = v_or_b32 (kill)%81, (kill)%83
+	 v1: %86 = v_or_b32 (kill)%84, (kill)%75 dst_sel:dword src0_sel:dword src1_sel:ubyte3
+	 v1: %87 = p_extract %76, 1, 8, 0
+	 v1: %88 = p_insert (kill)%87, 1, 16
+	 v1: %89 = p_insert %76, 3, 8
+	 v1: %90 = v_or_b32 (kill)%89, (kill)%88
+	 v1: %91 = p_extract %76, 2, 8, 0
+	 v1: %92 = v_lshlrev_b32 8, (is16bit)(kill)%91
+	 v1: %93 = v_or_b32 (kill)%90, (kill)%92
+	 v1: %95 = v_or_b32 (kill)%93, (kill)%76 dst_sel:dword src0_sel:dword src1_sel:ubyte3
+	 v1: %96 = p_extract %77, 1, 8, 0
+	 v1: %97 = p_insert (kill)%96, 1, 16
+	 v1: %98 = p_insert %77, 3, 8
+	 v1: %99 = v_or_b32 (kill)%98, (kill)%97
+	 v1: %100 = p_extract %77, 2, 8, 0
+	 v1: %101 = v_lshlrev_b32 8, (is16bit)(kill)%100
+	 v1: %102 = v_or_b32 (kill)%99, (kill)%101
+	 v1: %104 = v_or_b32 (kill)%102, (kill)%77 dst_sel:dword src0_sel:dword src1_sel:ubyte3
+	 s4: %108 = p_create_vector (kill)%211, 0, 0xb0, 0x27fac
+	 s16: %110 = s_buffer_load_dwordx16 %108, 64
+	 s1: %245,  s1: %246,  s1: %247,  s1: %248,  s1: %249,  s1: %250,  s1: %251,  s1: %252,  s1: %253,  s1: %254,  s1: %255,  s1: %256,  s1: %257,  s1: %258,  s1: %259,  s1: %260 = p_split_vector (kill)%110
+	 v1: %111 = v_mul_f32 (kill)%245, %22
+	 v1: %112 = v_mul_f32 (kill)%246, %22
+	 v1: %113 = v_mul_f32 (kill)%247, %22
+	 v1: %114 = v_mul_f32 (kill)%248, %22
+	 v1: %119 = v_mad_f32 (kill)%249, %31, (kill)%111
+	 v1: %120 = v_mad_f32 (kill)%250, %31, (kill)%112
+	 v1: %121 = v_mad_f32 (kill)%251, %31, (kill)%113
+	 v1: %122 = v_mad_f32 (kill)%252, %31, (kill)%114
+	 v1: %127 = v_mad_f32 (kill)%253, %40, (kill)%119
+	 v1: %128 = v_mad_f32 (kill)%254, %40, (kill)%120
+	 v1: %129 = v_mad_f32 (kill)%255, %40, (kill)%121
+	 v1: %130 = v_mad_f32 (kill)%256, %40, (kill)%122
+	 v1: %131 = v_add_f32 (kill)%257, (kill)%127
+	 v1: %132 = v_add_f32 (kill)%258, (kill)%128
+	 v1: %133 = v_add_f32 (kill)%259, (kill)%129
+	 v1: %134 = v_add_f32 (kill)%260, (kill)%130
+	 s16: %135 = s_buffer_load_dwordx16 %108, 0
+	 s1: %261,  s1: %262,  s1: %263,  s1: %264,  s1: %265,  s1: %266,  s1: %267,  s1: %268,  s1: %269,  s1: %270,  s1: %271,  s1: %272,  s1: %273,  s1: %274,  s1: %275,  s1: %276 = p_split_vector (kill)%135
+	 v1: %136 = v_mul_f32 (kill)%261, %22
+	 v1: %137 = v_mul_f32 (kill)%262, %22
+	 v1: %138 = v_mul_f32 (kill)%263, %22
+	 v1: %139 = v_mul_f32 (kill)%264, (kill)%22
+	 v1: %144 = v_mad_f32 (kill)%265, %31, (kill)%136
+	 v1: %145 = v_mad_f32 (kill)%266, %31, (kill)%137
+	 v1: %146 = v_mad_f32 (kill)%267, %31, (kill)%138
+	 v1: %147 = v_mad_f32 (kill)%268, (kill)%31, (kill)%139
+	 v1: %152 = v_mad_f32 (kill)%269, %40, (kill)%144
+	 v1: %153 = v_mad_f32 (kill)%270, %40, (kill)%145
+	 v1: %154 = v_mad_f32 (kill)%271, %40, (kill)%146
+	 v1: %155 = v_mad_f32 (kill)%272, (kill)%40, (kill)%147
+	 v1: %156 = v_add_f32 (kill)%273, (kill)%152
+	 v1: %157 = v_add_f32 (kill)%274, (kill)%153
+	 v1: %158 = v_add_f32 (kill)%275, (kill)%154
+	 v1: %159 = v_add_f32 (kill)%276, (kill)%155
+	 v1: %160 = v_rcp_f32 (kill)%159
+	 s8: %165 = s_buffer_load_dwordx8 %108, 0x80
+	 s1: %277,  s1: %278,  s1: %279,  s1: %280,  s1: %281,  s1: %282,  s1: %283,  s1: %284 = p_split_vector (kill)%165
+	 v1: %166 = v_mul_f32 (kill)%277, %55
+	 v1: %167 = v_mul_f32 (kill)%278, %55
+	 v1: %168 = v_mul_f32 (kill)%279, (kill)%55
+	 v1: %172 = v_mad_f32 (kill)%280, %64, (kill)%166
+	 v1: %173 = v_mad_f32 (kill)%281, %64, (kill)%167
+	 v1: %174 = v_mad_f32 (kill)%282, (kill)%64, (kill)%168
+	 s1: %178 = s_buffer_load_dword (kill)%108, 0xa0
+	 v1: %180 = v_mad_f32 (kill)%283, %73, (kill)%172
+	 v1: %181 = v_mad_f32 (kill)%284, %73, (kill)%173
+	 v1: %182 = v_mad_f32 (kill)%178, (kill)%73, (kill)%174
+	 v1: %184 = v_mad_f32 (kill)%157, -%160, 2.0
+	 v1: %185 = v_mul_f32 %184, %184
+	 s1: %186 = p_parallelcopy 0x41a00000
+	 v1: %187 = v_mad_f32 (kill)%158, -%160, (kill)%186
+	 v1: %189 = v_mad_f32 %187, %187, (kill)%185
+	 v1: %190 = v_mad_f32 (kill)%156, -(kill)%160, 2.0
+	 v1: %192 = v_mad_f32 %190, %190, (kill)%189
+	 v1: %193 = v_rsq_f32 (kill)%192
+	 v1: %194 = v_mul_f32 (kill)%190, %193
+	 v1: %195 = v_mul_f32 (kill)%184, %193
+	 v1: %196 = v_mul_f32 (kill)%187, (kill)%193
+	 v1: %197 = v_mul_f32 (kill)%182, (kill)%196
+	 v1: %199 = v_mad_f32 (kill)%181, (kill)%195, (kill)%197
+	 v1: %201 = v_mad_f32 (kill)%180, (kill)%194, (kill)%199
+	 v1: %202 = v_max_f32 0, (kill)%201
+	 v1: %203 = v_mul_f32 %202, (kill)%86
+	 v1: %204 = v_mul_f32 %202, (kill)%95
+	 v1: %205 = v_mul_f32 (kill)%202, (kill)%104
+	exp (kill)%131, (kill)%132, (kill)%133, (kill)%134 pos0
+	exp (kill)%203, (kill)%204, (kill)%205,  v1: undef en:rgb* param0
+	p_logical_end
+	s_endpgm
+
+
+
+Vertex Shader as VS:
+Shader main disassembly:
+(null)
+*** SHADER STATS ***
+SGPRS: 64
+VGPRS: 32
+Spilled SGPRs: 0
+Spilled VGPRs: 0
+Private memory VGPRs: 0
+Code Size: 860 bytes
+LDS: 0 bytes
+Scratch: 0 bytes per wave
+Max Waves: 8
+********************
+
+
+SHADER KEY
+  source_blake3 = {0xc251c516, 0x8b667040, 0x9e027720, 0x7f775660, 0xf1c47607, 0x80a629d7, 0x0e5863ae, 0xc4e6beb0}
+  prolog.color_two_side = 0
+  prolog.flatshade_colors = 0
+  prolog.poly_stipple = 0
+  prolog.force_persp_sample_interp = 0
+  prolog.force_linear_sample_interp = 0
+  prolog.force_persp_center_interp = 0
+  prolog.force_linear_center_interp = 0
+  prolog.bc_optimize_for_persp = 0
+  prolog.bc_optimize_for_linear = 0
+  prolog.samplemask_log_ps_iter = 0
+  prolog.get_frag_coord_from_pixel_coord = 0
+  prolog.force_samplemask_to_helper_invocation = 0
+  epilog.spi_shader_col_format = 0x4
+  epilog.color_is_int8 = 0x0
+  epilog.color_is_int10 = 0x0
+  epilog.alpha_func = 7
+  epilog.alpha_to_one = 0
+  epilog.alpha_to_coverage_via_mrtz = 0
+  epilog.clamp_color = 0
+  epilog.dual_src_blend_swizzle = 0
+  epilog.rbplus_depth_only_opt = 0
+  epilog.kill_z = 0
+  epilog.kill_stencil = 0
+  epilog.kill_samplemask = 0
+  mono.poly_line_smoothing = 0
+  mono.point_smoothing = 0
+  mono.interpolate_at_sample_force_center = 0
+  mono.fbfetch_msaa = 0
+  mono.fbfetch_is_1D = 0
+  mono.fbfetch_layered = 0
+  opt.prefer_mono = 0
+  opt.inline_uniforms = 0
+
+Pixel Shader - main shader part - LLVM IR:
+
+After Spilling:
+ACO shader stage: SW (FS), HW (PIXEL_SHADER)
+BB0
+/* logical preds: / linear preds: / kind: uniform, top-level, end_with_regs, */
+	 s1: (kill)%8:s[0],  s1: (kill)%9:s[1],  s1: (kill)%10:s[2],  s1: (kill)%11:s[3],  s1: (kill)%12:s[4],  s1: (kill)%13:s[5],  s1: %14:s[6],  s1: %15:s[7],  v2: (kill)%16:v[0-1],  v2: %17:v[2-3],  v2: (kill)%18:v[4-5],  v2: (kill)%19:v[6-7],  v2: (kill)%20:v[8-9],  v2: (kill)%21:v[10-11],  v1: (kill)%22:v[12],  v1: (kill)%23:v[13],  v1: (kill)%24:v[14],  v1: (kill)%25:v[15],  s1: (kill)%26:s[8] = p_startpgm
+	p_logical_start
+	 v1: %29,  v1: %30 = p_split_vector (kill)%17
+	 v1: %41 = v_interp_p1_f32 %29, %15:m0 attr0.x
+	 v1: %3 = v_interp_p2_f32 %30, %15:m0, (kill)%41 attr0.x
+	 v1: %42 = v_interp_p1_f32 %29, %15:m0 attr0.y
+	 v1: %4 = v_interp_p2_f32 %30, %15:m0, (kill)%42 attr0.y
+	 v1: %43 = v_interp_p1_f32 (kill)%29, %15:m0 attr0.z
+	 v1: %5 = v_interp_p2_f32 (kill)%30, (kill)%15:m0, (kill)%43 attr0.z
+	 v1: %44 = p_parallelcopy 1.0
+	p_end_with_regs (kill)%14:s[6], (kill)%3:v[0], (kill)%4:v[1], (kill)%5:v[2], (kill)%44:v[3]
+	p_logical_end
+
+
+
+Pixel Shader:
+Shader main disassembly:
+(null)Shader epilog disassembly:
+(null)
+*** SHADER CONFIG ***
+SPI_PS_INPUT_ADDR = 0xf077
+SPI_PS_INPUT_ENA  = 0x0002
+*** SHADER STATS ***
+SGPRS: 16
+VGPRS: 16
+Spilled SGPRs: 0
+Spilled VGPRs: 0
+Private memory VGPRs: 0
+Code Size: 84 bytes
+LDS: 0 bytes
+Scratch: 0 bytes per wave
+Max Waves: 8
+********************
+
+
+[1;32mRW buffers slot 0 (GPU list):[0m
+        [1;33mSQ_BUF_RSRC_WORD0[0m <- 0
+        [1;33mSQ_BUF_RSRC_WORD1[0m <- 0
+                             BASE_ADDRESS_HI = 0
+                             STRIDE = 0
+                             CACHE_SWIZZLE = 0
+                             SWIZZLE_ENABLE = 0
+        [1;33mSQ_BUF_RSRC_WORD2[0m <- 0
+        [1;33mSQ_BUF_RSRC_WORD3[0m <- 0xac7f0200
+                             DST_SEL_X = SQ_SEL_0
+                             DST_SEL_Y = SQ_SEL_0
+                             DST_SEL_Z = SQ_SEL_0
+                             DST_SEL_W = SQ_SEL_1
+                             NUM_FORMAT = BUF_NUM_FORMAT_UNORM
+                             DATA_FORMAT = BUF_DATA_FORMAT_32_32_32_32
+                             ELEMENT_SIZE = 3
+                             INDEX_STRIDE = 3
+                             ADD_TID_ENABLE = 0
+                             ATC = 0
+                             HASH_ENABLE = 0
+                             HEAP = 1
+                             MTYPE = 5
+                             TYPE = SQ_RSRC_BUF_RSVD_2
+[31m!!!!! This slot was corrupted in GPU memory !!!!![0m
+
+[1;32mRW buffers slot 1 (GPU list):[0m
+        [1;33mSQ_BUF_RSRC_WORD0[0m <- 0
+        [1;33mSQ_BUF_RSRC_WORD1[0m <- 0
+                             BASE_ADDRESS_HI = 0
+                             STRIDE = 0
+                             CACHE_SWIZZLE = 0
+                             SWIZZLE_ENABLE = 0
+        [1;33mSQ_BUF_RSRC_WORD2[0m <- 0
+        [1;33mSQ_BUF_RSRC_WORD3[0m <- 0xac7f0200
+                             DST_SEL_X = SQ_SEL_0
+                             DST_SEL_Y = SQ_SEL_0
+                             DST_SEL_Z = SQ_SEL_0
+                             DST_SEL_W = SQ_SEL_1
+                             NUM_FORMAT = BUF_NUM_FORMAT_UNORM
+                             DATA_FORMAT = BUF_DATA_FORMAT_32_32_32_32
+                             ELEMENT_SIZE = 3
+                             INDEX_STRIDE = 3
+                             ADD_TID_ENABLE = 0
+                             ATC = 0
+                             HASH_ENABLE = 0
+                             HEAP = 1
+                             MTYPE = 5
+                             TYPE = SQ_RSRC_BUF_RSVD_2
+[31m!!!!! This slot was corrupted in GPU memory !!!!![0m
+
+[1;32mRW buffers slot 2 (GPU list):[0m
+        [1;33mSQ_BUF_RSRC_WORD0[0m <- 0
+        [1;33mSQ_BUF_RSRC_WORD1[0m <- 0
+                             BASE_ADDRESS_HI = 0
+                             STRIDE = 0
+                             CACHE_SWIZZLE = 0
+                             SWIZZLE_ENABLE = 0
+        [1;33mSQ_BUF_RSRC_WORD2[0m <- 0
+        [1;33mSQ_BUF_RSRC_WORD3[0m <- 0xac7f0200
+                             DST_SEL_X = SQ_SEL_0
+                             DST_SEL_Y = SQ_SEL_0
+                             DST_SEL_Z = SQ_SEL_0
+                             DST_SEL_W = SQ_SEL_1
+                             NUM_FORMAT = BUF_NUM_FORMAT_UNORM
+                             DATA_FORMAT = BUF_DATA_FORMAT_32_32_32_32
+                             ELEMENT_SIZE = 3
+                             INDEX_STRIDE = 3
+                             ADD_TID_ENABLE = 0
+                             ATC = 0
+                             HASH_ENABLE = 0
+                             HEAP = 1
+                             MTYPE = 5
+                             TYPE = SQ_RSRC_BUF_RSVD_2
+[31m!!!!! This slot was corrupted in GPU memory !!!!![0m
+
+[1;32mRW buffers slot 3 (GPU list):[0m
+        [1;33mSQ_BUF_RSRC_WORD0[0m <- 0
+        [1;33mSQ_BUF_RSRC_WORD1[0m <- 0
+                             BASE_ADDRESS_HI = 0
+                             STRIDE = 0
+                             CACHE_SWIZZLE = 0
+                             SWIZZLE_ENABLE = 0
+        [1;33mSQ_BUF_RSRC_WORD2[0m <- 0
+        [1;33mSQ_BUF_RSRC_WORD3[0m <- 0xac7f0200
+                             DST_SEL_X = SQ_SEL_0
+                             DST_SEL_Y = SQ_SEL_0
+                             DST_SEL_Z = SQ_SEL_0
+                             DST_SEL_W = SQ_SEL_1
+                             NUM_FORMAT = BUF_NUM_FORMAT_UNORM
+                             DATA_FORMAT = BUF_DATA_FORMAT_32_32_32_32
+                             ELEMENT_SIZE = 3
+                             INDEX_STRIDE = 3
+                             ADD_TID_ENABLE = 0
+                             ATC = 0
+                             HASH_ENABLE = 0
+                             HEAP = 1
+                             MTYPE = 5
+                             TYPE = SQ_RSRC_BUF_RSVD_2
+[31m!!!!! This slot was corrupted in GPU memory !!!!![0m
+
+[1;32mRW buffers slot 4 (GPU list):[0m
+        [1;33mSQ_BUF_RSRC_WORD0[0m <- 0
+        [1;33mSQ_BUF_RSRC_WORD1[0m <- 0
+                             BASE_ADDRESS_HI = 0
+                             STRIDE = 0
+                             CACHE_SWIZZLE = 0
+                             SWIZZLE_ENABLE = 0
+        [1;33mSQ_BUF_RSRC_WORD2[0m <- 0
+        [1;33mSQ_BUF_RSRC_WORD3[0m <- 0xac7f0200
+                             DST_SEL_X = SQ_SEL_0
+                             DST_SEL_Y = SQ_SEL_0
+                             DST_SEL_Z = SQ_SEL_0
+                             DST_SEL_W = SQ_SEL_1
+                             NUM_FORMAT = BUF_NUM_FORMAT_UNORM
+                             DATA_FORMAT = BUF_DATA_FORMAT_32_32_32_32
+                             ELEMENT_SIZE = 3
+                             INDEX_STRIDE = 3
+                             ADD_TID_ENABLE = 0
+                             ATC = 0
+                             HASH_ENABLE = 0
+                             HEAP = 1
+                             MTYPE = 5
+                             TYPE = SQ_RSRC_BUF_RSVD_2
+[31m!!!!! This slot was corrupted in GPU memory !!!!![0m
+
+[1;32mRW buffers slot 5 (GPU list):[0m
+        [1;33mSQ_BUF_RSRC_WORD0[0m <- 0
+        [1;33mSQ_BUF_RSRC_WORD1[0m <- 0
+                             BASE_ADDRESS_HI = 0
+                             STRIDE = 0
+                             CACHE_SWIZZLE = 0
+                             SWIZZLE_ENABLE = 0
+        [1;33mSQ_BUF_RSRC_WORD2[0m <- 0
+        [1;33mSQ_BUF_RSRC_WORD3[0m <- 0xac7f0200
+                             DST_SEL_X = SQ_SEL_0
+                             DST_SEL_Y = SQ_SEL_0
+                             DST_SEL_Z = SQ_SEL_0
+                             DST_SEL_W = SQ_SEL_1
+                             NUM_FORMAT = BUF_NUM_FORMAT_UNORM
+                             DATA_FORMAT = BUF_DATA_FORMAT_32_32_32_32
+                             ELEMENT_SIZE = 3
+                             INDEX_STRIDE = 3
+                             ADD_TID_ENABLE = 0
+                             ATC = 0
+                             HASH_ENABLE = 0
+                             HEAP = 1
+                             MTYPE = 5
+                             TYPE = SQ_RSRC_BUF_RSVD_2
+[31m!!!!! This slot was corrupted in GPU memory !!!!![0m
+
+[1;32mRW buffers slot 6 (GPU list):[0m
+        [1;33mSQ_BUF_RSRC_WORD0[0m <- 0
+        [1;33mSQ_BUF_RSRC_WORD1[0m <- 0
+                             BASE_ADDRESS_HI = 0
+                             STRIDE = 0
+                             CACHE_SWIZZLE = 0
+                             SWIZZLE_ENABLE = 0
+        [1;33mSQ_BUF_RSRC_WORD2[0m <- 0
+        [1;33mSQ_BUF_RSRC_WORD3[0m <- 0xac7f0200
+                             DST_SEL_X = SQ_SEL_0
+                             DST_SEL_Y = SQ_SEL_0
+                             DST_SEL_Z = SQ_SEL_0
+                             DST_SEL_W = SQ_SEL_1
+                             NUM_FORMAT = BUF_NUM_FORMAT_UNORM
+                             DATA_FORMAT = BUF_DATA_FORMAT_32_32_32_32
+                             ELEMENT_SIZE = 3
+                             INDEX_STRIDE = 3
+                             ADD_TID_ENABLE = 0
+                             ATC = 0
+                             HASH_ENABLE = 0
+                             HEAP = 1
+                             MTYPE = 5
+                             TYPE = SQ_RSRC_BUF_RSVD_2
+[31m!!!!! This slot was corrupted in GPU memory !!!!![0m
+
+[1;32mRW buffers slot 7 (GPU list):[0m
+        [1;33mSQ_BUF_RSRC_WORD0[0m <- 0
+        [1;33mSQ_BUF_RSRC_WORD1[0m <- 0
+                             BASE_ADDRESS_HI = 0
+                             STRIDE = 0
+                             CACHE_SWIZZLE = 0
+                             SWIZZLE_ENABLE = 0
+        [1;33mSQ_BUF_RSRC_WORD2[0m <- 0
+        [1;33mSQ_BUF_RSRC_WORD3[0m <- 0xac7f0200
+                             DST_SEL_X = SQ_SEL_0
+                             DST_SEL_Y = SQ_SEL_0
+                             DST_SEL_Z = SQ_SEL_0
+                             DST_SEL_W = SQ_SEL_1
+                             NUM_FORMAT = BUF_NUM_FORMAT_UNORM
+                             DATA_FORMAT = BUF_DATA_FORMAT_32_32_32_32
+                             ELEMENT_SIZE = 3
+                             INDEX_STRIDE = 3
+                             ADD_TID_ENABLE = 0
+                             ATC = 0
+                             HASH_ENABLE = 0
+                             HEAP = 1
+                             MTYPE = 5
+                             TYPE = SQ_RSRC_BUF_RSVD_2
+[31m!!!!! This slot was corrupted in GPU memory !!!!![0m
+
+[1;32mRW buffers slot 8 (GPU list):[0m
+        [1;33mSQ_BUF_RSRC_WORD0[0m <- 0x40010402
+        [1;33mSQ_BUF_RSRC_WORD1[0m <- 0
+                             BASE_ADDRESS_HI = 0
+                             STRIDE = 0
+                             CACHE_SWIZZLE = 0
+                             SWIZZLE_ENABLE = 0
+        [1;33mSQ_BUF_RSRC_WORD2[0m <- 0x20000000
+        [1;33mSQ_BUF_RSRC_WORD3[0m <- 0xac7f0200
+                             DST_SEL_X = SQ_SEL_0
+                             DST_SEL_Y = SQ_SEL_0
+                             DST_SEL_Z = SQ_SEL_0
+                             DST_SEL_W = SQ_SEL_1
+                             NUM_FORMAT = BUF_NUM_FORMAT_UNORM
+                             DATA_FORMAT = BUF_DATA_FORMAT_32_32_32_32
+                             ELEMENT_SIZE = 3
+                             INDEX_STRIDE = 3
+                             ADD_TID_ENABLE = 0
+                             ATC = 0
+                             HASH_ENABLE = 0
+                             HEAP = 1
+                             MTYPE = 5
+                             TYPE = SQ_RSRC_BUF_RSVD_2
+[31m!!!!! This slot was corrupted in GPU memory !!!!![0m
+
+[1;32mRW buffers slot 9 (GPU list):[0m
+        [1;33mSQ_BUF_RSRC_WORD0[0m <- 0
+        [1;33mSQ_BUF_RSRC_WORD1[0m <- 0
+                             BASE_ADDRESS_HI = 0
+                             STRIDE = 0
+                             CACHE_SWIZZLE = 0
+                             SWIZZLE_ENABLE = 0
+        [1;33mSQ_BUF_RSRC_WORD2[0m <- 0
+        [1;33mSQ_BUF_RSRC_WORD3[0m <- 0xac7f0200
+                             DST_SEL_X = SQ_SEL_0
+                             DST_SEL_Y = SQ_SEL_0
+                             DST_SEL_Z = SQ_SEL_0
+                             DST_SEL_W = SQ_SEL_1
+                             NUM_FORMAT = BUF_NUM_FORMAT_UNORM
+                             DATA_FORMAT = BUF_DATA_FORMAT_32_32_32_32
+                             ELEMENT_SIZE = 3
+                             INDEX_STRIDE = 3
+                             ADD_TID_ENABLE = 0
+                             ATC = 0
+                             HASH_ENABLE = 0
+                             HEAP = 1
+                             MTYPE = 5
+                             TYPE = SQ_RSRC_BUF_RSVD_2
+[31m!!!!! This slot was corrupted in GPU memory !!!!![0m
+
+[1;32mRW buffers slot 10 (GPU list):[0m
+        [1;33mSQ_BUF_RSRC_WORD0[0m <- 0
+        [1;33mSQ_BUF_RSRC_WORD1[0m <- 0
+                             BASE_ADDRESS_HI = 0
+                             STRIDE = 0
+                             CACHE_SWIZZLE = 0
+                             SWIZZLE_ENABLE = 0
+        [1;33mSQ_BUF_RSRC_WORD2[0m <- 0
+        [1;33mSQ_BUF_RSRC_WORD3[0m <- 0xac7f0200
+                             DST_SEL_X = SQ_SEL_0
+                             DST_SEL_Y = SQ_SEL_0
+                             DST_SEL_Z = SQ_SEL_0
+                             DST_SEL_W = SQ_SEL_1
+                             NUM_FORMAT = BUF_NUM_FORMAT_UNORM
+                             DATA_FORMAT = BUF_DATA_FORMAT_32_32_32_32
+                             ELEMENT_SIZE = 3
+                             INDEX_STRIDE = 3
+                             ADD_TID_ENABLE = 0
+                             ATC = 0
+                             HASH_ENABLE = 0
+                             HEAP = 1
+                             MTYPE = 5
+                             TYPE = SQ_RSRC_BUF_RSVD_2
+[31m!!!!! This slot was corrupted in GPU memory !!!!![0m
+
+[1;32mRW buffers slot 11 (GPU list):[0m
+        [1;33mSQ_BUF_RSRC_WORD0[0m <- 1026 (0x00000402)
+        [1;33mSQ_BUF_RSRC_WORD1[0m <- 0
+                             BASE_ADDRESS_HI = 0
+                             STRIDE = 0
+                             CACHE_SWIZZLE = 0
+                             SWIZZLE_ENABLE = 0
+        [1;33mSQ_BUF_RSRC_WORD2[0m <- -0.0f (0x80000000)
+        [1;33mSQ_BUF_RSRC_WORD3[0m <- 0xac7f0200
+                             DST_SEL_X = SQ_SEL_0
+                             DST_SEL_Y = SQ_SEL_0
+                             DST_SEL_Z = SQ_SEL_0
+                             DST_SEL_W = SQ_SEL_1
+                             NUM_FORMAT = BUF_NUM_FORMAT_UNORM
+                             DATA_FORMAT = BUF_DATA_FORMAT_32_32_32_32
+                             ELEMENT_SIZE = 3
+                             INDEX_STRIDE = 3
+                             ADD_TID_ENABLE = 0
+                             ATC = 0
+                             HASH_ENABLE = 0
+                             HEAP = 1
+                             MTYPE = 5
+                             TYPE = SQ_RSRC_BUF_RSVD_2
+[31m!!!!! This slot was corrupted in GPU memory !!!!![0m
+
+[1;32mRW buffers slot 12 (GPU list):[0m
+        [1;33mSQ_BUF_RSRC_WORD0[0m <- 0
+        [1;33mSQ_BUF_RSRC_WORD1[0m <- 0
+                             BASE_ADDRESS_HI = 0
+                             STRIDE = 0
+                             CACHE_SWIZZLE = 0
+                             SWIZZLE_ENABLE = 0
+        [1;33mSQ_BUF_RSRC_WORD2[0m <- 0
+        [1;33mSQ_BUF_RSRC_WORD3[0m <- 0xac7f0200
+                             DST_SEL_X = SQ_SEL_0
+                             DST_SEL_Y = SQ_SEL_0
+                             DST_SEL_Z = SQ_SEL_0
+                             DST_SEL_W = SQ_SEL_1
+                             NUM_FORMAT = BUF_NUM_FORMAT_UNORM
+                             DATA_FORMAT = BUF_DATA_FORMAT_32_32_32_32
+                             ELEMENT_SIZE = 3
+                             INDEX_STRIDE = 3
+                             ADD_TID_ENABLE = 0
+                             ATC = 0
+                             HASH_ENABLE = 0
+                             HEAP = 1
+                             MTYPE = 5
+                             TYPE = SQ_RSRC_BUF_RSVD_2
+[31m!!!!! This slot was corrupted in GPU memory !!!!![0m
+
+[1;32mRW buffers slot 13 (GPU list):[0m
+        [1;33mSQ_BUF_RSRC_WORD0[0m <- 0
+        [1;33mSQ_BUF_RSRC_WORD1[0m <- 0
+                             BASE_ADDRESS_HI = 0
+                             STRIDE = 0
+                             CACHE_SWIZZLE = 0
+                             SWIZZLE_ENABLE = 0
+        [1;33mSQ_BUF_RSRC_WORD2[0m <- 0
+        [1;33mSQ_BUF_RSRC_WORD3[0m <- 0xac7f0200
+                             DST_SEL_X = SQ_SEL_0
+                             DST_SEL_Y = SQ_SEL_0
+                             DST_SEL_Z = SQ_SEL_0
+                             DST_SEL_W = SQ_SEL_1
+                             NUM_FORMAT = BUF_NUM_FORMAT_UNORM
+                             DATA_FORMAT = BUF_DATA_FORMAT_32_32_32_32
+                             ELEMENT_SIZE = 3
+                             INDEX_STRIDE = 3
+                             ADD_TID_ENABLE = 0
+                             ATC = 0
+                             HASH_ENABLE = 0
+                             HEAP = 1
+                             MTYPE = 5
+                             TYPE = SQ_RSRC_BUF_RSVD_2
+[31m!!!!! This slot was corrupted in GPU memory !!!!![0m
+
+[1;32mRW buffers slot 14 (GPU list):[0m
+        [1;33mSQ_BUF_RSRC_WORD0[0m <- 0
+        [1;33mSQ_BUF_RSRC_WORD1[0m <- 0
+                             BASE_ADDRESS_HI = 0
+                             STRIDE = 0
+                             CACHE_SWIZZLE = 0
+                             SWIZZLE_ENABLE = 0
+        [1;33mSQ_BUF_RSRC_WORD2[0m <- 0
+        [1;33mSQ_BUF_RSRC_WORD3[0m <- 0xac7f0200
+                             DST_SEL_X = SQ_SEL_0
+                             DST_SEL_Y = SQ_SEL_0
+                             DST_SEL_Z = SQ_SEL_0
+                             DST_SEL_W = SQ_SEL_1
+                             NUM_FORMAT = BUF_NUM_FORMAT_UNORM
+                             DATA_FORMAT = BUF_DATA_FORMAT_32_32_32_32
+                             ELEMENT_SIZE = 3
+                             INDEX_STRIDE = 3
+                             ADD_TID_ENABLE = 0
+                             ATC = 0
+                             HASH_ENABLE = 0
+                             HEAP = 1
+                             MTYPE = 5
+                             TYPE = SQ_RSRC_BUF_RSVD_2
+[31m!!!!! This slot was corrupted in GPU memory !!!!![0m
+
+[1;32mRW buffers slot 15 (GPU list):[0m
+        [1;33mSQ_BUF_RSRC_WORD0[0m <- 0
+        [1;33mSQ_BUF_RSRC_WORD1[0m <- 0
+                             BASE_ADDRESS_HI = 0
+                             STRIDE = 0
+                             CACHE_SWIZZLE = 0
+                             SWIZZLE_ENABLE = 0
+        [1;33mSQ_BUF_RSRC_WORD2[0m <- 0
+        [1;33mSQ_BUF_RSRC_WORD3[0m <- 0xac7f0200
+                             DST_SEL_X = SQ_SEL_0
+                             DST_SEL_Y = SQ_SEL_0
+                             DST_SEL_Z = SQ_SEL_0
+                             DST_SEL_W = SQ_SEL_1
+                             NUM_FORMAT = BUF_NUM_FORMAT_UNORM
+                             DATA_FORMAT = BUF_DATA_FORMAT_32_32_32_32
+                             ELEMENT_SIZE = 3
+                             INDEX_STRIDE = 3
+                             ADD_TID_ENABLE = 0
+                             ATC = 0
+                             HASH_ENABLE = 0
+                             HEAP = 1
+                             MTYPE = 5
+                             TYPE = SQ_RSRC_BUF_RSVD_2
+[31m!!!!! This slot was corrupted in GPU memory !!!!![0m
+
+[1;32mVS - Constant buffer slot 0 (CPU list):[0m
+        [1;33mSQ_BUF_RSRC_WORD0[0m <- 0x02040080
+        [1;33mSQ_BUF_RSRC_WORD1[0m <- 0
+                             BASE_ADDRESS_HI = 0
+                             STRIDE = 0
+                             CACHE_SWIZZLE = 0
+                             SWIZZLE_ENABLE = 0
+        [1;33mSQ_BUF_RSRC_WORD2[0m <- 164 (0x000000a4)
+        [1;33mSQ_BUF_RSRC_WORD3[0m <- 0x00027fac
+                             DST_SEL_X = SQ_SEL_X
+                             DST_SEL_Y = SQ_SEL_Y
+                             DST_SEL_Z = SQ_SEL_Z
+                             DST_SEL_W = SQ_SEL_W
+                             NUM_FORMAT = BUF_NUM_FORMAT_FLOAT
+                             DATA_FORMAT = BUF_DATA_FORMAT_32
+                             ELEMENT_SIZE = 0
+                             INDEX_STRIDE = 0
+                             ADD_TID_ENABLE = 0
+                             ATC = 0
+                             HASH_ENABLE = 0
+                             HEAP = 0
+                             MTYPE = 0
+                             TYPE = SQ_RSRC_BUF
+
+Flushing. Time: 208.708320s
+
+Buffer list (in units of pages = 4kB):
+[1;33m        Size    VM start page         VM end page           Usage[0m
+         512    0x0000000000200       0x0000000000400       IB, 
+        2048    -- hole --
+         512    0x0000000000C00       0x0000000000E00       SHADER_BINARY, 
+        4608    -- hole --
+         512    0x0000000002000       0x0000000002200       CONST_BUFFER, DESCRIPTORS, SHADER_RINGS, 
+        2048    -- hole --
+         512    0x0000000002A00       0x0000000002C00       SHADER_BINARY, 
+     1039872    -- hole --
+         512    0x0000000100A00       0x0000000100C00       BORDER_COLORS, 
+        2048    -- hole --
+         512    0x0000000101400       0x0000000101600       FENCE_TRACE, CP_DMA, , 
+        4608    -- hole --
+         512    0x0000000102800       0x0000000102A00       COLOR_BUFFER, , , 
+        2048    -- hole --
+         512    0x0000000103200       0x0000000103400       VERTEX_BUFFER, 
+
+Note: The holes represent memory not used by the IB.
+      Other buffers can still be allocated there.
+

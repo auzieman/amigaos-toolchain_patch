@@ -1,0 +1,79 @@
+{
+  "old_batch": "port-gcc14-boot-media-20261113-003",
+  "first_controller_failure": {
+    "package": "openssl",
+    "stage": "pre-sbuild-setup",
+    "cause": "outdated quilt patch-series SHA256 in maintained plans",
+    "expected_old_sha256": "1eb248487e90941e64ce9f3e6f1807e67a513f64d6ddf4943bf07136bd9c4e2d",
+    "reviewed_sha256": "3316c798d9f341879dd51abf8ae756ea27bb212f50dec319b54af2e54b643e3b"
+  },
+  "compiler_root": "gcc14-shared-buildd-20261113-006",
+  "sdk_version": "14.2.0+spe4",
+  "installed_permutation_cases": 64,
+  "installed_permutation_exit": 0,
+  "new_run": "port-gcc14-failure-retry-20261113-002",
+  "sources": [
+    "db5.3",
+    "systemd"
+  ],
+  "status": "db5.3-full-build-passed-systemd-producer-chain-running",
+  "full_rebuild": true,
+  "predecessor_wait": false,
+  "broad_queue": "held-pending-consumer-qualification",
+  "changes": [
+    "validate series and nested patch hashes before dispatch",
+    "refresh12staleOpenSSLpins",
+    "remove stale GCC8 deferred notes in retry plan"
+  ],
+  "tests": "pin mutation regression and all current plan validation pass; runner syntax passes",
+  "systemd_dependency": "libcryptsetup-dev",
+  "producer_queue": {
+    "run": "port-gcc14-workstation-blockers-20261113-003",
+    "status": "running-base-libraries-bootstrap",
+    "sources": [
+      "libaio",
+      "libedit",
+      "openssl",
+      "libssh",
+      "lvm2",
+      "cryptsetup",
+      "util-linux",
+      "systemd"
+    ],
+    "bootstrap_sources": [
+      "util-linux",
+      "systemd"
+    ],
+    "new_source_lock": "profiles/desktop-blocker-sources-20261113.lock.json",
+    "lock_sha256": "7f0dbb07a45057a6182c021efd7ea2c212a6847ed645393626269cd5e5053f59",
+    "util_linux_bootstrap": {
+      "status": "debian-packages-built-not-target-installed",
+      "receipt_sha256": "4bab7bbddb2408bbaf5f55402a913d26a4caa2788a5b590765f47ebec007e330"
+    },
+    "systemd_bootstrap_status": "debian-packages-built-not-target-installed",
+    "systemd_bootstrap_receipt_sha256": "b924549ddf0a6e0af384d85891dc56862dc637302a6a9e61945806bf4e154253",
+    "accepted_full_sources": {
+      "libaio": "2635d16099b3c8fa6713c6f0fab85bf441c238267522290cd7b7fb02175eb791",
+      "libedit": "b2182eb99e281ec543edd8da8b5b4a4fdafbd85ce8c8ce0c1adba6ae3cebe1dd"
+    }
+  },
+  "additional_controller_corrections": [
+    "gobject-introspection removed from global exclusion after target producer role established",
+    "Require patched-source checks only for sources selected in the current plan; avoid unrelated glibc fallout in qualification-only retries"
+  ],
+  "db5.3": {
+    "status": "debian-packages-built-not-target-installed",
+    "receipt": "work/port-gcc14-failure-retry-20261113-002-desktop-services-db5.3/receipt.json",
+    "sha256": "880e0deab2ab4d48eca4ccda48e67725d6e2e758c573e7ea96f781b400b424bb"
+  },
+  "factory_followup": {
+    "run": "port-gcc14-workstation-blockers-20261113-004",
+    "status": "waiting-for-prior-run",
+    "binary_rebuild": "e2fsprogs 1.47.2-3+b12",
+    "reason": "Debian dose observed native/SPE libcom-err2 Multi-Arch:same version conflict",
+    "scheduler_tests": 3,
+    "source_pin_tests": 2,
+    "live_scheduler_acceptance": "pending-followup-run",
+    "auzix_code_imported": false
+  }
+}

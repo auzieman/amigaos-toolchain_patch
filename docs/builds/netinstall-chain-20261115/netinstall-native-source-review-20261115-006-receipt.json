@@ -1,0 +1,191 @@
+{
+  "status": "completed",
+  "scope": "Pinned original Debian packaging inspection, not patch application or build acceptance",
+  "sources": [
+    {
+      "source": "python3-defaults",
+      "files": [
+        {
+          "path": "python3-defaults/debian-control",
+          "sha256": "e946472643e4a75bc209a0e7e6590b6d11656b924da4d8a2318544b5bff671ec"
+        },
+        {
+          "path": "python3-defaults/debian-control.in",
+          "sha256": "09d09274f08fe65e3918381a775a02d1444b3a55d0569a94bdedb07e37cd6fb6"
+        },
+        {
+          "path": "python3-defaults/debian-rules",
+          "sha256": "1c2577e907794209413b050498a94c75394bb9a4656962a9513148ab295ac72b"
+        }
+      ],
+      "version": "3.13.5-1",
+      "archive_sha256": "6260f7e3b3df0c5fc60a95b26bd2da5993c6f8fcd901bab74c1c43df45d361dd",
+      "cross_and_bootstrap_review_lines": [],
+      "status": "packaging-inspected"
+    },
+    {
+      "source": "valgrind-if-available",
+      "files": [
+        {
+          "path": "valgrind-if-available/debian-control",
+          "sha256": "d2f1984fd11284bf97f74e6033f31950023f454fbbefcee049f6e4dad40288b5"
+        },
+        {
+          "path": "valgrind-if-available/debian-rules",
+          "sha256": "da981669130366415a3ae6831a77bb8ca2e18f9a097580a649c8e204a9c41b69"
+        }
+      ],
+      "version": "3.18.1-1-1",
+      "archive_sha256": "9055509f8542638d6f203121ca4b15d2fd070e74c02e630b1fbc08428e3f62b7",
+      "cross_and_bootstrap_review_lines": [],
+      "status": "packaging-inspected"
+    },
+    {
+      "source": "apt",
+      "files": [
+        {
+          "path": "apt/debian-control",
+          "sha256": "2301cec70b95f601952fddb7a3dc6a954f87902e1a5d521c47889a2eec688650"
+        },
+        {
+          "path": "apt/debian-rules",
+          "sha256": "df9759330449d874ed98c9cca84ba6573a596bcbd7d3f27d714a663c92346e96"
+        }
+      ],
+      "version": "3.0.3",
+      "archive_sha256": "5b5f6f6d26121742a83aa80d4ed0eb0c6ce9bea259518db412edefd95760e4ef",
+      "cross_and_bootstrap_review_lines": [
+        "ifneq ($(filter nocheck,$(DEB_BUILD_OPTIONS)),)",
+        "ifneq ($(filter pkg.apt.nodoxygen,$(DEB_BUILD_PROFILES)),)",
+        "ifneq ($(filter nodoc,$(DEB_BUILD_PROFILES)),)"
+      ],
+      "status": "packaging-inspected"
+    },
+    {
+      "source": "dpkg",
+      "files": [
+        {
+          "path": "dpkg/debian-control",
+          "sha256": "b3d634f933ec01838c9e75fa053bb199a4ed333f20fb9ab2b7c4ea54676527b5"
+        },
+        {
+          "path": "dpkg/debian-rules",
+          "sha256": "4a378d88aa820275c0f3739e7aca882a53d1deb9f4b8b3692a2684ca803c2910"
+        },
+        {
+          "path": "dpkg/debian-control",
+          "sha256": "6158e6f3af9077f03c4d136a7c5dfadae270bead3a001869ec00e672970379d4"
+        },
+        {
+          "path": "dpkg/debian-control",
+          "sha256": "a3d4c4605c063c5f326331842bae0a45cd6c248f39f85df1e77755f7200b6e5e"
+        },
+        {
+          "path": "dpkg/debian-control",
+          "sha256": "febcddeca4be048609dab48236d8f83ed3ac47f85a23deb727910c64577cec2f"
+        },
+        {
+          "path": "dpkg/debian-control",
+          "sha256": "dd0298c295f0572d52887db8a15555979418eeb76e5f5a4e48af9a3aee9b8553"
+        },
+        {
+          "path": "dpkg/debian-control",
+          "sha256": "65bbf13ba9465560624e5d7a01f8eb3134118afd0e8aa557f7eea569ea221add"
+        },
+        {
+          "path": "dpkg/debian-control",
+          "sha256": "8246d3793dadac221089848bae8c7f2b672f86eb9188e3ef0ed08154b4169a27"
+        },
+        {
+          "path": "dpkg/debian-control",
+          "sha256": "54006139fd7bb250f0dc31fe9426cd65fe33f2ba3ed171119a327bd0cb8956aa"
+        },
+        {
+          "path": "dpkg/debian-control",
+          "sha256": "546299695c2b3c52127e424e1873aa1cecc4ab2d894424e543fd47e4dab30e94"
+        },
+        {
+          "path": "dpkg/debian-control",
+          "sha256": "f3b34bebbe50d402a4800e96830ce07c66a1fb6477a3766b15e2372e22332347"
+        },
+        {
+          "path": "dpkg/debian-control",
+          "sha256": "b2b6071ffc2eef99877eecb97253290c7e4ddc925fa54b797474612ba318f8ac"
+        },
+        {
+          "path": "dpkg/debian-control",
+          "sha256": "91ec885d47a744d116a2e00b6aade73cf3af29ef3b176b6d9a261e9fac9456ef"
+        },
+        {
+          "path": "dpkg/debian-control",
+          "sha256": "e38c66e8d4ed0f29abee157d3db63c0232b7585fed611fc0e8431ec208f04f70"
+        }
+      ],
+      "version": "1.22.22",
+      "archive_sha256": "d5ea9f132deec8030b50ab2a02ade2b49f0c7a195805a302c8301156fe833a57",
+      "cross_and_bootstrap_review_lines": [
+        "ifeq ($(DEB_HOST_ARCH_OS),linux)"
+      ],
+      "status": "packaging-inspected"
+    },
+    {
+      "source": "base-files",
+      "files": [
+        {
+          "path": "base-files/debian-control",
+          "sha256": "7c356732e8d8bb6cbf8bed7818176f71a71507792074abbca150ddd90ae5a7f1"
+        },
+        {
+          "path": "base-files/debian-rules",
+          "sha256": "11347d1a6466673c5e6d0a6114c515e7ec64d2c4fa3e768a7127f49b397b2382"
+        }
+      ],
+      "version": "13.8+deb13u7",
+      "archive_sha256": "be32803b9408ac9aa46b96f68c83ee45e88d04d89854a87999986efc4cb34c69",
+      "cross_and_bootstrap_review_lines": [
+        "ifneq (,$(filter $(DEB_HOST_ARCH),amd64 loong64 mips64el ppc64 ppc64el sparc64))",
+        "else ifneq (,$(filter $(DEB_HOST_ARCH),x32))"
+      ],
+      "status": "packaging-inspected"
+    },
+    {
+      "source": "base-passwd",
+      "files": [
+        {
+          "path": "base-passwd/debian-control",
+          "sha256": "61a7a421bb42103902ea97dc735b407f4501bf3e4d41f1135175fe77032219d9"
+        },
+        {
+          "path": "base-passwd/debian-rules",
+          "sha256": "85dff05a171c56d80976007efefb581921a175e0aa34530e6bdb93091b307d59"
+        }
+      ],
+      "version": "3.6.7",
+      "archive_sha256": "cf869870fed7862b57bfa9e99cd5cd6f365e2349705a1b65af7fc182629bd1ab",
+      "cross_and_bootstrap_review_lines": [
+        "ifneq ($(filter nodoc,$(DEB_BUILD_PROFILES)),)",
+        "ifneq ($(DEB_HOST_ARCH_OS),linux)"
+      ],
+      "status": "packaging-inspected"
+    },
+    {
+      "source": "ifupdown",
+      "files": [
+        {
+          "path": "ifupdown/debian-control",
+          "sha256": "a6b0ace09303419d538030cad3cf1d3efb2730e68ded8cab12c1eac5f1a891b8"
+        },
+        {
+          "path": "ifupdown/debian-rules",
+          "sha256": "f37a5747d9332900d7694dc8b74c4a3a22d1e8dfc3de38f990dda14d2ae30863"
+        }
+      ],
+      "version": "0.8.44+deb13u1",
+      "archive_sha256": "ab3df1c8e777cf0e480364913cb3356725c1ed41378e031993cc32ccd3076cc2",
+      "cross_and_bootstrap_review_lines": [
+        "export ARCH := $(shell dpkg-architecture -qDEB_HOST_ARCH_OS)"
+      ],
+      "status": "packaging-inspected"
+    }
+  ]
+}

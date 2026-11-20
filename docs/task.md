@@ -1,3 +1,548 @@
+## 2026-11-15 — Netinstall prerequisite batches007/008 submitted
+
+Completed chain006 reused qualified libc, OpenSSH, PAM, apt/dpkg, networking and
+other base producers. Source-level full-build blockers are distinct from selected
+binary install closure; no image acceptance yet.
+
+Round007 running with79 existing registered netinstall/prerequisite sources.
+Adds storage producers kronosnet/libqb/net-snmp/libnl3/lksctp-tools/nspr/nss and
+codec producers libavif/aom/cjson/dav1d/libyuv/svt-av1 to active prerequisite work.
+QRencode source patch honors nocheck: SDL dependency applies only when tests are
+selected, --without-tests under nocheck and --with-tests otherwise. Verified
+against upstream configure.ac (SDL only inside test block), exact original
+Debian control/rules, git apply --check and both Make expansions. Normal library
+and command outputs retained. libftdi still needs Boost headers for FTDIPP even
+without tests; no misleading test-only fix submitted there.
+
+Frozen authenticated intake completed for pacemaker3.0.0-2, libheif1.23.6-2~deb13u1,
+libimagequant2.18.0-1, tiff4.7.0-3+deb13u3. Pinned archive hashes checked; original
+Debian control/copyright inspected and per-file notices retained unchanged.
+New sources registered only in fresh008 remote snapshot, not mutated running007.
+83-source008 is queued after007; netinstall009 recheck follows if008 adds accepted
+packages. Four dependency-ready workers maximum, each4CPU/6GiB; controller1CPU/1GiB.
+Unchanged deterministic failures remain held; no infinite retry loop.
+
+Deeper GIR blocker: built gobject-introspection depends on genuine
+binutils-powerpc-linux-gnuspe:any and gcc-powerpc-linux-gnuspe packages; qualified
+SDK package lacks those dependency identities. Do not invent installed metadata
+or blindly patch consumers. Review compiler adapter packaging/provenance next.
+Boost/MPI and further codec/storage producers remain unresolved where Debian
+metadata says blocked; submission is not successful compilation.
+
+Remote active project: submissions/netinstall-producers-20261115-007/project.
+Queued project: submissions/netinstall-producers-20261115-008/project.
+Controller receipt: work/netinstall-producer-chain-20261115-008/receipt.json.
+Intake evidence: work/netinstall-producer-intake-007 and netinstall-producer-cache-007.
+Local submitted artifact copies are in docs/builds/netinstall-producers-20261115;
+local older foundation defaults deliberately not copied over qualified remote SPE6/root009.
+
+## 2026-11-15 — Netinstall-first chained queue and whole-list review
+
+User reiterated three gates: netinstall, X11, minimal workstation; requested
+chained work and deeper dependency-first/unpack inspection rather than isolated
+consumer retries. Current005 was active (subunit and check now built), not idle.
+Remote snapshot submissions/netinstall-chain-20261115-006/project retains SPE6,
+root009 and source fixes. Existing netinstall-base plan supplies51 sources;
+no new final image package list is invented. Removed stale forced libc rebuild;
+normal qualified receipt matching still checks source/profile/compiler/patch.
+
+`tabor-port-chain` waits for005, runs the51-source netinstall plan, then the
+existing reviewed prerequisite plan, then rechecks netinstall only if accepted
+build receipts were added. Uses existing run-port-build/Debian dose/sbuild,
+unchanged-failure holds,4 workers max at4CPU/6GiB; controller1CPU/1GiB. This is a
+finite queue, not an indefinitely self-repairing service. Infrastructure errors
+stop the chain with retained status. Package-stage completion is not image acceptance.
+
+Independent review units (each1CPU/3GiB):
+- tabor-netinstall-review: whole-source coinstallability for all51 base sources.
+- tabor-netinstall-relations: after audit completes, check every declared
+  Build-Depends/Build-Depends-Arch relation with original profile/conflict rules;
+  expose multiple missing relations, not only the first. Whole-set solver
+  remains authoritative for dispatch; individual probes cannot authorize builds.
+- tabor-netinstall-source-review: hash-check cached original Debian packaging,
+  retain control/rules without executing them and index cross/bootstrap lines;
+  report absent/native archives separately. Applied patch checks remain separate.
+
+Evidence: work/netinstall-chain-controller-20261115-006,
+work/netinstall-whole-audit-20261115-006,
+work/netinstall-relations-20261115-006,
+work/netinstall-source-review-20261115-006 on R730.
+Next: inspect full blocked relation report, map required producers, review supported
+bootstrap/native-helper semantics, intake missing producers from frozen metadata,
+and prepare source fixes before another consumer attempt. Desktop blockers count
+against base only where real Debian dependencies show the relation. X11 and
+minimal-workstation acceptance remain separate and are not claimed by this queue.
+
+## 2026-11-15 — GObject bootstrap accepted; next dependency round running
+
+Round004 successfully built GObject introspection nogir bootstrap. Round003
+also built ALSA, nftables, cracklib2, libpwquality and sndio. No target runtime
+or image acceptance implied. Subunit004 installed setuptools but dpkg rejected
+python3-setuptools:native: frozen package is Architecture:all/Multi-Arch:foreign.
+Retained its original unqualified dependency; python3-all:native remains for
+the native interpreter. Actual R730 dpkg-checkbuilddeps -a powerpcspe reproduces
+failure for :native and passes unqualified setuptools. Revised patch applies
+cleanly; actual retry result pending.
+
+Submitted port-gir-progress-20261115-005 from copied corrected remote project
+under submissions/gir-progress-20261115-005/project. Controller is running,
+foundation preflight passed; up to4 ready workers at4CPU/6GiB, controller1CPU/1GiB.
+Server had124414MiB available, load0.40. Full previous fallout assessed:65 unique
+sources, dominated by GIR helper/output closure (10 dh-sequence-gir consumers),
+Mesa GLX (5), Python/Bluetooth, subunit/check and further missing producers.
+The new accepted GObject bootstrap and corrected subunit are changes justifying
+this readiness rerun, not evidence those closures are resolved. Check missing
+Architecture:all GIR helper outputs if GLib remains blocked. Full GObject still
+needs gir1.2-glib-2.0-dev; no forced target execution or dependency bypass.
+
+## 2026-11-15 — Cross-build blocker retries queued
+
+Post-Python round built ALSA and nftables; cracklib2 still running at submission.
+GObject introspection nogir bootstrap compiled its Meson sanity program but
+failed executing it through the SPE wrapper. Patch limits wrapper removal to
+nogir cross-file generation; real Make generation checked with/without nogir.
+Subunit apt resolution requested target Python for build scripting. Its Debian
+rules use native Python and setuptools; those two Build-Depends are now :native,
+with target C/C++ library dependencies retained. Both patches pass git apply
+--check against frozen Debian inputs and retain upstream source versions.
+
+Focused run `port-cross-blockers-20261115-004` submitted under
+`tabor-port-pipeline-next`, waiting for `port-post-python-20261115-003` to finish.
+One worker, existing 4 CPU/6GiB bound; controller 1 CPU/1GiB. Qualified SPE6/root009
+preserved in copied remote submission. Source patches and exact submitted spec
+copies retained in docs/builds/cross-blockers-20261115. No successful retry or
+runtime acceptance claimed yet. Full GObject rebuild remains required.
+
+## 2026-11-15 — Python bootstrap passed; dependency batch resumed
+
+`port-python-hook-20261115-002-base-libraries-python3.13` completed normal
+sbuild successfully at 16:38:39Z (14m14s), version 3.13.5-2+deb13u5.
+Both installed SDT header hashes passed. Bootstrap packages are built, not
+installed/tested on target. Full Python remains deferred on
+libbluetooth-dev:powerpcspe. Previous broad fallout was one hook failure and
+70 unique dependency-blocked sources; no new compilation failure in this retry.
+
+Resumed `port-post-python-20261115-003` on R730 using a copy of the corrected
+remote submission, retaining qualified SPE6/root009 and existing source scope.
+Controller tabor-port-pipeline is bounded to 1 CPU/1GiB; up to four ready workers
+retain existing 4 CPU/6GiB limits. Server had 124543MiB available and load 0.31.
+Reuse inspected qualified outputs and let Debian readiness select work; no
+unchanged failed source is deliberately forced. Image/netinstall and target
+runtime acceptance remain pending. Remote project:
+`/srv/data1/tabor-build/linux-live-001/submissions/post-python-20261115-003/project`.
+
+## Python installed-input hook retry — 2026-11-15
+
+Resume `port-python-hook-20261115-002` on R730 before submitting another job.
+The previous gated round failed before Python compilation: sbuild expanded the
+hook's printf `%s`. The source correction escapes literal percent characters;
+four boundary regression checks pass. The isolated retry retains the prior
+remote submission's qualified GCC14 SPE6/root009, not this local tree's older
+default profile. Check the actual sbuild input marker and package receipt before
+widening dependency-ready work. See builds/sbuild-input-hook-20261115/README.md.
+
+## GCC14 PIC return-address defect isolated — 2026-11-14
+
+The new root boots Bash but normal package configuration fails loading Perl
+FileHandle/Debconf. Full-system e500v2 reproduces the user-mode crash in libc
+dlsym at0x9a204. Qualified SPE5 emits the same uninitialized stack-slot caller
+lookup in a reduced protected PIC fixture. Candidate0021 corrects count-zero
+backchain selection in the active GCC14 SPE backend; isolated rebuild is in
+progress. Preserve accepted SDK/archive until regression and libc runtime gates
+pass. See docs/builds/gcc14-return-address-20261114.
+
+## Gpgv verified; missing producer round consolidated — 2026-11-14
+
+Init010 GnuPG pkg.gnupg2.gpgvonly actual GCC14 sbuild passed exit0 (Status:
+successful; normal gpgv verifier output, target not yet installed). Init011 was
+still waiting and had started no package worker; its controller was replaced
+with init012, preserving its superseded handoff receipt and all active work.
+Init012 combines Python3.13, GObject introspection/full GLib GIR outputs and
+nine pinned producers:boost-defaults,boost1.83,ding-libs,duktape,libconfuse,
+libpwquality,libtpms,qrencode,uthash, alongside the base consumers. Debian dose
+readiness and bounded sbuild still govern dispatch. Source acquisition and
+original Debian copyright review completed; retain each component's original
+Boost/BSL, LGPL/GPL, BSD/ISC/Expat, Unicode, IBM/CPL and other notices unchanged.
+Uthash-dev is Architecture:any/Multi-Arch:same in this snapshot, so use a real
+SPE package build, not native-header copying or Architecture:all relabelling.
+Sixteen direct missing relations were an audit result, not a complete recursive
+source or remaining binary-package count. No netinstall/QEMU base boot acceptance
+is claimed until normal configuration and actual boot checks pass.
+
+## Full direct-relation audit instead of first-edge reports — 2026-11-14
+
+base-relation-audit001 uses Debian dose to check each declared relation in the
+five blocked sources:165 checked,16 unsatisfied. Evidence/limits are in
+docs/builds/base-closure-review-20261114. This is broader diagnostic coverage,
+not a replacement dependency solver or assurance of full recursive closure.
+GnuPG source explicitly implements pkg.gnupg2.gpgvonly in control/rules; init010
+selects that profile for the normal gpgv package needed by apt. Full GnuPG suite
+remains later work; full systemd still needs TPM2. Avoid describing dependency
+check failures as compilation failures or claiming only the first missing edge
+remains. The netinstall base and concrete QEMU install/boot remain priority1.
+
+## PolicyKit/FTDI producers registered and selected — 2026-11-14
+
+Init009 now actually selects libftdi1 and policykit-1 alongside base consumers;
+these were cached but not build requests before. Verified licenses retain
+libftdi LGPL2.1 and ancillary BSD notices, PolicyKit LGPL2+ and Expat notices.
+Frozen source locks are profiles/base-services-sources-20261114.lock.json and
+profiles/base-polkit-sources-20261114.lock.json. Normal Debian source metadata
+shows further build requirements (FTDI target Python/Boost/libconfuse;
+PolicyKit Duktape/GObject introspection). No claim that two producer sources
+constitute the entire missing closure is justified. Check reuse/actual dose
+results before submitting more consumers or calling source-cache acquisition a
+completed build. User specifically requests forward progress and complete
+up-front dependency reconciliation, not repeated first-missing-edge estimates.
+
+## Existing Trixie workstation reference recovered — 2026-11-14
+
+User identified existing lab VM132 as the intended workstation reference.
+Read-only guest-agent checks confirm a running Debian13/Trixie amd64 guest with
+Enlightenment0.27.1-1, Terminology1.14.0-1, Xorg, OpenSSH and htop3.4.1-5.
+Its package/source/version inventory was captured with installed-status filtering
+in private lab evidence, not exported machine/account configuration. Use that
+concrete workload to scope later workstation stages instead of guessing a new
+application list. Native architecture packages identify roles; they cannot be
+copied into the SPE root or treated as target ABI/runtime validation. Do not
+change or reinstall this reference VM. Netinstall base remains first priority.
+
+## Missing producer requests corrected — 2026-11-14
+
+User asked whether dependency builds were ordered. Verified: Debian scheduler
+readiness checks were used, but the selected producer set was incomplete.
+Libmicrohttpd and libsemanage were not registered, while tpm2-tss was registered
+but absent from the base plan; no retained actual build attempts existed for
+these sources. This was a planning omission, not three prior compiler failures.
+Frozen source acquisition for libmicrohttpd1.0.1-4/libsemanage3.8.1-1 completed;
+Debian copyright reviewed (LGPL2.1+ libraries, original auxiliary GPL notices
+retained). Hash-pinned lock and package inputs now registered. Init007 requests
+all three producers alongside their consumers, using normal Debian readiness.
+Submission does not establish success; inspect the new receipts before declaring
+systemd/shadow/GnuPG blockers resolved. Full dependency closure must be reconciled
+from metadata up front; the first reported missing edge is not the whole graph.
+
+## Next closure probe authorized by user — 2026-11-14
+
+Priority remains completing the current netinstall base chain. After it passes,
+use a disposable Trixie Docker container on the R730, run apt update and actual
+apt install htop glances, and retain apt transaction output plus before/after
+dpkg package/version/source inventories and the container image digest. Use the
+frozen Trixie snapshot for comparison with this port; distinguish any current
+mirror-only differences rather than silently updating the port baseline. Keep
+normal installation dependencies/recommends visible. The amd64 container is a
+reference dependency inventory, not SPE runtime or ABI validation. Compare it
+with the signed SPE archive and existing successful receipts before selecting
+missing target producers. Native tools remain native; do not import amd64 libs.
+The user expects this to expose Python/ncurses/monitoring runtime closure with
+few additional builds; establish the actual delta before estimating effort.
+At this check nghttp2 has passed, curl is building in init005, full systemd is
+waiting on curl, and init006 (including shadow/gnupg2) waits behind init005.
+
+## Nghttp2 actual package build passed; complete base seeds selected — 2026-11-14
+
+Init005 nghttp2 normal GCC14 sbuild passed exit0 after explicitly selecting
+Autoconf. Receipt sha25698d984ea0d1e34732868be109df29e08637a4b9549eb7f675b60caa3ea10bb6e.
+This verifies the backend correction with real package production, not just a
+dry run. Curl/systemd readiness is being recomputed against those outputs.
+A direct check of every profiles/debian-base-image.json seed found passwd and
+gpgv absent in addition to systemd-sysv/udev. Init006 now includes shadow and
+gnupg2 rather than waiting for another install failure. Shadow1:4.17.4-2 source
+was cached from authenticated frozen Sources and Debian copyright reviewed
+(BSD3 and preserved ancillary notices); source lock is recorded under
+profiles/base-account-sources-20261114.lock.json. Target compilation remains
+GCC14-only; no installed base/netinstall boot acceptance is claimed yet.
+
+## Nghttp2 backend selection correction — 2026-11-14
+
+Normal nghttp2 build init004 failed in debian/rules clean before compilation:
+dh_auto_clean selected dh-golang because the upstream source contains go.mod;
+Go then rejected CPU/ABI powerpc/spe. The source also contains configure.ac and
+Makefile.am, and Debian rules already use Autoconf options. This is not missing
+SPE support in dpkg generally. The existing deferred-constructor dh-golang patch
+was installed correctly; here autodetection actually selected the wrong backend.
+
+A reviewed one-line Debian rules patch now makes the existing Autoconf backend
+explicit via dh $@ --buildsystem=autoconf. It keeps original feature options,
+source version and package splits. The patched DSC prepared successfully in
+init005; actual normal sbuild is pending/running, not yet a verified fix.
+Netinstall base remains the first deliverable. Portable Docker replay drafts in
+Forge are parked and unvalidated; do not use them as a release entry point.
+
+## Normal netinstall closure reconciliation — 2026-11-14
+
+User confirms normal Debian netinstall package requirements, not a reduced custom
+substitute. Jemalloc and RTMP normal GCC14 builds passed in init003. Nghttp2 then
+exposed a genuine Multi-Arch:same conflict: frozen native libjansson4 is2.14-2+b3,
+target was2.14-2. Registry now requests ordinary target binNMU3, retaining source
+and ABI. Init004 includes that producer and the remaining curl/systemd chain.
+Audit control/rules verify nopython retains C libraries/daemon and omits only
+Python bindings; selected base profile now reconciles the already successful
+qualified audit outputs. Bindings remain later workstation work. libaudit-common
+is also required by libaudit1 and is now acquired unchanged from authenticated
+frozen Architecture:all metadata. Archive006 refresh is submitted; sign/install
+results must be checked before describing its dependencies as resolved.
+
+## Base archive005 and producer builds active — 2026-11-14
+
+Archive005 is signed/current with813 packages (190 source receipts plus18
+unmodified Architecture:all packages). Existing qualified libcap-ng nopython C
+outputs were admitted after checking Debian control/rules: only python3-cap-ng
+bindings are omitted; those remain a later workstation build. PAM normal-profile
+GCC14 receipt was reused, not rebuilt. Actual mmdebstrap attempt007 no longer
+reports OpenSSL or libcap-ng0; final systemd/udev and PAM installability remain.
+Normal GCC14 sbuild jemalloc and rtmpdump jobs are active in port-base-init003;
+controller reassesses nghttp2/curl/full-systemd as prerequisites arrive.
+Do not report these active producers as passed or the base as bootable yet.
+
+## Signed base archive refresh and actual installation retry — 2026-11-14
+
+Snapshot base-20261114-004 passed package/signature checks: 808 .debs from
+189 qualified source receipts plus 18 authenticated Debian Architecture:all
+packages. archive/current now points there. GCC14 final runtimes spe2 provide
+versioned aliases for earlier build-root names using identical qualified ELF
+payloads. Normal mmdebstrap attempt base-assembly-20261114-006 no longer reports
+the previous libssl3t64 failure; it stops on missing final systemd/udev and
+PAM/capability dependency closure before configuration or boot.
+
+Storage round002 passed LVM2 (10 debs/3 udebs), cryptsetup (9/2), util-linux
+(32/8); preserved NSS worker passed five debs. Full systemd needs curl;
+actual normal curl audit needs nghttp2, whose audit needs libjemalloc-dev.
+Registered curl protocol prerequisites were reconciled in port-base-init002.
+Frozen source intake for jemalloc and curl's explicit librtmp-dev producer is
+running under base-http-intake001. Normal-profile libcap-ng/PAM requests are
+submitted as port-base-auth001. These are outstanding work, not cleared blockers.
+No installed base or netinstall image has passed boot acceptance yet.
+
+## Storage/init producer round and network pass — 2026-11-14
+
+Iproute2 completed normal sbuild (two .debs) after libbpf. Sanlock's frozen
+source already supports nopython in control and build/install rules; select
+cross,nocheck,nopython to retain its C daemon/libraries/dev outputs while omitting
+only python3-sanlock. This removes Python from this base-library branch without
+modifying upstream functionality. Python remains a separate workstation target.
+Kronosnet (libknet/libnozzle producer) was cached from authenticated frozen
+Sources, original Debian copyright reviewed (GPL/LGPL notices retained), and
+registered under profiles/storage-producer-sources-20261114.lock.json.
+port-storage-init-20261114-001 is submitted for kronosnet, corosync, dlm,
+sanlock, lvm2, cryptsetup, util-linux and systemd. The solver previously exposed
+first missing relations only; two reported missing dependencies did not prove
+that the remaining closure had only two gaps. This round's build/installability
+results, not the submission, determine which blockers are cleared.
+
+## GCC14 glibc package checkpoint passed — 2026-11-14
+
+port-base-runtime-producers-20261114-002-desktop-services-glibc completed normal
+sbuild with exit0: six .debs plus libc6-udeb for glibc2.41-12+deb13u4. Compiler
+provenance is qualified GCC14/SPE5; bootstrap, build_root_only and
+required_full_rebuild are false. Profiles cross,nocheck,nobiarch,
+pkg.glibc.nodevtools omit the separate optional libc-devtools package.
+The authoritative control.mk SPE registration and Multi-Arch compiler dependency
+corrections have now passed actual package production, not only source checks.
+Libbpf also produced two .debs; iproute2 is building. LVM/cryptsetup/systemd
+producer dependencies still prevent a complete base. Target installation and
+netinstall boot acceptance remain separate gates.
+
+## Base runtime actual dependency-check failure — 2026-11-14
+
+Glibc's last normal build failed before compilation: our SDK Build-Depends used
+`:native` against a `Multi-Arch: foreign` compiler package. The exact failing
+check reproduced inside the qualified root and passes without the qualifier.
+Both glibc recipe variants now use the corrected versioned dependency; retry
+port-base-runtime-20261114-002 is submitted. Linux ATM built successfully.
+The producer follow-up includes LVM cluster dependencies and newly cached
+libbpf for iproute2. None of these submissions establishes a completed base.
+See docs/builds/base-runtime-retry-20261114/README.md.
+
+## Native Perl role correction for linux-atm — 2026-11-14
+
+port-network-base-20261114-001 retries only linux-atm/iproute2 with a reviewed
+one-line `perl:native` control patch. Linux ATM's pod2man and Autoconf steps run
+on the build architecture; requesting target Perl conflicted with native Perl.
+The successful GCC14 Perl/OpenSSH packages remain accepted and are reused.
+The independent codec/GD/libc dependency chain is still outstanding. See
+`docs/builds/network-base-20261114/README.md`.
+
+## Perl package build passed; current round views clarified — 2026-11-14
+
+Perl's refreshed SPE configuration passed a normal GCC14 sbuild, producing five
+Debian packages in port-perl-base-20261114-002. That round is complete with two
+dependency-deferred sources: linux-atm has a target/native Perl coinstallation
+conflict; iproute2 waits for libatm1-dev. The separate retained codec/GD/libc
+round has seven deferred sources, not seven independent netinstall faults.
+Both controllers are idle. Status views now name blocked sources per round.
+See docs/builds/perl-config-refresh-20261114/build-result.json.
+
+## Base blockers: SSH built, Perl configuration refreshed — 2026-11-14
+
+Normal GCC14 sbuild produced four wtmpdb packages and seven OpenSSH packages in
+port-base-blockers-20261114-001. The source-supported nognome profile omits only
+graphical askpass; PAM and OpenSSL remain selected. Installation/guest SSH still
+await the base root. See docs/builds/base-blockers-20261114.
+
+Perl static/shared/debug configuration probing passed with qualified GCC14 SPE5
+and the corrected user emulator in a private binfmt namespace. DB/GDBM and
+Trixie time64 were checked; both flavour patches round-trip exactly. The new
+source patch replaces stale 5.28 data with measured 5.40.1 configuration.
+Source preparation and the normal Perl retry are separate gates. See
+profiles/sbuild/perl-base-20261114.json and docs/builds/perl-config-refresh-20261114.
+
+The direct libavif producer round is submitted as port-base-codecs-20261114-001;
+port-perl-base-20261114-002 waits behind it. New frozen source locks retain the
+actual direct producers and original copyright notices. No library functionality
+was disabled to bypass glibc's ordinary libgd-dev dependency chain.
+
+## Actual shell boot and base assembly — 2026-11-14
+
+Fresh GCC14 Debian bash-static booted under QEMU ppce500/e500v2 and executed
+commands. A separate actual mmdebstrap minbase assembly, using a signed archive
+of 687 GCC14 outputs, reached apt after fixing native arch-test/binfmt setup,
+a missing powerpcspe→ppc mmdebstrap mapping in a separate copy, and selecting
+QEMU_CPU=e500v2. Apt cannot install Essential packages without final libc6 and
+libsystemd0. The configured Debian base has therefore not booted yet.
+
+Perl is one 5.40.1 source with a stale 5.28.1 SPE cross configuration.
+OpenSSH's supported pkg.openssh.nognome profile removes the GTK askpass build
+requirement while retaining PAM/OpenSSL/client/server. Its focused retry now
+reports missing libwtmpdb-dev; it did not compile. See
+`docs/builds/base-boot-probe-20261114/README.md` for commands, hashes and logs.
+
+## Focused base round and full glibc source prepared — 2026-11-13
+
+Base round001 selects47 sources with SDKspe5/root008, four bounded workers and
+normal Debian readiness. Missing libfido2/linux-atm/cmocka/valgrind-if-available
+producers are pinned and cached. The full glibc source specification now prepares
+successfully with restored SPE runtime, GCC14 SDK dependency, generated control
+and ordinary full-package profiles. Compilation/installation remain pending.
+Nano's existing gnulib cross fallback is repaired. CMocka and the Debian
+valgrind-if-available adapter pass full builds in round001. Combined51-source
+round002 is queued after001 with nano plus the next actual missing libcbor,
+Perl and libgd producers, all pinned/cached. It supersedes the waiting nano-only
+controller; active workers were retained. Follow build → QEMU install/boot → PNY → physical validation.
+See [round evidence](builds/netinstall-readiness-20261113/base-round.md).
+
+## Debian base installation contract reaffirmed — 2026-11-13
+
+The deliverable is a normally configured Debian base for powerpcspe: PAM-backed
+login/account management, package maintainer scripts/triggers/conffiles, init,
+devices, filesystems/initramfs, signed apt and SSH. Forge's base seeds and
+acceptance checks explicitly include these responsibilities. This is a port
+through Debian's normal mechanisms, not a reduced demo root or replacement
+installer/package lifecycle. QEMU first, then the same accepted manifest on PNY;
+desktop packages grow through apt. See the focused
+[base readiness inventory](builds/netinstall-readiness-20261113/README.md).
+
+## LibX11 normal GCC14 build passed — 2026-11-13
+
+Factory omitted libx11 from configure_cache_sources, discarding the existing
+measured XORG_CHECK_MALLOC_ZERO answer. GCC14 SPE5 allocation probe confirms
+the answer; workstation and focused retry plans now retain it. Full normal
+LibX11 sbuild retry001 passes and produces4 inspected SPE packages. See
+[repair evidence](builds/libx11-cache-20261113/README.md). Nano's later failure
+is a separate strcasecmp runtime configure probe; it remains to be repaired.
+
+## Progressive install priority — 2026-11-13
+
+User reaffirmed QEMU and PNY netinstall-style progressive installations as the
+next deliverable. Assemble the normal apt/dpkg base as soon as its runtime
+closure resolves, without waiting for all desktop builds. Forge's base profile
+now records the shared archive/manifest and separate platform/instance inputs;
+its check-installed-base.sh supplies guest-side package/service checks. Shell
+syntax and profile parsing pass; guest execution and image assembly remain
+pending. Factory desktop-services snapshot:69 successful source receipts,
+nano running, libX11 failed. Reuse103 remains separate from new build results.
+Patched glibc source configuration and full systemd closure still need completion.
+
+## OpenSSL passed; workstation factory restarted — 2026-11-13
+
+Full normal OpenSSL sbuild with SDKspe5 passes and produces6inspected packages;
+consumer pipeline004 completes cleanly, reusing accepted full Berkeley DB.
+Compiler qualification is passed. Factory217-source run
+port-gcc14-workstation-factory-20261113-001 is active, foundation preflight passes,
+with Geany/GIMP/LibreOffice and actual LVM dependency producers selected. Known
+glibc patched-source spec hold remains per-source; image/desktop not installed.
+Reviewed successful SPE3/SPE4 outputs are reused across unchanged-ABI ICE fixes;
+new compilation uses SPE5/root008. SDK/adapter/lock preflight and exact shared
+mount reuse checks prevent the observed setup repeats. See
+[accepted compiler/package evidence](builds/gcc14-zero-regs-20261113/README.md).
+
+## Workstation scope and shared OpenSSL compiler correction — 2026-11-13
+
+Selected workstation targets now explicitly retain X/E/Terminology, Geany,
+GIMP, office, browser alternatives and the Zed editor. Geany/GIMP/LibreOffice
+sources are frozen, cached and in the broad plan. Browser/Zed require their
+actual source/target review; Debian's zed is an unrelated OCaml library.
+
+Producer004 passed e2fsprogs+b12 and libssh. OpenSSL exposed a new shared GCC
+zero_call_used_regs ICE, reproduced in two lines. Candidate0020 uses full-width
+SPE clearing; nine-register runtime, all9C/4C++ABI and64permutation cases pass
+with hardening enabled. SDKspe5/root007 installed check passes; new cross-build
+adapter12/defaults selected. Full OpenSSL/DB qualification run001 is submitted.
+Full systemd still awaits the libdevmapper/cluster producer chain; the base
+and desktop remain uninstalled. See [compiler evidence](builds/gcc14-zero-regs-20261113/README.md).
+
+## Debian factory throughput and dependency continuation — 2026-11-13
+
+Systemd/util-linux bootstrap and full libaio/libedit builds have passed in
+producer003; OpenSSL is running. Follow-up004 is queued after003 with the
+observed libcom-err2 coinstallation correction: genuine e2fsprogs +b12 binary
+rebuild. It reuses completed outputs and stages the tested ready-worker refill
+scheduler. Standard Debian packaging/paths/lifecycle remain authoritative;
+AUZiX was read only for workflow references, no source/layout import. Full
+systemd consumer qualification and broad/image acceptance are still pending.
+See [restart evidence](builds/desktop-restart-20261113/README.md).
+
+## Desktop blocker queues active — 2026-11-13
+
+Retry002 completed the full Berkeley DB build with GCC14 SPE4; systemd is blocked on target libcryptsetup-dev. Producer queue003 is running util-linux/systemd bootstrap builds and covers the pinned libaio/libedit/libssh/lvm2/cryptsetup chain, OpenSSL with corrected quilt-series pins, and util-linux/systemd bootstrap/full phases. New preflight rejects stale series/nested patch hashes before dispatch. GIR no longer remains globally excluded. Broad consumer qualification remains held until complete package results. See [restart evidence](builds/desktop-restart-20261113/README.md).
+
+## Compiler-fix retries queued — 2026-11-13
+
+SDK spe4 is packaged and apt-installed in a clean read-only-SDK root. Its
+installed compiler passes the 64-case permutation runtime regression; candidate
+C/C++ probes pass all13 checks. The reviewed two-source Berkeley DB/systemd
+qualification retry is queued as port-gcc14-failure-retry-20261113-001 after
+broad run003. Existing workers continue. Broader submissions remain gated on
+those package results. GIR/BlueZ producer selections are staged for follow-up.
+See [evidence](builds/gcc14-permutation-review-20261113/README.md).
+
+## Shared compiler failure candidate — 2026-11-13
+
+Berkeley DB and systemd share a memory-backed SPE vector-merge emission defect.
+Candidate0019 forces inputs into GPRs; an isolated compiler rebuild passes
+64 permutation runtime cases and all nine C/four C++ regressions. Existing SDK,
+roots and running builds are unchanged. Next: package/promote the qualified
+candidate through the normal root checks, then retry the two complete sources.
+The next queue plan adds pinned gobject-introspection and BlueZ producers for
+GIR -> HarfBuzz and Bluetooth -> Python -> ALSA -> libsndfile closure.
+See [failure review](builds/gcc14-permutation-review-20261113/README.md).
+
+## Shared sysroot correction accepted — 2026-11-13
+
+LibXt, libcap2 and slang2 now build unchanged with SDK spe3. Debian-facing
+compiler wrappers use the apt-managed root; raw SDK drivers remain available
+for standalone sysroot probes. Broad GCC14 run003 is resubmitted as
+port-gcc14-boot-media-20261113-003. Inspect live results, not earlier stopped runs.
+
+## Shared sysroot visibility correction — 2026-11-13
+
+Broad run002 paused after X11/PAM/PNG headers were hidden by the SDK's private
+sysroot despite apt installing their development packages. SDK spe3's
+Debian-facing compiler entrypoints use --sysroot=/, keeping raw SDK drivers for
+explicit standalone-sysroot tests. Libcap2 and slang2 now build unchanged;
+libXt retry is running. Broad resubmission remains held until these consumers
+finish. Native cache proof remains valid; no GCC8 fallback or consumer edits.
+
+## GCC14 SDK migration — 2026-11-13
+
+Private QEMU SPEFSCR arithmetic rounding-state correction resolves the retained
+failure without changing the tests. All nine C ABI and four C++ checks pass.
+GCC14 SDK, four runtime/development providers and cross-build essential now build;
+apt-installed clean root and relocated/default-sysroot probes pass. Standard
+sbuild zlib consumer qualification passed (five packages), including the SDK
+public binutils alias correction. The reviewed 200-source boot-media pipeline
+is now submitted as port-gcc14-boot-media-20261113-001. See [migration evidence](builds/gcc14-sdk-20261113/README.md).
+
 ## GCC14-only Tabor Linux Forge foundation — user direction 2026-11-11
 
 All new target compilation must use qualified GCC14/SPE, including target

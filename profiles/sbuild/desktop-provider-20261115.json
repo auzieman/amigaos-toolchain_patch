@@ -1,0 +1,74 @@
+{
+  "defaults": "profiles/sbuild/libx11.json",
+  "initial_audit": "work/desktop-gl-e-20261115-003/desktop-services-dependency-audit",
+  "initial_audit_sha256": "4fb9576680efea7d0d4dc6c10b3f989d3ce88c1d051592e0325595e8a806feb6",
+  "concurrency": 4,
+  "run_prefix": "desktop-provider-20261115-001",
+  "unit_prefix": "desktop-provider-20261115-001-build",
+  "packages": [
+    "gst-plugins-base1.0",
+    "bluez",
+    "connman",
+    "xorg-server",
+    "efl",
+    "e17",
+    "terminology"
+  ],
+  "configure_cache_sources": [
+    "libx11",
+    "libxext",
+    "libxrender",
+    "libxfixes",
+    "libxdamage",
+    "libxcomposite",
+    "libxi",
+    "libxinerama",
+    "libxcursor",
+    "libxrandr",
+    "libxtst",
+    "libxss",
+    "xorg-server",
+    "libxkbcommon",
+    "libxkbfile",
+    "libxfont",
+    "libice",
+    "libsm",
+    "libxt",
+    "libxaw",
+    "libxxf86vm"
+  ],
+  "scope": "Frozen desktop provider closure for Xorg, EFL and Enlightenment; Debian dose/sbuild decide readiness",
+  "patch_series": {
+    "openssl": {
+      "path": "patches/openssl/series.json",
+      "sha256": "3316c798d9f341879dd51abf8ae756ea27bb212f50dec319b54af2e54b643e3b"
+    },
+    "fuse3": {
+      "path": "patches/fuse3/series.json",
+      "sha256": "462ed8c9e058d95872c3f8ded53622733ec97c7a9f3e858059104407090af69d"
+    },
+    "nano": {
+      "path": "patches/nano/series.json",
+      "sha256": "15ad276db78eae7117eb1ffe8185de28225d850ee8fe5a664a14eeb0a3dda264"
+    }
+  },
+  "deferred_foundation_candidates": {
+    "java-common": "No SPE OpenJDK runtime/default selection; retain failed build, native Java tools remain installed"
+  },
+  "deferred_scope_candidates": {
+    "apache2": "Not selected for the desktop image; appears through AppArmor Apache-module build requirements. Review the base library bootstrap before adding a target web server build.",
+    "apr": "Apache-module chain; not an independently selected base desktop library.",
+    "gem2deb": "Ruby packaging helper; review native role instead of automatically porting a Ruby toolchain.",
+    "ruby3.3": "No selected desktop runtime requires Ruby at this stage; base C libraries use their supported bootstrap profiles when necessary.",
+    "sphinx": "Native documentation helper is already provisioned; no further target documentation-tool port is selected.",
+    "systemtap": "Do not build a target tracing suite automatically; establish any required SDK/header-only output first."
+  },
+  "registry": "profiles/port-package-overrides.json",
+  "bootstrap_packages": [],
+  "force_full_rebuild": [],
+  "require_patched_sources": [],
+  "prefetch_frozen_native_archives": true,
+  "require_clean_predecessor": false,
+  "max_failed_attempts": 3,
+  "bootstrap": false
+}

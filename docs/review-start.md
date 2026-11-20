@@ -1,3 +1,13 @@
+## Latest GCC14 migration — 2026-11-13
+
+The QEMU rounding control, SDK/runtime packages, apt-installed clean root and
+standard sbuild zlib now pass. The 200-source GCC14 boot-media pipeline is
+running as `port-gcc14-boot-media-20261113-001`; inspect its live receipts before
+claiming accepted package counts. The unpatched glibc source remains excluded
+pending its SPE Debian packaging recipe; historical libc packages remain
+bootstrap inputs, not final GCC14 outputs. See
+[the current migration evidence](builds/gcc14-sdk-20261113/README.md).
+
 # Review starting point
 
 Current checkpoint (2026-11-13): GCC14-only Trixie powerpcspe distribution work.

@@ -1,0 +1,19 @@
+{
+  "source_sha256": "e6c05eeca113378dd8def50f910331edc0571a69fb69958c6f70f9fd6429d595",
+  "tests": [
+    {
+      "variant": "original",
+      "exit": 1,
+      "stdout": "fault=0 address=ffffffffffffffff timestamp=77896397\n",
+      "stderr": ""
+    },
+    {
+      "variant": "corrected",
+      "exit": 0,
+      "stdout": "fault=1 address=2c00 timestamp=77896397\n",
+      "stderr": ""
+    }
+  ],
+  "target_execution": false,
+  "hardware_workload_submitted": false
+}

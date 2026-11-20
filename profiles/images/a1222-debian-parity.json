@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "architecture": "powerpcspe",
+  "status": "required-parity-gate-not-an-accepted-image",
+  "source_lock": "profiles/trixie-spe-base.lock.json",
+  "measured_reference": "docs/builds/boot-environment-comparison-20261106/x86-installed-reference.json",
+  "scope": "Functional Debian boot and GPU-debug parity; apt owns dependency closure. Reference package versions do not replace frozen target versions.",
+  "required_runtime_seeds": [
+    "base-files",
+    "base-passwd",
+    "bash",
+    "coreutils",
+    "dash",
+    "debianutils",
+    "dpkg",
+    "apt",
+    "mount",
+    "util-linux",
+    "e2fsprogs",
+    "systemd",
+    "systemd-sysv",
+    "udev",
+    "kmod",
+    "initramfs-tools",
+    "iproute2",
+    "openssh-server",
+    "ca-certificates",
+    "sudo",
+    "dbus",
+    "dbus-user-session",
+    "libpam-systemd",
+    "xserver-xorg-core",
+    "xserver-xorg-video-amdgpu",
+    "xserver-xorg-input-libinput",
+    "xinit",
+    "xterm",
+    "mesa-utils",
+    "enlightenment",
+    "terminology",
+    "firmware-amd-graphics"
+  ],
+  "architecture_substitutions": {
+    "grub/EFI": "Keep U-Boot/FAT board-specific loader, valid DTB and normal target initramfs; no x86 loader binaries.",
+    "linux-image-amd64": "Patched A1222 kernel and matching modules packaged for target.",
+    "EFI framebuffer": "Verified U-Boot/DT framebuffer or DIU handoff if available; do not fabricate firmware properties.",
+    "native shared libraries": "Genuine powerpcspe packages from pinned source base, not amd64 files."
+  },
+  "acceptance": [
+    "dpkg --audit empty; apt dependency check passes",
+    "real Debian PID1, udev, device nodes and proc/sys/dev mounts",
+    "DHCP and key SSH survive reboot",
+    "same selected firmware bytes available before probe",
+    "kernel configs and DT/PCI resources reviewed",
+    "kernel mailbox trace compared with x86 values",
+    "console/getty and X client rendering work",
+    "GL renderer identity recorded; hardware acceleration distinguished from software"
+  ],
+  "not_claimed": [
+    "Target package closure is built",
+    "PPC root is already full Debian",
+    "Early framebuffer explains SMU failure"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "package": "perl",
+  "source_lock": "profiles/netinstall-producer-sources-20261113.lock.json",
+  "source_cache": "netinstall-producer-source-cache-20261113",
+  "extra_receipts": [],
+  "scope": "Refresh Debian Perl 5.40 SPE cross configuration from measured qualified GCC14/emulator probes; preserve normal static/shared/debug packages and database support",
+  "native_root_receipt": "work/gcc14-shared-buildd-20261113-008/receipt.json",
+  "native_root_receipt_sha256": "8ee155e6af0c7b3ad8fa668ef282f938aaa75384d2e9abe2c1ee3bcb7bde1d05",
+  "host_architecture": "powerpcspe",
+  "native_toolchain_inputs": [
+    {
+      "receipt": "work/gcc14-sdk-package-20261113-005/receipt.json",
+      "receipt_sha256": "3b84e9688f961b1b30ceb1225fc41c51a1268d7cb80949d31ed70d8aa64c26e1",
+      "file": "tabor-spe-toolchain_14.2.0+spe5_amd64.deb"
+    }
+  ],
+  "base_lock": "profiles/trixie-spe-gcc14-base.lock.json",
+  "uapi_version": "6.12.115-2+spe1",
+  "cross_core_version": "1.0+spe12",
+  "native_archive_lock": "profiles/trixie-spe-base.lock.json",
+  "source_patch": {
+    "path": "patches/perl/0001-refresh-spe-config-for-perl-5.40.patch",
+    "sha256": "ef1120e3a1706db41cb1e465051802d46af49d01bdd02755e3a139b3ad75413f",
+    "version": "5.40.1-6+deb13u1",
+    "preserve_debian_version": true,
+    "changelog_entry": "Refresh SPE cross configuration from GCC14 SPE5 measurements for Perl 5.40.1, including Trixie time64 and database support."
+  }
+}

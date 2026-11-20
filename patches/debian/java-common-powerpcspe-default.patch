@@ -1,0 +1,29 @@
+--- a/debian/java_defaults.mk
++++ b/debian/java_defaults.mk
+@@ -4,7 +4,7 @@
+ java21_architectures = \
+ 		alpha amd64 arm64 armel armhf i386 \
+ 		ia64 loong64 mipsel mips64el \
+-		powerpc ppc64 ppc64el \
++		powerpc powerpcspe ppc64 ppc64el \
+ 		riscv64 s390x sh4 sparc64 x32
+ java17_architectures = $(java21_architectures) \
+ 		m68k
+@@ -15,7 +15,7 @@
+ 
+ java_default_architectures = $(java8_architectures)
+ 
+-java_unsupported_architectures = hppa hurd-amd64 hurd-i386 kfreebsd-amd64 kfreebsd-i386 powerpcspe s390 sparc
++java_unsupported_architectures = hppa hurd-amd64 hurd-i386 kfreebsd-amd64 kfreebsd-i386 s390 sparc
+ 
+ java_dependency = $(strip $(1) [$(foreach a,$(filter-out $(java_default_architectures), $(java_unsupported_architectures)),!$(a))])
+ 
+@@ -50,7 +50,7 @@
+ jvm_archdir_map = \
+ 	alpha=alpha armel=arm armhf=arm arm64=aarch64 amd64=amd64 \
+ 	i386=i386 loong64=loong64 m68k=m68k mips=mips mipsel=mipsel mips64=mips64 mips64el=mips64el \
+-	powerpc=ppc ppc64=ppc64 ppc64el=ppc64le riscv64=riscv64 \
++	powerpc=ppc powerpcspe=ppc ppc64=ppc64 ppc64el=ppc64le riscv64=riscv64 \
+ 	sparc64=sparc64 sh4=sh s390x=s390x ia64=ia64 x32=x32
+ 
+ jvm_archdir := \

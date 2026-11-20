@@ -1,0 +1,28 @@
+{
+  "package": "libgpg-error",
+  "source_lock": "profiles/closure-prerequisite-sources.lock.json",
+  "source_cache": "closure-source-cache-003",
+  "extra_receipts": [],
+  "scope": "Correct portable hexadecimal conversion in cross-generated lock ABI",
+  "native_root_receipt": "work/gcc14-shared-buildd-20261114-009/receipt.json",
+  "native_root_receipt_sha256": "562d7bbe45bf17222252e64472b0dad7eefe4294b12a8071e21c07c672c1238e",
+  "host_architecture": "powerpcspe",
+  "native_toolchain_inputs": [
+    {
+      "receipt": "work/gcc14-sdk-package-20261114-006/receipt.json",
+      "receipt_sha256": "afecee0618122281ac79161c740c771789cb4bec1346e50d432e538cafef17ac",
+      "file": "tabor-spe-toolchain_14.2.0+spe6_amd64.deb"
+    }
+  ],
+  "base_lock": "profiles/trixie-spe-gcc14-base.lock.json",
+  "uapi_version": "6.12.115-2+spe1",
+  "cross_core_version": "1.0+spe13",
+  "native_archive_lock": "profiles/trixie-spe-base.lock.json",
+  "arch_only": true,
+  "indep_only": false,
+  "build_profiles": "cross,nocheck",
+  "quilt_patch_series": {
+    "path": "patches/libgpg-error/series.json",
+    "sha256": "2318110da7f54f4f02e344ce928b5d18846874b64797d60a0d0b82097e8a6d48"
+  }
+}

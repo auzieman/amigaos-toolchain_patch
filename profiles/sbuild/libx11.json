@@ -36,15 +36,6 @@
       ]
     },
     {
-      "receipt": "work/runtime-build-root-providers-001/receipt.json",
-      "sha256": "f047c970656f8d65ac320e22fe16fecc04d0aeae3e93c1e7711684a0f119ff43",
-      "packages": [
-        "tabor-spe-libgcc-s1",
-        "tabor-spe-libstdc++6"
-      ],
-      "build_root_only": true
-    },
-    {
       "receipt": "work/debian-pkgconf-403/receipt.json",
       "sha256": "7202728e8c0746ed89308b6db5b7083758e0d53bf01a6d529b96ae77e43209b9",
       "packages": [
@@ -137,27 +128,6 @@
       ]
     },
     {
-      "receipt": "work/libatomic-sdk-boundary-20261111-003/receipt.json",
-      "sha256": "000accfdd6fbaa0bc5ee03b019dd910e1515f1b71fdc962ee15c4e166bdf4aed",
-      "packages": [
-        "tabor-spe-libatomic-dev"
-      ],
-      "files": [
-        "tabor-spe-libatomic-dev_8.5.0+tabor3_powerpcspe.deb"
-      ]
-    },
-    {
-      "receipt": "work/cross-core-metapackage-20261111-007/receipt.json",
-      "sha256": "899fd51dd7fa35f41ee48ce3ceea25948354c8f0c5664d87b57ddcd7e6cfbbb8",
-      "packages": [
-        "crossbuild-essential-powerpcspe"
-      ],
-      "allow_arch_all": true,
-      "files": [
-        "crossbuild-essential-powerpcspe_1.0+spe7_all.deb"
-      ]
-    },
-    {
       "receipt": "work/sbuild-dh-golang-host-001/receipt.json",
       "sha256": "21b3288b430eac53c52a6add7de85cf3efc8e43f5b94680dc0acacd148cd100f",
       "packages": [
@@ -169,29 +139,74 @@
       ]
     },
     {
-      "receipt": "work/sbuild-libatomic-provider-002/receipt.json",
-      "sha256": "2e62252e0fbb71fc7f92bfeb11f8b1d94d3cd92a5caa9b4ad89f883270c48f8d",
+      "receipt": "work/gcc14-runtime-package-20261113-004/receipt.json",
+      "sha256": "ddcc6722f398959792f82d977745fd4e8294166b84b478c319491deb1975b1d4",
       "packages": [
-        "tabor-spe-libatomic1"
-      ],
-      "files": [
-        "tabor-spe-libatomic1_8.5.0+tabor1_powerpcspe.deb"
+        "tabor-spe-libatomic-dev",
+        "tabor-spe-libatomic1",
+        "tabor-spe-libgcc-s1",
+        "tabor-spe-libstdc++6"
       ],
       "build_root_only": true
+    },
+    {
+      "receipt": "work/gcc14-cross-core-20261113-006/receipt.json",
+      "sha256": "b729a408c7743d353bd5fe8b2a7e48a03433cf07d92ec2acc5c8d23f7dd93d00",
+      "packages": [
+        "crossbuild-essential-powerpcspe"
+      ],
+      "allow_arch_all": true
+    },
+    {
+      "receipt": "work/spe-debian-tool-identities-20261116-002/receipt.json",
+      "sha256": "592ceed7144491d8f2a836c0346f12648395d8d07fc23834d974d7a06115ffd5",
+      "packages": [
+        "gcc-powerpc-linux-gnuspe",
+        "binutils-powerpc-linux-gnuspe"
+      ],
+      "allow_arch_all": true
+    },
+    {
+      "receipt": "work/qemu-spe-cross-package-20261116-001/receipt.json",
+      "sha256": "b344ccb72e77d80524b4a6b021a8aa32e46637662dad2d47abfc5ae3907a4a83",
+      "packages": [
+        "tabor-qemu-spe"
+      ],
+      "native_dependency_provider": true
+    },
+    {
+      "receipt": "work/rust-spe-complete-package-20261119-001/receipt.json",
+      "sha256": "66503df8c28f0ed94578eb24239ceeaabfa995c8dc6225f956424be493aa5668",
+      "packages": [
+        "tabor-rust-spe-cross"
+      ],
+      "allow_arch_all": true
+    },
+    {
+      "receipt": "work/port-dependency-repair-20261115-001-desktop-services-libunibreak/receipt.json",
+      "sha256": "d0d1dff18df9cf50e4474df1131b5d4e866c0f6f2e3cc2ec020f17efd3a8b0e9",
+      "packages": [
+        "libunibreak-dev",
+        "libunibreak6"
+      ],
+      "files": [
+        "libunibreak-dev_6.1-3_powerpcspe.deb",
+        "libunibreak6_6.1-3_powerpcspe.deb"
+      ]
     }
   ],
-  "scope": "Fixed-base libX11 standard sbuild retry with the existing separately measured SPE allocator configure result; no target test execution in the cross build.",
-  "native_root_receipt": "work/shared-sdk-buildd-004/receipt.json",
-  "native_root_receipt_sha256": "b35d6d2f0d5d3c8aecd661dd442c91ee0a417261c327a504cc176f0d117e1dbb",
+  "scope": "GCC14 shared foundation for Debian sbuild consumers; pinned older library receipts are bootstrap dependency inputs and require GCC14 rebuild before final distribution acceptance.",
+  "native_root_receipt": "work/gcc14-shared-buildd-20261113-008/receipt.json",
+  "native_root_receipt_sha256": "8ee155e6af0c7b3ad8fa668ef282f938aaa75384d2e9abe2c1ee3bcb7bde1d05",
   "host_architecture": "powerpcspe",
   "native_toolchain_inputs": [
     {
-      "receipt": "work/sdk-fixed-headers-001/receipt.json",
-      "receipt_sha256": "6024666a269ad4b982c1c120eb8527f4f4623063eee26fbe4ec7536b4b438a1d",
-      "file": "tabor-spe-toolchain_8.5.0+tabor6_amd64.deb"
+      "receipt": "work/gcc14-sdk-package-20261113-005/receipt.json",
+      "receipt_sha256": "3b84e9688f961b1b30ceb1225fc41c51a1268d7cb80949d31ed70d8aa64c26e1",
+      "file": "tabor-spe-toolchain_14.2.0+spe5_amd64.deb"
     }
   ],
-  "base_lock": "profiles/trixie-spe-base.lock.json",
+  "base_lock": "profiles/trixie-spe-gcc14-base.lock.json",
   "uapi_version": "6.12.115-2+spe1",
   "configure_cache": {
     "path": "profiles/x11-configure-cache.json",
@@ -211,5 +226,11 @@
       }
     ]
   },
-  "cross_core_version": "1.0+spe7"
+  "cross_core_version": "1.0+spe12",
+  "native_archive_lock": "profiles/trixie-spe-base.lock.json",
+  "shared_sdk_repository": {
+    "directory": "tabor-gcc14-repository-20261113-005",
+    "package_sha256": "26ffb70b80ed99a56a5a8f091efb40162d61786ed00a0e138dea90228c746f3f",
+    "packages_sha256": "d4e4509094be1a854e6f70def6d9e31b429dacc95432d6c59f071ed02e0825b5"
+  }
 }

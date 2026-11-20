@@ -1,0 +1,47 @@
+{
+  "parent": "/srv/data1/tabor-build/linux-live-001/work/mesa-gcc14-combined-20261113-001",
+  "target_gcc": "14.2.0",
+  "patches": {
+    "fix-descriptor-report-endian.patch": "3bda250fd29dbc186a2fd8cead77945c4c09d0894eb6d3325d781ad52f40c2ba",
+    "verify-shader-publication.patch": "b9b10f3a37c99d22d3c1fb2cdd7587446d38063e14ec1ba9a7ba541164aa2ba6"
+  },
+  "argv": [
+    "docker",
+    "run",
+    "-d",
+    "--name",
+    "tabor-mesa-shader-publication-20261113-001",
+    "--cpus=2",
+    "--memory=6g",
+    "--network=none",
+    "-v",
+    "/srv/data1/tabor-build/linux-live-001/work/mesa-shader-publication-20261113-001:/work/radeonsi-aco-20261109-001",
+    "-v",
+    "/srv/data1/tabor-build/linux-live-001/work/mesa-3d-contracts-20261109-001/stage:/work/radeonsi-aco-20261109-001/stage:ro",
+    "-v",
+    "/srv/data1/tabor-shared-sdk/cbf1f235c6aefafa680687b531f679afeb0f83f32e7c5777245f9a2a82bc2416/usr/lib/tabor-spe-toolchain:/tools:ro",
+    "-v",
+    "/srv/data1/tabor-shared-sdk/cbf1f235c6aefafa680687b531f679afeb0f83f32e7c5777245f9a2a82bc2416/usr/lib/tabor-spe-toolchain/sysroot:/sysroot:ro",
+    "--entrypoint",
+    "sh",
+    "sha256:0434a7f8dfeec379cd81d334e2a2eaa02208653e494d56334bcc486950be8a49",
+    "-c",
+    "set -eu\nw=/work/radeonsi-aco-20261109-001\ntrap 'r=$?; echo \"$r\" > \"$w/build.exit\"' EXIT\nninja -C \"$w/build\" -j2 > \"$w/build.log\" 2>&1\nDESTDIR=\"$w/output\" ninja -C \"$w/build\" install > \"$w/install.log\" 2>&1\n"
+  ],
+  "status": "build-passed-not-hardware-tested",
+  "diagnostic_only": true,
+  "render_fix_claimed": false,
+  "library_sha256": "0df20913c14e43522c897272a320fb741ef9ef33a79d6d6161afd6ba8ba5ea80",
+  "build_log_tail": [
+    "ninja: Entering directory `/work/radeonsi-aco-20261109-001/build'",
+    "[1/19] Generating src/git_sha1.h with a custom command",
+    "[2/9] Compiling C object src/gallium/drivers/radeonsi/libradeonsi.a.p/si_debug.c.o",
+    "[3/9] Compiling C object src/gallium/drivers/radeonsi/libradeonsi.a.p/si_shader.c.o",
+    "[4/9] Linking static target src/gallium/drivers/radeonsi/libradeonsi.a",
+    "[5/9] Linking target src/gallium/targets/dri/libgallium-25.0.7.so",
+    "[6/9] Generating symbol file src/gallium/targets/dri/libgallium-25.0.7.so.p/libgallium-25.0.7.so.symbols",
+    "[7/9] Linking target src/mapi/es2api/libGLESv2.so.2.0.0",
+    "[8/9] Linking target src/gbm/backends/dri/dri_gbm.so",
+    "[9/9] Linking target src/egl/libEGL.so.1.0.0"
+  ]
+}

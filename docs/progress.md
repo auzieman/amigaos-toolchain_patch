@@ -1,3 +1,184 @@
+## 2026-11-15: prioritize installed netinstall base
+
+User priority is OpenSSH, initramfs and apt before desktop closure. R730
+`work/progressive-base-20261115-002/receipt.json` records successful normal
+mmdebstrap essential-base installation (exit 0, 138.8 seconds). The immutable
+signed archive is `base-20261115-001`, with the explicitly recorded signed
+stage1 systemd repository; full systemd rebuild remains required.
+
+`work/current-runtime-installability-20261115-001` resolves openssh-server and
+initramfs-tools using isolated apt simulation. Apt itself remains blocked by
+`sqv (>= 1.3.0)`. These are installation relations, distinct from source build
+closure. R730 unit `tabor-priority-base3` now runs normal mmdebstrap installation
+of the essential selection plus openssh-server, initramfs-tools and kmod into
+`work/progressive-base-20261115-003/root`, capped at 2 CPUs/6 GiB. Receipt and
+assembly log are retained there. At submission it is installing essential
+packages; SSH configuration, initramfs generation and boot are not yet verified.
+
+## 2026-11-15 — Netinstall prerequisite batches007/008 submitted
+
+Completed chain006 reused qualified libc, OpenSSH, PAM, apt/dpkg, networking and
+other base producers. Source-level full-build blockers are distinct from selected
+binary install closure; no image acceptance yet.
+
+Round007 running with79 existing registered netinstall/prerequisite sources.
+Adds storage producers kronosnet/libqb/net-snmp/libnl3/lksctp-tools/nspr/nss and
+codec producers libavif/aom/cjson/dav1d/libyuv/svt-av1 to active prerequisite work.
+QRencode source patch honors nocheck: SDL dependency applies only when tests are
+selected, --without-tests under nocheck and --with-tests otherwise. Verified
+against upstream configure.ac (SDL only inside test block), exact original
+Debian control/rules, git apply --check and both Make expansions. Normal library
+and command outputs retained. libftdi still needs Boost headers for FTDIPP even
+without tests; no misleading test-only fix submitted there.
+
+Frozen authenticated intake completed for pacemaker3.0.0-2, libheif1.23.6-2~deb13u1,
+libimagequant2.18.0-1, tiff4.7.0-3+deb13u3. Pinned archive hashes checked; original
+Debian control/copyright inspected and per-file notices retained unchanged.
+New sources registered only in fresh008 remote snapshot, not mutated running007.
+83-source008 is queued after007; netinstall009 recheck follows if008 adds accepted
+packages. Four dependency-ready workers maximum, each4CPU/6GiB; controller1CPU/1GiB.
+Unchanged deterministic failures remain held; no infinite retry loop.
+
+Deeper GIR blocker: built gobject-introspection depends on genuine
+binutils-powerpc-linux-gnuspe:any and gcc-powerpc-linux-gnuspe packages; qualified
+SDK package lacks those dependency identities. Do not invent installed metadata
+or blindly patch consumers. Review compiler adapter packaging/provenance next.
+Boost/MPI and further codec/storage producers remain unresolved where Debian
+metadata says blocked; submission is not successful compilation.
+
+Remote active project: submissions/netinstall-producers-20261115-007/project.
+Queued project: submissions/netinstall-producers-20261115-008/project.
+Controller receipt: work/netinstall-producer-chain-20261115-008/receipt.json.
+Intake evidence: work/netinstall-producer-intake-007 and netinstall-producer-cache-007.
+Local submitted artifact copies are in docs/builds/netinstall-producers-20261115;
+local older foundation defaults deliberately not copied over qualified remote SPE6/root009.
+
+## 2026-11-15 — Netinstall-first chained queue and whole-list review
+
+User reiterated three gates: netinstall, X11, minimal workstation; requested
+chained work and deeper dependency-first/unpack inspection rather than isolated
+consumer retries. Current005 was active (subunit and check now built), not idle.
+Remote snapshot submissions/netinstall-chain-20261115-006/project retains SPE6,
+root009 and source fixes. Existing netinstall-base plan supplies51 sources;
+no new final image package list is invented. Removed stale forced libc rebuild;
+normal qualified receipt matching still checks source/profile/compiler/patch.
+
+`tabor-port-chain` waits for005, runs the51-source netinstall plan, then the
+existing reviewed prerequisite plan, then rechecks netinstall only if accepted
+build receipts were added. Uses existing run-port-build/Debian dose/sbuild,
+unchanged-failure holds,4 workers max at4CPU/6GiB; controller1CPU/1GiB. This is a
+finite queue, not an indefinitely self-repairing service. Infrastructure errors
+stop the chain with retained status. Package-stage completion is not image acceptance.
+
+Independent review units (each1CPU/3GiB):
+- tabor-netinstall-review: whole-source coinstallability for all51 base sources.
+- tabor-netinstall-relations: after audit completes, check every declared
+  Build-Depends/Build-Depends-Arch relation with original profile/conflict rules;
+  expose multiple missing relations, not only the first. Whole-set solver
+  remains authoritative for dispatch; individual probes cannot authorize builds.
+- tabor-netinstall-source-review: hash-check cached original Debian packaging,
+  retain control/rules without executing them and index cross/bootstrap lines;
+  report absent/native archives separately. Applied patch checks remain separate.
+
+Evidence: work/netinstall-chain-controller-20261115-006,
+work/netinstall-whole-audit-20261115-006,
+work/netinstall-relations-20261115-006,
+work/netinstall-source-review-20261115-006 on R730.
+Next: inspect full blocked relation report, map required producers, review supported
+bootstrap/native-helper semantics, intake missing producers from frozen metadata,
+and prepare source fixes before another consumer attempt. Desktop blockers count
+against base only where real Debian dependencies show the relation. X11 and
+minimal-workstation acceptance remain separate and are not claimed by this queue.
+
+## 2026-11-15 — GObject bootstrap accepted; next dependency round running
+
+Round004 successfully built GObject introspection nogir bootstrap. Round003
+also built ALSA, nftables, cracklib2, libpwquality and sndio. No target runtime
+or image acceptance implied. Subunit004 installed setuptools but dpkg rejected
+python3-setuptools:native: frozen package is Architecture:all/Multi-Arch:foreign.
+Retained its original unqualified dependency; python3-all:native remains for
+the native interpreter. Actual R730 dpkg-checkbuilddeps -a powerpcspe reproduces
+failure for :native and passes unqualified setuptools. Revised patch applies
+cleanly; actual retry result pending.
+
+Submitted port-gir-progress-20261115-005 from copied corrected remote project
+under submissions/gir-progress-20261115-005/project. Controller is running,
+foundation preflight passed; up to4 ready workers at4CPU/6GiB, controller1CPU/1GiB.
+Server had124414MiB available, load0.40. Full previous fallout assessed:65 unique
+sources, dominated by GIR helper/output closure (10 dh-sequence-gir consumers),
+Mesa GLX (5), Python/Bluetooth, subunit/check and further missing producers.
+The new accepted GObject bootstrap and corrected subunit are changes justifying
+this readiness rerun, not evidence those closures are resolved. Check missing
+Architecture:all GIR helper outputs if GLib remains blocked. Full GObject still
+needs gir1.2-glib-2.0-dev; no forced target execution or dependency bypass.
+
+## 2026-11-15 — Cross-build blocker retries queued
+
+Post-Python round built ALSA and nftables; cracklib2 still running at submission.
+GObject introspection nogir bootstrap compiled its Meson sanity program but
+failed executing it through the SPE wrapper. Patch limits wrapper removal to
+nogir cross-file generation; real Make generation checked with/without nogir.
+Subunit apt resolution requested target Python for build scripting. Its Debian
+rules use native Python and setuptools; those two Build-Depends are now :native,
+with target C/C++ library dependencies retained. Both patches pass git apply
+--check against frozen Debian inputs and retain upstream source versions.
+
+Focused run `port-cross-blockers-20261115-004` submitted under
+`tabor-port-pipeline-next`, waiting for `port-post-python-20261115-003` to finish.
+One worker, existing 4 CPU/6GiB bound; controller 1 CPU/1GiB. Qualified SPE6/root009
+preserved in copied remote submission. Source patches and exact submitted spec
+copies retained in docs/builds/cross-blockers-20261115. No successful retry or
+runtime acceptance claimed yet. Full GObject rebuild remains required.
+
+## 2026-11-15 — Python bootstrap passed; dependency batch resumed
+
+`port-python-hook-20261115-002-base-libraries-python3.13` completed normal
+sbuild successfully at 16:38:39Z (14m14s), version 3.13.5-2+deb13u5.
+Both installed SDT header hashes passed. Bootstrap packages are built, not
+installed/tested on target. Full Python remains deferred on
+libbluetooth-dev:powerpcspe. Previous broad fallout was one hook failure and
+70 unique dependency-blocked sources; no new compilation failure in this retry.
+
+Resumed `port-post-python-20261115-003` on R730 using a copy of the corrected
+remote submission, retaining qualified SPE6/root009 and existing source scope.
+Controller tabor-port-pipeline is bounded to 1 CPU/1GiB; up to four ready workers
+retain existing 4 CPU/6GiB limits. Server had 124543MiB available and load 0.31.
+Reuse inspected qualified outputs and let Debian readiness select work; no
+unchanged failed source is deliberately forced. Image/netinstall and target
+runtime acceptance remain pending. Remote project:
+`/srv/data1/tabor-build/linux-live-001/submissions/post-python-20261115-003/project`.
+
+## 2026-11-15 — Python pre-build hook correction
+
+The newest batch stopped Python before compilation because sbuild expanded
+printf's `%s` in our installed-input check. Literal percent escaping is fixed;
+four positive/negative regression checks pass on R730. A focused normal Python
+sbuild retry is running against the retained SPE6/root009 foundation, with
+version/hash gates intact. Both real sbuild header checks now pass and GCC14
+compilation has started. Package and target-runtime acceptance remain pending.
+See [hook correction](builds/sbuild-input-hook-20261115/README.md).
+
+## 2026-11-14 — Base prerequisite builds and measured Perl cross configuration
+
+GCC14 wtmpdb and OpenSSH normal package builds passed (4 and 7 binary packages).
+PAM/OpenSSL are retained; only the Debian-supported graphical askpass output is
+omitted. Full base installation remains pending final libc/systemd closure.
+Perl's stale 5.28 SPE cross data now has a reviewed patch generated from measured
+5.40.1 static/shared/debug configurations, with time64/ABI/database checks and
+flavour patch round-trips. Its normal sbuild retry is queued after the direct
+AVIF dependency producers. See task.md and the corresponding build evidence.
+
+## 2026-11-13 GCC14 packaging and clean-root migration
+
+Resolved the QEMU rounding gate with a private SPEFSCR/SoftFloat state fix.
+Unchanged C/C++ probes pass, as do fresh probes compiled from the apt-installed,
+relocated GCC14 SDK in sbuild's namespace. SDK, real runtime/development provider
+packages and updated cross-build-essential are built. Standard sbuild zlib migration passes with five packages after fixing missing
+SDK binutils aliases. The reviewed 200-source boot-media queue is submitted as
+port-gcc14-boot-media-20261113-001. Old roots/SDKs/cache preserved; no physical
+hardware change, no completed broad package run or base image claimed.
+Evidence: [GCC14 migration](builds/gcc14-sdk-20261113/README.md).
+
 ## 2026-11-11 — continuous Debian build foundation repair
 
 Moved SDK mount preparation to controller startup; package workers only verify
@@ -1605,3 +1786,41 @@ are tracked in [issue27](https://github.com/auzieman/amigaos-toolchain_patch/iss
 2026-11-12 GCC14 resume after R730 reboot: exact unresolved strstream D1 destructor thunk symbols isolated in object before shared-library linking. Four one-file assembly reproductions (O2, noICF, O0, no-devirtualization) all emit thunk sections/body/reference without callable labels. No GCC8 job restarted, no full SDK rebuild or fix claimed. Evidence: builds/gcc14-sdk-20261108/thunk-review-20261112.md.
 
 2026-11-12 GCC14 thunk FIX VERIFIED: restored powerpcspe hook lacked GCC14-owned assemble_start/end_function calls. Patch0018, isolated compiler/full libstdc++ rebuild/install exit0, missingD1thunks nowdefined; C++link+all4QEMUchecks pass. C suite only directedrounding fails; source-backed QEMU10.0.13 spe_fscr versus vec_status synchronization gap retained as next control, not dismissed. Provenance guard/test blocks GCC8/unknown/stale compiler reuse. Desktop4 viewers reconnected. Larger package loop remains stopped pending runtime/SDK/root qualification. See builds/gcc14-sdk-20261108/thunk-fix-20261112.md.
+
+2026-11-13: Added isolated BE OpenGL ACO native constant-data decode candidate; GCC14 build and offline32bit dynamic constant-array compiler/byte checks passed. Cube shader uploads unchanged. No hardware render acceptance;16/64bit decode branches still require dedicated qualification. See docs/builds/vce-side-rebuild-20261113/shader-publication-review/native-constants-review.md.
+
+2026-11-13: Corrected another shader publication bypass: five ACO end-marker words beyond exec_size were copied native on BE. GCC14 candidate shader-payload-20261113-001 built; offline compiler/loader checks and exact cube marker-byte deltas verified. Constants and fragment part bytes preserved. Physical acceptance pending; markers are for UMR and are not established as the VM-fault cause.
+
+2026-11-13: Found shader-upload auxiliary context uses AMD_IP_COMPUTE, outside the userspace GFX-only explicit-LE path. Built matching kernel016/Mesa compute-LE candidate extending both serialization and fetch selection; exact predicates/serializer pass16 GCC14/SPE cases. Full016 kernel/modules and matching runtime staged with verified hashes; physical acceptance pending. See docs/builds/vce-side-rebuild-20261113/compute-user-ib/README.md.
+
+
+2026-11-13 r600 colour-contract comparison: actual kernel016 clear capture used RGBA8 CB_COLOR0_INFO endian8in32, whereas r600 array-format path uses NONE. Isolated GCC14 Mesa candidate changes shared ac_colorformat_endian_swap RG8/RGBA8 to NONE; all other format decisions and LE branch preserved by extracted-helper checks. Full build/offline shader+loader checks pass; separately staged /opt/tabor-array-color-20261113 with hashes/rootRO verified. Physical clear-only RGB/alpha probes now PASS (old runtime failed scrambled colours); captured colour-info 1002802a->10028028 confirms change. No GPU fault/reset. Draw-based RGB still FAILS all-zero, no timeout/fault; accelerated cube acceptance remains open and no further visible cube launched. Candidate patch, source comparison and exact results: docs/builds/vce-side-rebuild-20261113/r600-comparison/, clear-array-color-001/, rgb-array-color-001/. No commits/publication or kernel replacement.
+
+
+2026-11-13 uniform boundary corrected: constant-red fragment triangle passes with same vertices while uniform RGB fails. Source traced unconditional si_get.c prefer_real_buffer_in_constbuf0=true -> st_atom_constbuf.c direct native memcpy/state writes -> resource binding, bypassing si_upload_const_buffer LE32 serialization. Isolated GCC14 candidate sets preference !UTIL_ARCH_BIG_ENDIAN, using existing native user-buffer conversion for BE; keeps inlining/key values native. Build/offline gates and separate runtime hashes pass. Physical original RGB/alpha fixture now PASS, exit0/no GPU faults/timeouts (rgb-const-upload-001). Colour-array fix retained. /opt/tabor-const-upload-20261113 staged, rootRO/kernel016 unchanged. Visible cube acceptance separate. Patch/review in builds/vce-side-rebuild-20261113/r600-comparison/.
+
+
+2026-11-13 visible accelerated cube CONFIRMED by user (rotating coloured cube) using kernel016 + const-upload runtime. Debug-heavy test exceeded controller budget (exit255), with no logged GPU fault and no leftover matching target process; not accepted as full-frame benchmark. Subsequent normal run completed 1799frames/29.926712s (~60.11fps), exit0, no early stdin interruption, SSH responsive. Detailed receipts: builds/vce-side-rebuild-20261113/cube-016-debug-visible-002/acceptance.json and cube-016-discord-capture-001/. Discord clip capture in progress; no publishing authorized/performed.
+
+
+2026-11-13 visual acceptance correction: user follows up “kinda mangled”; prior rotating-cube report does not establish correct geometry. Withdraw correct visible cube acceptance. Standard repeated runs reach frame counts, but direct Elgato capture retry shows solid grey (15s MP4, inspected frame). Initial capture disconnected during modeset. Keep RGB offscreen passes separate from onscreen acceptance; investigate debug-vs-normal behavior and rendered pixels versus scanout. No clip published.
+
+2026-11-13 direct HDMI recording now visually confirms coloured cube under vs,ps,check_vm debug mode: local a1222-cube-demo-20261113-004.mp4, 19.93s/720p/1.2MB. Capture receipt in cube-016-demo-capture-005/capture.json. Normal-mode grey remains unresolved; do not describe as unconditional acceleration acceptance. VLC preview reopened; no Discord publication.
+
+2026-11-13 performance gate: AMD_DEBUG=vs,ps WITHOUT check_vm completes1199frames/19.945616s=60.11346fps, exit0/SSH responsive; user confirms visible smoother cube. Logged GPU fault gate clean. Thus per-submit VM checks are unnecessary for visible success and explain diagnostic slowdown. Shader-debug dependency still remains; si_schedule_initial_compile explicitly waits initial compile in debug mode, whereas normal path queues it asynchronously. Investigate compile/upload publication handoff rather than retain full debug. Receipt cube-016-vsps-only-008/acceptance.json. Complex-object workload remains pending.
+
+2026-11-13 desktop restart: stale OpenSSL quilt-series digest caused the broad pre-sbuild stop. Updated12maintained plan pins and added submit/pipeline preflight for series+nested patch hashes; mutation/all-plan regression and syntax checks pass. Standalone full db5.3/systemd retry002 submitted against GCC14 SPE4 clean root (installed64-case permutation test pass), currently auditing dependencies. Original failed receipts preserved; no broad queue or consumer-pass claim. See builds/desktop-restart-20261113/.
+
+2026-11-13 producer correction: fresh audit finds missing cryptsetup/devmapper chain. Pinned+cached libaio/libedit/libssh/lvm2/cryptsetup from authenticated frozen indexes, reviewed Debian copyright. Registry/builder/lock/plan now include producers. Removed contradictory global gobject-introspection exclusion. Queued qualification producer run003 after active DB retry002 with standard util-linux/systemd stage1/full profiles; broader SDK consumer gate preserved. Jobs are not yet successful package acceptance. See desktop-restart-20261113.
+
+2026-11-13 Berkeley DB complete GCC14 SPE4 sbuild retry passed (receipt SHA256 880e0deab2ab4d48eca4ccda48e67725d6e2e758c573e7ea96f781b400b424bb). Producer queue003 is active in util-linux/systemd bootstrap phases; full systemd still needs libcryptsetup-dev. Package build acceptance only; target installation and broad consumer qualification remain pending.
+
+2026-11-13 factory follow-through: systemd bootstrap, libaio and libedit now pass. Producer004 queued after003 with genuine e2fsprogs +b12 request for observed libcom-err2 coinstallation conflict. Tested bounded ready-set dispatcher refills idle slots (3 tests), records queued/running separately, and stops new dispatches on shared setup failure. Patch pin tests2 pass. Pure Debian semantics preserved; AUZiX contract reviewed read-only, no layout/APK/source import. Scheduler real-job acceptance pending004; broad/systemd-full/image gates remain open.
+
+2026-11-13 workstation acceleration: genuine e2fsprogs+b12 rebuild closes libssh native/SPE coinstallation and libssh passes. OpenSSL revealed shared GCC14 zero_call_used_regs ICE; candidate0020 compiles the exact two-line reproducer, clears9full-width GPRs and preserves return42; hardened9C/4C++ABI and64permutation checks pass. SDKspe5/root007 namespaced installed checks pass, adapter12 built, full OpenSSL/DB retry001 submitted. Geany/GIMP/LibreOffice frozen sources cached/pinned and broad plan extended; browser/Zed remain explicit target-support review. No installed workstation acceptance.
+
+2026-11-13 OpenSSL SDKspe5 full normal sbuild PASS:6inspected binaries, receipt b199924a479902d028bd20f66c00b72a64ee31e813086f09ed80421de3ad495d; hardening retained. Compiler consumer gate passed using this result and explicit unchanged-ABI reuse of full DB/systemd-bootstrap evidence. Restarted217-source workstation factory001; foundation preflight passes. Source-pinned Geany/GIMP/LibreOffice and LVM producer closure join selection. Repeated SDK/adapter/lock pins checked before dispatch; shared-root builder uses existing exact-mount helper. Glibc patched-source spec still held; no base/desktop installation acceptance.
+
+2026-11-16 full Debian EFL: canonical override now selects 1.28.1-1+spe7 with only native Python and cross-generator version suffix adjustments. Removed minimal profile from selection; Debian features/dependencies/install manifests/symbol checks preserved. Original-source patch dry-run and qualified GCC14 preflights pass. Submitted tabor-efl-debian-full after active desktop/font workers, with cross and separate Arch:all passes. Current vanilla EFL dependency blocker is GStreamer base development package; no new EFL build/install/rendering success claimed. See builds/efl-debian-full-20261116/.
+
+2026-11-16 Rust SPE unblock: existing Debian Rust1.85.1 target builds std offline; packaged sysroot probe passes physically on A1222 for float/double, C libm ABI, formatting, heap, threads, atomics and unwind.106archive ELFmembers BE32PowerPC verified. Full GStreamer patch selects native Rust+genuine SPE std and fixes hardcoded C cross tools; PTP/GIR retained. Separate tabor-efl-rust-full pipeline running alongside main queue.36runtime packages installed viaAPT, audits clean, X/E+xterm restarted. EFL rendering and ALSA playback remain open. See builds/rust-spe-20261116/.

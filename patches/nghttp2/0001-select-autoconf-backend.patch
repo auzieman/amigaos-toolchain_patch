@@ -1,0 +1,18 @@
+Description: Select the Debian package's Autoconf build explicitly
+ The upstream tarball includes go.mod as well as configure.ac. With dh-golang
+ installed for other builds, debhelper autodetection selects the unrelated Go
+ backend during clean, before Autoconf generates configure. On powerpcspe this
+ fails on Go's unsupported CPU/ABI mapping. Use the Autoconf backend already
+ expected by the package's configure options and Makefile targets.
+Author: Tabor port contributors
+Forwarded: not-yet
+Last-Update: 2026-11-14
+
+--- a/debian/rules
++++ b/debian/rules
+@@ -59,4 +59,4 @@
+ 	dh_installsystemd -pnghttp2-proxy --name nghttpx
+ 
+ %:
+-	dh $@
++	dh $@ --buildsystem=autoconf

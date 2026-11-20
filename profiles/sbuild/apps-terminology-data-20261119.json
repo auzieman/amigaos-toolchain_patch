@@ -1,0 +1,20 @@
+{
+  "defaults": "profiles/sbuild/libx11.json",
+  "registry": "profiles/port-package-overrides.json",
+  "scope": "Native Architecture: all Terminology data build for the exact source version used by the powerpcspe executable; both binaries require joint APT install validation",
+  "packages": [
+    "terminology"
+  ],
+  "bootstrap_packages": [],
+  "concurrency": 1,
+  "build_jobs": {
+    "terminology": 2
+  },
+  "configure_cache_sources": [],
+  "force_full_rebuild": [],
+  "prefetch_frozen_native_archives": true,
+  "require_clean_predecessor": false,
+  "max_failed_attempts": 1,
+  "bootstrap": false,
+  "build_mode": "indep"
+}

@@ -1,0 +1,250 @@
+--- a/debian/control
++++ b/debian/control
+@@ -11,7 +11,7 @@
+ Build-Depends:
+  debhelper-compat (= 13),
+  dpkg-dev (>= 1.22.5),
+- libblkid-dev [linux-any],
++ libblkid-dev [linux-any] <!tabor-minimal>,
+  libcurl4-openssl-dev,
+  libdbus-1-dev,
+  libedje-bin <cross>,
+@@ -21,40 +21,40 @@
+  libfontconfig-dev,
+  libfreetype-dev,
+  libfribidi-dev,
+- libgbm-dev,
++ libgbm-dev <!tabor-minimal>,
+  libgcrypt-dev,
+  libgif-dev,
+- libgles2-mesa-dev,
++ libgles2-mesa-dev <!tabor-minimal>,
+  libglib2.0-dev,
+- libgstreamer-plugins-base1.0-dev,
+- libgstreamer1.0-dev,
+- libharfbuzz-dev,
+- libheif-dev,
+- libinput-dev,
++ libgstreamer-plugins-base1.0-dev <!tabor-minimal>,
++ libgstreamer1.0-dev <!tabor-minimal>,
++ libharfbuzz-dev <!tabor-minimal>,
++ libheif-dev <!tabor-minimal>,
++ libinput-dev <!tabor-minimal>,
+  libjpeg-dev,
+- libjxl-dev,
++ libjxl-dev <!tabor-minimal>,
+  liblua5.1-dev,
+  liblz4-dev,
+- libmount-dev [linux-any],
+- libopenjp2-7-dev,
++ libmount-dev [linux-any] <!tabor-minimal>,
++ libopenjp2-7-dev <!tabor-minimal>,
+  libpixman-1-dev,
+  libpng-dev,
+- libpoppler-cpp-dev,
+- libpulse-dev,
+- libraw-dev,
+- librsvg2-dev,
+- libscim-dev,
+- libsndfile-dev,
+- libspectre-dev,
++ libpoppler-cpp-dev <!tabor-minimal>,
++ libpulse-dev <!tabor-minimal>,
++ libraw-dev <!tabor-minimal>,
++ librsvg2-dev <!tabor-minimal>,
++ libscim-dev <!tabor-minimal>,
++ libsndfile-dev <!tabor-minimal>,
++ libspectre-dev <!tabor-minimal>,
+  libssl-dev,
+- libsystemd-dev,
+- libtiff-dev,
+- libudev-dev [linux-any],
++ libsystemd-dev <!tabor-minimal>,
++ libtiff-dev <!tabor-minimal>,
++ libudev-dev [linux-any] <!tabor-minimal>,
+  libunibreak-dev (>= 5.1),
+- libunwind-dev [amd64 arm64 armel armhf hppa i386 ia64 mips mips64 mips64el mipsel powerpc powerpcspe ppc64 ppc64el sh4],
+- libvlc-dev,
+- libwayland-dev,
+- libwebp-dev,
++ libunwind-dev [amd64 arm64 armel armhf hppa i386 ia64 mips mips64 mips64el mipsel powerpc powerpcspe ppc64 ppc64el sh4] <!tabor-minimal>,
++ libvlc-dev <!tabor-minimal>,
++ libwayland-dev <!tabor-minimal>,
++ libwebp-dev <!tabor-minimal>,
+  libx11-dev,
+  libx11-xcb-dev,
+  libxcb-image0-dev,
+@@ -72,11 +72,11 @@
+  libxrender-dev,
+  libxss-dev,
+  libxtst-dev,
+- mesa-common-dev,
++ mesa-common-dev <!tabor-minimal>,
+  meson,
+  pkgconf,
+- systemd-dev,
+- wayland-protocols,
++ systemd-dev <!tabor-minimal>,
++ wayland-protocols <!tabor-minimal>,
+  x11proto-xext-dev,
+  zlib1g-dev,
+ Build-Depends-Indep:
+--- a/debian/rules
++++ b/debian/rules
+@@ -15,6 +15,10 @@
+ 	arch_flags += -Dnative-arch-optimization=false
+ endif
+ 
++ifneq (,$(filter tabor-minimal,$(DEB_BUILD_PROFILES)))
++  tabor_flags += -Dx11=true -Dopengl=none -Dwl=false -Ddrm=false -Dphysics=false -Daudio=false -Dpulseaudio=false -Dgstreamer=false -Dedje-sound-and-video=false -Dv4l2=false -Deeze=false -Dinput=false -Dlibmount=false -Dsystemd=false -Dnls=false -Dpixman=true -Dharfbuzz=false -Dnative-arch-optimization=false -Devas-loaders-disabler=gst,pdf,ps,raw,rsvg,generic,gif,jp2k,tiff,webp,json,avif,heif,jxl -Decore-imf-loaders-disabler=ibus,scim
++endif
++
+ BINPKGS := $(shell dh_listpackages | paste -sd " ")
+ 
+ ifeq (linux,$(DEB_HOST_ARCH_OS))
+@@ -36,10 +40,10 @@
+ override_dh_auto_configure:
+ # cross-builds need host eolian_gen, but ensure the versions match
+ ifneq (,$(filter cross,$(DEB_BUILD_PROFILES)))
+-	test "`dpkg-query -f '$${Version}' -W libedje-bin | sed 's/+b[0-9]*$$//'`" = "$(DEB_VERSION)"
+-	test "`dpkg-query -f '$${Version}' -W libeet-bin | sed 's/+b[0-9]*$$//'`" = "$(DEB_VERSION)"
+-	test "`dpkg-query -f '$${Version}' -W libelementary-bin | sed 's/+b[0-9]*$$//'`" = "$(DEB_VERSION)"
+-	test "`dpkg-query -f '$${Version}' -W libeolian-bin | sed 's/+b[0-9]*$$//'`" = "$(DEB_VERSION)"
++	test "`dpkg-query -f '$${Version}' -W libedje-bin | sed 's/+b[0-9]*$$//'`" = "$(shell echo $(DEB_VERSION) | sed 's/+spe[0-9]*$$//')"
++	test "`dpkg-query -f '$${Version}' -W libeet-bin | sed 's/+b[0-9]*$$//'`" = "$(shell echo $(DEB_VERSION) | sed 's/+spe[0-9]*$$//')"
++	test "`dpkg-query -f '$${Version}' -W libelementary-bin | sed 's/+b[0-9]*$$//'`" = "$(shell echo $(DEB_VERSION) | sed 's/+spe[0-9]*$$//')"
++	test "`dpkg-query -f '$${Version}' -W libeolian-bin | sed 's/+b[0-9]*$$//'`" = "$(shell echo $(DEB_VERSION) | sed 's/+spe[0-9]*$$//')"
+ endif
+ 
+ 	$(CURDIR)/debian/validate_symvers.sh
+@@ -58,7 +62,8 @@
+ 		-Dbindings= \
+ 		$(arch_flags) \
+ 		$(fb_flags) \
+-		$(doc_flags)
++		$(doc_flags) \
++		$(tabor_flags)
+ 
+ override_dh_auto_build:
+ 	# ensure shaders are rebuilt from sources
+--- a/debian/rules
++++ b/debian/rules
+@@ -76,3 +76,6 @@
+ execute_before_dh_install:
++ifneq (,$(filter tabor-minimal,$(DEB_BUILD_PROFILES)))
++	python3 debian/tabor-filter-install.py
++endif
+ 	# dh_fixperms misses this one for some reason
+ 	chmod -x debian/tmp/usr/share/elementary/images/animated_webp_image.webp
+--- /dev/null
++++ b/debian/tabor-filter-install.py
+@@ -0,0 +1,29 @@
++#!/usr/bin/python3
++"""Trim install entries for components intentionally absent from tabor-minimal."""
++from pathlib import Path
++import glob
++
++disabled = (
++    "locale/*/LC_MESSAGES/efl.mo", "engines/gl_generic/", "engines/gl_x11/",
++    "engines/drm/", "engines/gl_drm/", "engines/wayland_",
++    "libefl_canvas_wl", "efl_canvas_wl", "libecore_audio", "libecore_drm2", "libecore_wl2",
++    "ecore_wl2/", "eeze", "elput", "efl-canvas-wl-1", "ecore_audio",
++    "emotion/modules/gstreamer1/", "systemd/user/ethumb.service",
++    "evas_generic_pdf_loader",
++)
++root = Path("debian/tmp")
++for manifest in sorted(Path("debian").glob("*.install")):
++    original = manifest.read_text()
++    retained = []
++    for line in original.splitlines(keepends=True):
++        stripped = line.strip()
++        if not stripped or stripped.startswith("#"):
++            retained.append(line)
++            continue
++        pattern = stripped.split()[0]
++        if any(token in pattern for token in disabled) and not glob.glob(str(root / pattern)):
++            print(f"tabor-minimal: omit absent {manifest.name}: {pattern}")
++            continue
++        retained.append(line)
++    if "".join(retained) != original:
++        manifest.write_text("".join(retained))
+--- a/debian/rules
++++ b/debian/rules
+@@ -92,4 +92,8 @@
+ override_dh_makeshlibs:
++ifneq (,$(filter tabor-minimal,$(DEB_BUILD_PROFILES)))
++	dh_makeshlibs -Xmodule.so -- -c0
++else
+ 	dh_makeshlibs -Xmodule.so
++endif
+ 
+ override_dh_shlibdeps:
+--- a/debian/control
++++ b/debian/control
+@@ -620,31 +620,25 @@
+ Pre-Depends:
+  ${misc:Pre-Depends},
+ Depends:
+- libblkid-dev [linux-any],
+  libcurl4-openssl-dev,
+  libdbus-1-dev,
+- libecore-audio1 (= ${binary:Version}),
+  libecore-con1t64 (= ${binary:Version}),
+- libecore-drm2-1 (= ${binary:Version}),
+  libecore-evas1 (= ${binary:Version}),
+  libecore-fb1 (= ${binary:Version}) [linux-any],
+  libecore-file1 (= ${binary:Version}),
+  libecore-imf1 (= ${binary:Version}),
+  libecore-input1 (= ${binary:Version}),
+  libecore-ipc1 (= ${binary:Version}),
+- libecore-wl2-1 (= ${binary:Version}),
+  libecore-x1 (= ${binary:Version}),
+  libecore1 (= ${binary:Version}),
+  libector1 (= ${binary:Version}),
+  libedje-bin (= ${binary:Version}),
+  libedje1 (= ${binary:Version}),
+  libeet1 (= ${binary:Version}),
+- libeeze1 (= ${binary:Version}) [linux-any],
+  libefreet1a (= ${binary:Version}),
+  libeina1t64 (= ${binary:Version}),
+  libeio1 (= ${binary:Version}),
+  libelementary1 (= ${binary:Version}),
+- libelput1 (= ${binary:Version}),
+  libembryo1 (= ${binary:Version}),
+  libemile1 (= ${binary:Version}),
+  libemotion1 (= ${binary:Version}),
+@@ -656,25 +650,13 @@
+  libfontconfig-dev,
+  libfreetype-dev,
+  libfribidi-dev,
+- libgbm-dev,
+  libglib2.0-dev,
+- libgstreamer-plugins-base1.0-dev,
+- libgstreamer1.0-dev,
+- libharfbuzz-dev,
+- libinput-dev,
+  libjpeg-dev,
+  liblua5.1-dev,
+  liblz4-dev,
+- libmount-dev [linux-any],
+  libpng-dev,
+- libpulse-dev,
+- libsndfile-dev,
+  libssl-dev,
+- libsystemd-dev,
+- libudev-dev [linux-any],
+  libunibreak-dev (>= 4.2),
+- libunwind-dev [amd64 arm64 armel armhf hppa i386 ia64 mips mips64 mips64el mipsel powerpc powerpcspe ppc64 ppc64el sh4],
+- libwayland-dev,
+  libx11-dev,
+  libx11-xcb-dev,
+  libxcb1-dev,
+@@ -689,7 +671,6 @@
+  libxrender-dev,
+  libxss-dev,
+  libxtst-dev,
+- mesa-common-dev,
+  pkgconf,
+- python3,
++ python3:any,
+  x11proto-xext-dev,

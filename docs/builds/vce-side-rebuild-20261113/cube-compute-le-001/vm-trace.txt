@@ -1,0 +1,97 @@
+         ld.so.1-285     [001] .....    78.308266: amdgpu_vm_set_ptes: pe=f4fffa0000, addr=0000000000, incr=0, flags=0, count=16384, immediate=0
+         ld.so.1-285     [001] .....    78.308375: amdgpu_vm_bo_map: bo=44279301, start=fffc00, last=fffdff, offset=0000000000, flags=20
+         ld.so.1-285     [001] .....    78.308387: amdgpu_vm_bo_update: soffs=0000fffc00, eoffs=0000fffe00, flags=20
+         ld.so.1-285     [001] .....    78.308489: amdgpu_vm_set_ptes: pe=f4fffdc000, addr=0000000000, incr=0, flags=0, count=1024, immediate=0
+         ld.so.1-285     [001] .....    78.308509: amdgpu_vm_update_ptes: pid:0 vm_ctx:0x10b start:0x0000fffc00 end:0x0000fffe00, flags:0x4a7, incr:4096, dst:
+{0xd7a00000,0xd7a01000,0xd7a02000,0xd7a03000,0xd7a04000,0xd7a05000,0xd7a06000,0xd7a07000,0xd7a08000,0xd7a09000,0xd7a0a000,0xd7a0b000,0xd7a0c000,0xd7a0d000,0xd7a0e000,0xd7a0f000,0xd7a10000,0xd7a11000,0xd7a12000,0xd7a13000,0xd7a14000,0xd7a15000,0xd7a16000,0xd7a17000,0xd7a18000,0xd7a19000,0xd7a1a000,0xd7a1b000,0xd7a1c000,0xd7a1d000,0xd7a1e000,0xd7a1f000}
+         ld.so.1-285     [001] .....    78.308512: amdgpu_vm_set_ptes: pe=f4fffdc000, addr=00d7a00000, incr=4096, flags=4a7, count=512, immediate=0
+         ld.so.1-285     [001] .....    78.308524: amdgpu_vm_bo_mapping: soffs=0000fffc00, eoffs=0000fffe00, flags=20
+    kworker/u8:0-12      [000] .....    78.308706: amdgpu_sched_run_job: sched_job=1, timeline=sdma1, context=270, seqno=1, ring_name=sdma1, num_ibs=1
+    kworker/u8:0-12      [000] .....    78.308809: amdgpu_sched_run_job: sched_job=2, timeline=sdma1, context=270, seqno=2, ring_name=sdma1, num_ibs=1
+    kworker/u8:0-12      [000] .....    78.308933: amdgpu_sched_run_job: sched_job=3, timeline=sdma1, context=270, seqno=3, ring_name=sdma1, num_ibs=1
+    kworker/u8:0-12      [000] .....    78.328225: amdgpu_sched_run_job: sched_job=12, timeline=sdma0, context=261, seqno=9, ring_name=sdma0, num_ibs=1
+    kworker/u8:0-12      [000] .....    78.328279: amdgpu_vm_flush: ring=sdma0, id=0, hub=0, pd_addr=f400300000
+         ld.so.1-285     [001] .....    78.328366: amdgpu_vm_bo_map: bo=e078d388, start=100000, last=1001ff, offset=0000000000, flags=70
+         ld.so.1-285     [001] .....    78.328387: amdgpu_vm_bo_update: soffs=0000100000, eoffs=0000100200, flags=70
+         ld.so.1-285     [001] .....    78.328472: amdgpu_vm_set_ptes: pe=f4fffda000, addr=0000000000, incr=0, flags=0, count=1024, immediate=0
+         ld.so.1-285     [001] .....    78.328525: amdgpu_vm_update_ptes: pid:0 vm_ctx:0x10b start:0x0000100000 end:0x0000100200, flags:0x4f1, incr:4096, dst:
+{0xffc00000,0xffc01000,0xffc02000,0xffc03000,0xffc04000,0xffc05000,0xffc06000,0xffc07000,0xffc08000,0xffc09000,0xffc0a000,0xffc0b000,0xffc0c000,0xffc0d000,0xffc0e000,0xffc0f000,0xffc10000,0xffc11000,0xffc12000,0xffc13000,0xffc14000,0xffc15000,0xffc16000,0xffc17000,0xffc18000,0xffc19000,0xffc1a000,0xffc1b000,0xffc1c000,0xffc1d000,0xffc1e000,0xffc1f000}
+         ld.so.1-285     [001] .....    78.328531: amdgpu_vm_set_ptes: pe=f4fffda000, addr=00ffc00000, incr=4096, flags=4f1, count=512, immediate=0
+         ld.so.1-285     [001] .....    78.328546: amdgpu_vm_bo_mapping: soffs=0000100000, eoffs=0000100200, flags=70
+         ld.so.1-285     [001] .....    78.328565: amdgpu_vm_set_ptes: pe=f4fffa2000, addr=f4fffda000, incr=0, flags=1, count=1, immediate=0
+         ld.so.1-285     [001] .....    78.328568: amdgpu_vm_set_ptes: pe=f4fffbfff8, addr=f4fffdc000, incr=0, flags=1, count=1, immediate=0
+    kworker/u8:0-12      [000] .....    78.328795: amdgpu_sched_run_job: sched_job=4, timeline=sdma1, context=270, seqno=4, ring_name=sdma1, num_ibs=1
+    kworker/u8:0-12      [000] .....    78.328893: amdgpu_sched_run_job: sched_job=5, timeline=sdma1, context=270, seqno=5, ring_name=sdma1, num_ibs=1
+    kworker/u8:0-12      [000] .....    78.328938: amdgpu_sched_run_job: sched_job=6, timeline=sdma1, context=270, seqno=6, ring_name=sdma1, num_ibs=1
+         ld.so.1-285     [001] .....    78.334382: amdgpu_vm_bo_map: bo=0bcb2948, start=200, last=3ff, offset=0000000000, flags=70
+         ld.so.1-285     [001] .....    78.334418: amdgpu_vm_bo_update: soffs=0000000200, eoffs=0000000400, flags=70
+         ld.so.1-285     [001] .....    78.334506: amdgpu_vm_set_ptes: pe=f4fffd8000, addr=0000000000, incr=0, flags=0, count=1024, immediate=0
+         ld.so.1-285     [001] .....    78.334581: amdgpu_vm_update_ptes: pid:0 vm_ctx:0x10b start:0x0000000200 end:0x0000000400, flags:0x4f7, incr:4096, dst:
+{0xd6400000,0xd6401000,0xd6402000,0xd6403000,0xd6404000,0xd6405000,0xd6406000,0xd6407000,0xd6408000,0xd6409000,0xd640a000,0xd640b000,0xd640c000,0xd640d000,0xd640e000,0xd640f000,0xd6410000,0xd6411000,0xd6412000,0xd6413000,0xd6414000,0xd6415000,0xd6416000,0xd6417000,0xd6418000,0xd6419000,0xd641a000,0xd641b000,0xd641c000,0xd641d000,0xd641e000,0xd641f000}
+         ld.so.1-285     [001] .....    78.334587: amdgpu_vm_set_ptes: pe=f4fffd9000, addr=00d6400000, incr=4096, flags=4f7, count=512, immediate=0
+         ld.so.1-285     [001] .....    78.334603: amdgpu_vm_bo_mapping: soffs=0000000200, eoffs=0000000400, flags=70
+         ld.so.1-285     [001] .....    78.334619: amdgpu_vm_set_ptes: pe=f4fffa0000, addr=f4fffd8000, incr=0, flags=1, count=1, immediate=0
+    kworker/u8:0-12      [000] .....    78.334727: amdgpu_sched_run_job: sched_job=7, timeline=sdma1, context=270, seqno=7, ring_name=sdma1, num_ibs=1
+    kworker/u8:0-12      [000] .....    78.334783: amdgpu_sched_run_job: sched_job=8, timeline=sdma1, context=270, seqno=8, ring_name=sdma1, num_ibs=1
+    kworker/u8:0-12      [000] .....    78.334825: amdgpu_sched_run_job: sched_job=9, timeline=sdma1, context=270, seqno=9, ring_name=sdma1, num_ibs=1
+         ld.so.1-285     [001] .....    78.335157: amdgpu_vm_bo_map: bo=316895f2, start=100a00, last=100bff, offset=0000000000, flags=70
+         ld.so.1-285     [001] .....    78.335207: amdgpu_vm_bo_update: soffs=0000100a00, eoffs=0000100c00, flags=70
+         ld.so.1-285     [001] .....    78.335296: amdgpu_vm_set_ptes: pe=f4fffd6000, addr=0000000000, incr=0, flags=0, count=1024, immediate=0
+         ld.so.1-285     [001] .....    78.335324: amdgpu_vm_update_ptes: pid:0 vm_ctx:0x10b start:0x0000100a00 end:0x0000100c00, flags:0x4f1, incr:4096, dst:
+{0xffa00000,0xffa01000,0xffa02000,0xffa03000,0xffa04000,0xffa05000,0xffa06000,0xffa07000,0xffa08000,0xffa09000,0xffa0a000,0xffa0b000,0xffa0c000,0xffa0d000,0xffa0e000,0xffa0f000,0xffa10000,0xffa11000,0xffa12000,0xffa13000,0xffa14000,0xffa15000,0xffa16000,0xffa17000,0xffa18000,0xffa19000,0xffa1a000,0xffa1b000,0xffa1c000,0xffa1d000,0xffa1e000,0xffa1f000}
+         ld.so.1-285     [001] .....    78.335327: amdgpu_vm_set_ptes: pe=f4fffd7000, addr=00ffa00000, incr=4096, flags=4f1, count=512, immediate=0
+         ld.so.1-285     [001] .....    78.335339: amdgpu_vm_bo_mapping: soffs=0000100a00, eoffs=0000100c00, flags=70
+         ld.so.1-285     [001] .....    78.335355: amdgpu_vm_set_ptes: pe=f4fffa2010, addr=f4fffd6000, incr=0, flags=1, count=1, immediate=0
+    kworker/u8:0-12      [000] .....    78.335719: amdgpu_sched_run_job: sched_job=13, timeline=sdma0, context=261, seqno=10, ring_name=sdma0, num_ibs=1
+    kworker/u8:0-12      [000] .....    78.335758: amdgpu_vm_flush: ring=sdma0, id=0, hub=0, pd_addr=f400300000
+    kworker/u8:0-12      [000] .....    78.335882: amdgpu_sched_run_job: sched_job=10, timeline=sdma1, context=270, seqno=10, ring_name=sdma1, num_ibs=1
+    kworker/u8:2-37      [000] .....    78.336516: amdgpu_sched_run_job: sched_job=11, timeline=sdma1, context=270, seqno=11, ring_name=sdma1, num_ibs=1
+    kworker/u8:2-37      [000] .....    78.336622: amdgpu_sched_run_job: sched_job=12, timeline=sdma1, context=270, seqno=12, ring_name=sdma1, num_ibs=1
+         ld.so.1-285     [000] .....    78.659026: amdgpu_vm_bo_map: bo=63895dc4, start=101400, last=1015ff, offset=0000000000, flags=70
+         ld.so.1-285     [000] .....    78.659068: amdgpu_vm_bo_update: soffs=0000101400, eoffs=0000101600, flags=70
+         ld.so.1-285     [000] .....    78.659161: amdgpu_vm_set_ptes: pe=f4fffd4000, addr=0000000000, incr=0, flags=0, count=1024, immediate=0
+         ld.so.1-285     [000] .n...    78.659232: amdgpu_vm_update_ptes: pid:0 vm_ctx:0x10b start:0x0000101400 end:0x0000101600, flags:0x4f7, incr:4096, dst:
+{0xd6600000,0xd6601000,0xd6602000,0xd6603000,0xd6604000,0xd6605000,0xd6606000,0xd6607000,0xd6608000,0xd6609000,0xd660a000,0xd660b000,0xd660c000,0xd660d000,0xd660e000,0xd660f000,0xd6610000,0xd6611000,0xd6612000,0xd6613000,0xd6614000,0xd6615000,0xd6616000,0xd6617000,0xd6618000,0xd6619000,0xd661a000,0xd661b000,0xd661c000,0xd661d000,0xd661e000,0xd661f000}
+         ld.so.1-285     [000] .n...    78.659239: amdgpu_vm_set_ptes: pe=f4fffd4000, addr=00d6600000, incr=4096, flags=4f7, count=512, immediate=0
+         ld.so.1-285     [000] .n...    78.659255: amdgpu_vm_bo_mapping: soffs=0000101400, eoffs=0000101600, flags=70
+         ld.so.1-285     [000] .n...    78.659273: amdgpu_vm_set_ptes: pe=f4fffa2028, addr=f4fffd4000, incr=0, flags=1, count=1, immediate=0
+    kworker/u8:0-12      [000] .....    78.659330: amdgpu_sched_run_job: sched_job=13, timeline=sdma1, context=270, seqno=13, ring_name=sdma1, num_ibs=1
+    kworker/u8:0-12      [000] .....    78.659385: amdgpu_sched_run_job: sched_job=14, timeline=sdma1, context=270, seqno=14, ring_name=sdma1, num_ibs=1
+    kworker/u8:0-12      [000] .....    78.659483: amdgpu_sched_run_job: sched_job=15, timeline=sdma1, context=270, seqno=15, ring_name=sdma1, num_ibs=1
+    kworker/u8:0-12      [001] .....    78.673693: amdgpu_sched_run_job: sched_job=14, timeline=sdma0, context=261, seqno=11, ring_name=sdma0, num_ibs=1
+         ld.so.1-285     [000] .....    78.673717: amdgpu_vm_bo_map: bo=90538cea, start=101e00, last=101fff, offset=0000000000, flags=70
+    kworker/u8:0-12      [001] .n...    78.673748: amdgpu_vm_flush: ring=sdma0, id=0, hub=0, pd_addr=f400300000
+         ld.so.1-285     [000] .....    78.673751: amdgpu_vm_bo_update: soffs=0000101e00, eoffs=0000102000, flags=70
+         ld.so.1-285     [000] .....    78.673831: amdgpu_vm_set_ptes: pe=f4fffd2000, addr=0000000000, incr=0, flags=0, count=1024, immediate=0
+         ld.so.1-285     [000] .n...    78.673895: amdgpu_vm_update_ptes: pid:0 vm_ctx:0x10b start:0x0000101e00 end:0x0000102000, flags:0x4f1, incr:4096, dst:
+{0xff800000,0xff801000,0xff802000,0xff803000,0xff804000,0xff805000,0xff806000,0xff807000,0xff808000,0xff809000,0xff80a000,0xff80b000,0xff80c000,0xff80d000,0xff80e000,0xff80f000,0xff810000,0xff811000,0xff812000,0xff813000,0xff814000,0xff815000,0xff816000,0xff817000,0xff818000,0xff819000,0xff81a000,0xff81b000,0xff81c000,0xff81d000,0xff81e000,0xff81f000}
+         ld.so.1-285     [000] .n...    78.673901: amdgpu_vm_set_ptes: pe=f4fffd3000, addr=00ff800000, incr=4096, flags=4f1, count=512, immediate=0
+         ld.so.1-285     [000] .n...    78.673917: amdgpu_vm_bo_mapping: soffs=0000101e00, eoffs=0000102000, flags=70
+         ld.so.1-285     [000] .n...    78.673937: amdgpu_vm_set_ptes: pe=f4fffa2038, addr=f4fffd2000, incr=0, flags=1, count=1, immediate=0
+    kworker/u8:2-37      [000] .....    78.673992: amdgpu_sched_run_job: sched_job=16, timeline=sdma1, context=270, seqno=16, ring_name=sdma1, num_ibs=1
+    kworker/u8:0-12      [001] .....    78.674262: amdgpu_sched_run_job: sched_job=17, timeline=sdma1, context=270, seqno=17, ring_name=sdma1, num_ibs=1
+    kworker/u8:0-12      [001] .....    78.674381: amdgpu_sched_run_job: sched_job=18, timeline=sdma1, context=270, seqno=18, ring_name=sdma1, num_ibs=1
+    kworker/u8:2-37      [000] .....    78.686318: amdgpu_sched_run_job: sched_job=15, timeline=sdma0, context=261, seqno=12, ring_name=sdma0, num_ibs=1
+    kworker/u8:2-37      [000] .....    78.686372: amdgpu_vm_flush: ring=sdma0, id=0, hub=0, pd_addr=f400300000
+  shader_run:sh0-287     [001] .n...    78.686384: amdgpu_vm_bo_map: bo=3406fb41, start=c00, last=dff, offset=0000000000, flags=70
+  shader_run:sh0-287     [001] .n...    78.686403: amdgpu_vm_bo_update: soffs=0000000c00, eoffs=0000000e00, flags=70
+  shader_run:sh0-287     [001] .n...    78.686506: amdgpu_vm_set_ptes: pe=f4fffd0000, addr=0000000000, incr=0, flags=0, count=1024, immediate=0
+  shader_run:sh0-287     [001] .n...    78.686540: amdgpu_vm_update_ptes: pid:0 vm_ctx:0x10b start:0x0000000c00 end:0x0000000e00, flags:0x4f1, incr:4096, dst:
+{0xe00000,0xe01000,0xe02000,0xe03000,0xe04000,0xe05000,0xe06000,0xe07000,0xe08000,0xe09000,0xe0a000,0xe0b000,0xe0c000,0xe0d000,0xe0e000,0xe0f000,0xe10000,0xe11000,0xe12000,0xe13000,0xe14000,0xe15000,0xe16000,0xe17000,0xe18000,0xe19000,0xe1a000,0xe1b000,0xe1c000,0xe1d000,0xe1e000,0xe1f000}
+  shader_run:sh0-287     [001] .n...    78.686544: amdgpu_vm_set_ptes: pe=f4fffd0000, addr=0000e00000, incr=4096, flags=4f1, count=512, immediate=0
+  shader_run:sh0-287     [001] .n...    78.686556: amdgpu_vm_bo_mapping: soffs=0000000c00, eoffs=0000000e00, flags=70
+  shader_run:sh0-287     [001] .n...    78.686572: amdgpu_vm_set_ptes: pe=f4fffa0018, addr=f4fffd0000, incr=0, flags=1, count=1, immediate=0
+    kworker/u8:2-37      [000] .....    78.686592: amdgpu_sched_run_job: sched_job=19, timeline=sdma1, context=270, seqno=19, ring_name=sdma1, num_ibs=1
+    kworker/u8:2-37      [000] .....    78.686841: amdgpu_sched_run_job: sched_job=20, timeline=sdma1, context=270, seqno=20, ring_name=sdma1, num_ibs=1
+    kworker/u8:2-37      [000] .....    78.686906: amdgpu_sched_run_job: sched_job=21, timeline=sdma1, context=270, seqno=21, ring_name=sdma1, num_ibs=1
+  shader_run:sh0-287     [001] .....    78.691297: amdgpu_vm_bo_map: bo=aa80daa6, start=1600, last=17ff, offset=0000000000, flags=70
+  shader_run:sh0-287     [001] .....    78.691333: amdgpu_vm_bo_update: soffs=0000001600, eoffs=0000001800, flags=70
+  shader_run:sh0-287     [001] .....    78.691426: amdgpu_vm_set_ptes: pe=f4fffce000, addr=0000000000, incr=0, flags=0, count=1024, immediate=0
+  shader_run:sh0-287     [001] .....    78.691499: amdgpu_vm_update_ptes: pid:0 vm_ctx:0x10b start:0x0000001600 end:0x0000001800, flags:0x4f7, incr:4096, dst:
+{0xd6800000,0xd6801000,0xd6802000,0xd6803000,0xd6804000,0xd6805000,0xd6806000,0xd6807000,0xd6808000,0xd6809000,0xd680a000,0xd680b000,0xd680c000,0xd680d000,0xd680e000,0xd680f000,0xd6810000,0xd6811000,0xd6812000,0xd6813000,0xd6814000,0xd6815000,0xd6816000,0xd6817000,0xd6818000,0xd6819000,0xd681a000,0xd681b000,0xd681c000,0xd681d000,0xd681e000,0xd681f000}
+  shader_run:sh0-287     [001] .....    78.691506: amdgpu_vm_set_ptes: pe=f4fffcf000, addr=00d6800000, incr=4096, flags=4f7, count=512, immediate=0
+  shader_run:sh0-287     [001] .....    78.691522: amdgpu_vm_bo_mapping: soffs=0000001600, eoffs=0000001800, flags=70
+  shader_run:sh0-287     [001] .....    78.691550: amdgpu_vm_set_ptes: pe=f4fffa0028, addr=f4fffce000, incr=0, flags=1, count=1, immediate=0
+    kworker/u8:0-12      [000] .....    78.691630: amdgpu_sched_run_job: sched_job=22, timeline=sdma1, context=270, seqno=22, ring_name=sdma1, num_ibs=1
+    kworker/u8:0-12      [000] .....    78.691688: amdgpu_sched_run_job: sched_job=23, timeline=sdma1, context=270, seqno=23, ring_name=sdma1, num_ibs=1
+    kworker/u8:0-12      [000] .....    78.691731: amdgpu_sched_run_job: sched_job=24, timeline=sdma1, context=270, seqno=24, ring_name=sdma1, num_ibs=1

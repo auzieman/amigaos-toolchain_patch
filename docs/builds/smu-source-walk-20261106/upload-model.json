@@ -1,0 +1,31 @@
+{
+  "model_only": true,
+  "hardware_readback": false,
+  "firmware_sha256": "0224af84c74efe8a437ccac8c45f534bca8127ff532cef711ce7157c2ac9bd52",
+  "payload_offset": 256,
+  "payload_bytes": 129972,
+  "upload_start": "0x20000",
+  "results": {
+    "x86-baseline": {
+      "first_register_value": "0x35771e80",
+      "serialized_prefix": "80 1e 77 35 de de f8 ef 77 8c a1 8f 7c dc 4d 08",
+      "stream_sha256": "977f3b19c7028db29c95348539f751bd93d5bcb1dd8c20dd4cc58e848de0a998",
+      "different_words_from_x86": 0,
+      "first_different_word": null
+    },
+    "ppc-be-baseline": {
+      "first_register_value": "0x801e7735",
+      "serialized_prefix": "35 77 1e 80 ef f8 de de 8f a1 8c 77 08 4d dc 7c",
+      "stream_sha256": "fa30590b428e5f3469759647f314dabf581be763924837a3f0f1fecde6cb55c6",
+      "different_words_from_x86": 28649,
+      "first_different_word": 0
+    },
+    "ppc-be-explicit-le": {
+      "first_register_value": "0x35771e80",
+      "serialized_prefix": "80 1e 77 35 de de f8 ef 77 8c a1 8f 7c dc 4d 08",
+      "stream_sha256": "977f3b19c7028db29c95348539f751bd93d5bcb1dd8c20dd4cc58e848de0a998",
+      "different_words_from_x86": 0,
+      "first_different_word": null
+    }
+  }
+}

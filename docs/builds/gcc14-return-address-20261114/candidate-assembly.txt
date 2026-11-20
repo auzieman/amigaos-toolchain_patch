@@ -1,0 +1,23 @@
+
+/srv/data1/tabor-build/linux-live-001/work/gcc14-return-address-20261114-001/candidate-return-address.o:     file format elf32-powerpc
+
+
+Disassembly of section .text:
+
+00000000 <probe>:
+   0:	94 21 ff e0 	stwu    r1,-32(r1)
+   4:	7c 08 02 a6 	mflr    r0
+   8:	90 01 00 24 	stw     r0,36(r1)
+   c:	93 c1 00 18 	stw     r30,24(r1)
+  10:	93 e1 00 1c 	stw     r31,28(r1)
+  14:	81 21 00 00 	lwz     r9,0(r1)
+  18:	83 e9 00 04 	lwz     r31,4(r9)
+  1c:	7f e3 fb 78 	mr      r3,r31
+  20:	48 00 00 01 	bl      20 <probe+0x20>
+  24:	80 01 00 24 	lwz     r0,36(r1)
+  28:	7f e3 fb 78 	mr      r3,r31
+  2c:	83 c1 00 18 	lwz     r30,24(r1)
+  30:	83 e1 00 1c 	lwz     r31,28(r1)
+  34:	38 21 00 20 	addi    r1,r1,32
+  38:	7c 08 03 a6 	mtlr    r0
+  3c:	4e 80 00 20 	blr

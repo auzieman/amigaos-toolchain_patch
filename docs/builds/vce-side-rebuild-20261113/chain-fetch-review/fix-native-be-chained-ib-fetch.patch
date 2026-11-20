@@ -1,0 +1,20 @@
+--- a/src/gallium/winsys/amdgpu/drm/amdgpu_cs.cpp
++++ b/src/gallium/winsys/amdgpu/drm/amdgpu_cs.cpp
+@@ -1169,7 +1169,16 @@
+    amdgpu_pad_gfx_compute_ib(cs->aws, cs->ip_type, rcs->current.buf, &rcs->current.cdw, 4);
+ 
+    radeon_emit(rcs, PKT3(PKT3_INDIRECT_BUFFER, 2, 0));
+-   radeon_emit(rcs, va);
++   /* Chained fetch must use the same encoding as the completed stream.
++    * Kernel native-BE IB fetch sets endian=2; explicit-LE streams use0.
++    */
++   uint32_t ib_base_lo = va;
++#if UTIL_ARCH_BIG_ENDIAN
++   if ((cs->ip_type == AMD_IP_GFX || cs->ip_type == AMD_IP_COMPUTE) &&
++       !tabor_explicit_le_gfx_ib(cs->aws, cs->ip_type))
++      ib_base_lo |= 2;
++#endif
++   radeon_emit(rcs, ib_base_lo);
+    radeon_emit(rcs, va >> 32);
+    uint32_t *new_ptr_ib_size = &rcs->current.buf[rcs->current.cdw++];
+ 

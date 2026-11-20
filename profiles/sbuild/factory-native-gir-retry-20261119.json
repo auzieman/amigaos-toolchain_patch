@@ -1,0 +1,29 @@
+{
+  "defaults": "profiles/sbuild/libx11.json",
+  "registry": "profiles/port-package-overrides-native-gir-20261119.json",
+  "scope": "Retry five observed native g-ir-compiler failures using Debian gobject-introspection:native",
+  "packages": [
+    "json-glib",
+    "gsettings-desktop-schemas",
+    "at-spi2-core",
+    "libgudev",
+    "libxmlb"
+  ],
+  "bootstrap_packages": [],
+  "concurrency": 2,
+  "build_jobs": {
+    "json-glib": 2,
+    "gsettings-desktop-schemas": 2,
+    "at-spi2-core": 2,
+    "libgudev": 2,
+    "libxmlb": 2
+  },
+  "configure_cache_sources": [],
+  "patch_series": {},
+  "require_patched_sources": [],
+  "force_full_rebuild": [],
+  "prefetch_frozen_native_archives": true,
+  "require_clean_predecessor": false,
+  "max_failed_attempts": 2,
+  "bootstrap": false
+}

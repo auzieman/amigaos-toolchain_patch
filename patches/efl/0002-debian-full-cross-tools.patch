@@ -1,0 +1,28 @@
+--- a/debian/rules
++++ b/debian/rules
+@@ -36,10 +36,10 @@
+ override_dh_auto_configure:
+ # cross-builds need host eolian_gen, but ensure the versions match
+ ifneq (,$(filter cross,$(DEB_BUILD_PROFILES)))
+-	test "`dpkg-query -f '$${Version}' -W libedje-bin | sed 's/+b[0-9]*$$//'`" = "$(DEB_VERSION)"
+-	test "`dpkg-query -f '$${Version}' -W libeet-bin | sed 's/+b[0-9]*$$//'`" = "$(DEB_VERSION)"
+-	test "`dpkg-query -f '$${Version}' -W libelementary-bin | sed 's/+b[0-9]*$$//'`" = "$(DEB_VERSION)"
+-	test "`dpkg-query -f '$${Version}' -W libeolian-bin | sed 's/+b[0-9]*$$//'`" = "$(DEB_VERSION)"
++	test "`dpkg-query -f '$${Version}' -W libedje-bin | sed 's/+b[0-9]*$$//'`" = "$(shell echo $(DEB_VERSION) | sed 's/+spe[0-9]*$$//')"
++	test "`dpkg-query -f '$${Version}' -W libeet-bin | sed 's/+b[0-9]*$$//'`" = "$(shell echo $(DEB_VERSION) | sed 's/+spe[0-9]*$$//')"
++	test "`dpkg-query -f '$${Version}' -W libelementary-bin | sed 's/+b[0-9]*$$//'`" = "$(shell echo $(DEB_VERSION) | sed 's/+spe[0-9]*$$//')"
++	test "`dpkg-query -f '$${Version}' -W libeolian-bin | sed 's/+b[0-9]*$$//'`" = "$(shell echo $(DEB_VERSION) | sed 's/+spe[0-9]*$$//')"
+ endif
+ 
+ 	$(CURDIR)/debian/validate_symvers.sh
+--- a/debian/control
++++ b/debian/control
+@@ -691,7 +691,7 @@
+  libxtst-dev,
+  mesa-common-dev,
+  pkgconf,
+- python3,
++ python3:any,
+  x11proto-xext-dev,
+  zlib1g-dev,
+  ${misc:Depends},

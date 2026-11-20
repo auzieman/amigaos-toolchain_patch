@@ -1,106 +1,119 @@
 ---
 name: tabor-debian-port
-description: Build and validate the frozen Trixie powerpcspe Debian port for A1222 using standard Debian package, dependency and cross-build mechanics after toolchain bootstrap.
+description: Prepare, build and diagnose Debian Trixie powerpcspe sources with the maintained APT/dose/sbuild factory, complete binary outputs and qualified GCC14 inputs. Use for shared dependency, cross-build metadata, packaging and build-queue failures.
 ---
-Read AGENTS.md, docs/debian-port-build-contract.md, the latest task/progress
-entries and profiles/trixie-spe-base.lock.json. Use profiles/port-build-scope.json
-for the selected workstation closure. Keep the frozen baseline, powerpcspe ABI
-and remote resource limits; native amd64 tools stay native. Debian's maintained
-PowerPC ports are references for packaging mechanics, not ABI substitutes.
-Route demonstrated compiler/runtime defects to tabor-spe-forward-port and
-board/kernel work to tabor-kernel-build.
+Read AGENTS.md, profiles/compiler-policy.json and the relevant current build
+checkpoint. Consult docs/debian-port-build-contract.md and
+docs/port-build-pipeline.md when changing the workflow. Read only the task/progress
+sections needed for the user's current objective. Live receipts and processes
+establish state; old skills, prompts and checkpoint prose cannot reopen completed
+gates or redirect the user's requested apps/GPU work to an older milestone.
 
-Current compiler requirement (user, 2026-11-11): GCC14 throughout the target
-SDK/runtimes, build roots and final compiled packages. Consult
-profiles/compiler-policy.json; keep consumer compilation stopped until that
-foundation is qualified. GCC8 receipts are retained bootstrap history, not
-acceptable final distribution outputs. The GCC14 C++ thunk/runtime fix passes its recorded checks; directed rounding
-and SDK/root migration remain open. Route remaining compiler qualification to
-tabor-spe-forward-port; do not resume GCC8 packaging to work around it.
+## Prepare before retrying
 
-Target is powerpcspe / powerpc-linux-gnuspe, P1022 e500v2, ELF32 big endian.
-Preserve the qualified ABI flags: -mcpu=8548 -mabi=spe -mspe
--mfloat-gprs=double, and the qualified long-double ABI. Verify compiler defaults
-and resulting instructions; do not introduce AltiVec or classic FPR instructions.
-Do not apply userspace flags blindly to kernel compilation. Kernel SPE/context
-configuration belongs to the kernel workflow and its qualified configuration.
+- Reconcile the active and queued immutable submissions, accepted artifacts and
+  last completed fallout. Group failures by acquisition, root setup, dependency
+  installation, capability, source compilation, packaging, indexing or runtime.
+  Investigate shared producers once, across the selected closure.
+- Check whether each missing runtime/development/data binary was already built,
+  whether its exact version/architecture is usable, and why the verified pool or
+  APT index did not include it. Reuse matching accepted artifacts and caches.
+  A new SDK or run ID is not sufficient reason for a mass rebuild.
+- Maintain one current selected-source plan and override registry. Use frozen
+  authenticated Debian binary/source metadata and real receipts to expand
+  producer intake. Prepare the whole selected closure, not a succession of
+  guessed consumer dependencies. Keep dated snapshots as history and use the
+  existing engine instead of adding another queue/probe implementation.
+- Audit the actual patched DSC with its profiles, full arch-any/arch-all mode,
+  extra build dependencies, Build-Conflicts and qualified native/target pool.
+  Include Build-Depends-Indep whenever the worker builds independent outputs.
+  Preserve the resolved request and APT selections in JSON. A source-name probe
+  against unpatched archive metadata does not validate a patched request.
+- Identify each tool's role from its actual invocation. Executable generators,
+  rustfmt and esbuild run on the build host; target headers, runtimes and link
+  libraries remain target packages. Respect Multi-Arch and Architecture: all
+  semantics. Do not blanket-add :native, remove target -dev dependencies, rewrite
+  installed metadata or substitute an ABI to satisfy the solver.
+- APT cannot verify that a compiler support archive contains usable test/panic
+  runtimes or that a generator executes correctly. When a failure demonstrates
+  such a gap, qualify small representative compile/link/tool probes with the
+  exact installed inputs before the expensive build. Fix the shared producer;
+  preserve the old qualified package and version the repaired candidate.
 
-Use Debian metadata and tooling as the authority: source Build-Depends,
-Build-Conflicts, architecture restrictions and profiles; dpkg architecture
-registration; dose installability; sbuild/apt installation and dpkg-buildpackage.
-Our scripts retain reviewed sources, patches, real artifacts, bounds and logs.
-Do not add a competing dependency solver or override package state. Cross
-builds execute native tools/generators, not newly built SPE programs; runtime
-validation belongs in separately recorded QEMU/physical tests.
+## Execute and close the loop
 
-Keep the server's broad tool/download provisioning separate from each build
-root. Persistent source archives, apt downloads and accepted target artifacts
-accumulate; disposable roots start from a qualified frozen buildd base with
-necessary native cross-build infrastructure, including apt-utils. Let sbuild
-install each source's actual dependencies and honor Build-Conflicts. Do not
-clone a universally preinstalled dependency superset into every job. Consult
-docs/port-build-pipeline.md for scripts and current qualification limits.
+Use scripts/submit-port-build.py and the existing bounded server workers within
+AGENTS.md limits. Keep independent ready jobs moving. Refresh dependency readiness
+when accepted producer outputs change. After a zero-output round, fix the shared
+cause before resubmitting an equivalent wave. Retrying unchanged fingerprints or
+raising a failure limit is not a remediation. Record a reviewed release of a
+hold after an actual correction. Do not copy edits into a running snapshot;
+verify them in the next submission and supersede only confirmed waiting work.
 
-Before a broad retry, review the latest completed fallout as a whole. Group
-unique sources by failure stage and shared prerequisite; repeated entries in
-multiple phases are not independent failures. Distinguish acquisition, root
-setup, dependency coinstallation, source compilation, packaging and runtime.
-Use the actual logs to identify the earliest shared blocker. Supported Debian
-bootstrap profiles may break cycles; record required full rebuilds and omitted
-outputs. Intake missing producers from authenticated frozen metadata rather
-than shrinking the workstation closure to reach a package count.
+Every source build must retain every applicable Debian output: runtime, all
+-dev packages, tools and matching Architecture: all data. Request arch-any and
+arch-all by default; inspect Package-List against actual binaries. A successful
+compiler exit with missing declared packages is an incomplete source build.
+Bootstrap/profile/binary-NMU passes retain explicit omitted-output/full-rebuild
+debt. Close it with the required full or independent pass; do not reduce normal
+features simply to make the package count increase. Index eligible outputs
+together using the existing archive mechanism and check actual APT installation.
 
-Qualify changes at the boundary they affect before widening the batch. For
-root/cache changes, exercise the same sbuild user, UID/GID mapping, bind mounts,
-apt configuration and cross-resolver as real jobs. An apt check or host-root
-nspawn probe alone does not qualify a cross-build root. Cache qualification
-includes network-disabled reuse and recovery of completed archives after
-failure. Representative package builds must cover the observed dependency
-conflict and SDK/compiler path, not just the easiest successful source.
-Retain failing/passing receipts and exact input hashes; distinguish a narrow
-regression pass from completed integration acceptance.
+Keep broad native provisioning and download caches separate from disposable
+clean buildd roots. Let sbuild/apt install the real request and honor conflicts.
+For root/cache/namespace fixes, test the same sbuild user, UID mapping, mounts,
+resolver and cache path as the worker. Fix measured foundation failures centrally;
+do not invent configure answers or unrelated per-consumer environment workarounds.
 
-When infrastructure is qualified, use scripts/submit-port-build.py for up to
-four independent dependency-ready R730 jobs within AGENTS.md limits. Continue
-unrelated ready work after a package failure. Retry a deterministic failure
-only after relevant inputs change; acquisition retries can reuse verified
-caches without source changes. If a round adds no accepted outputs, inspect
-its shared blockers before submitting another equivalent round. Changed run
-IDs, queued jobs and metadata readiness are not progress in accepted packages.
+## Boundaries and reporting
 
-Fix repeated compiler/header failures in their demonstrated SDK/foundation
-cause before consumer edits. Preserve genuine Debian control/version/profile
-semantics; register explicit reviewed patch and binary rebuild requests in
-profiles/port-package-overrides.json. Do not force coinstallation, fabricate
-shlibs/installed records or strip unrelated features to make a queue pass.
+Forge owns the distribution factory and packaging; this tree remains authoritative
+for compiler/runtime/kernel/driver work and still contains running factory parts.
+Capture improvements in the maintained implementation and reviewed Forge exports.
+Route compiler/backend defects to tabor-spe-forward-port and board/kernel work to
+tabor-kernel-build when that work is needed, without reopening qualified gates.
 
-Assemble target filesystems with apt/dpkg, preserving maintainer scripts,
-triggers, permissions and service/session setup. Acceptance is the selected
-X11/E workstation with terminal/editor, browser, SSH/VNC and GL/SPE demos plus
-its dependency closure; QEMU client painting and physical CPU/RAM/Radeon tests
-are separate gates. Report new accepted source/binary outputs, root provenance,
-active jobs, grouped blockers and the next image/runtime gate. Never describe
-a submitted correction as deployed or a build as target-runtime validated.
+Target: GCC14 powerpcspe / powerpc-linux-gnuspe, P1022 e500v2, ELF32 big endian.
+Preserve qualified SPE/long-double flags, compiler policy, source/patch/configuration
+and artifact hashes. GCC8 is retained bootstrap history. No AltiVec/classic FPR
+substitution or blind userspace-flag reuse in the kernel.
 
-Cross-build failure checklist (adapted from the supplied pipeline example):
-- Start with sbuild --build=amd64 --host=powerpcspe --profiles=cross,nocheck.
-  Add nobiarch, nopython or pkg.<source>.* only when the selected source actually
-  implements the profile; record omitted outputs and required full rebuilds.
-- Distinguish executable build tools from target headers/libraries before
-  changing architecture qualifiers. Native generators run on amd64; target
-  development libraries stay SPE. In particular, Python generators and target
-  libpython development headers are separate requirements. Follow actual
-  Build-Depends/Multi-Arch semantics, not a blanket :native rewrite.
-- Publish inspected .deb outputs to the signed local archive, refresh apt
-  metadata in the appropriate build root, and let sbuild/apt install them.
-  Preserve the existing qualified archive/root mechanism; no parallel reprepro
-  service or sbuild-update requirement without an actual need.
-- For configure runtime tests or Meson introspection, use measured target cache
-  answers/properties or package-supported cross mechanisms. Never invent
-  ac_cv_* values just to pass configuration. Where target execution is needed
-  to establish an answer, retain separate QEMU/board evidence. Keep source,
-  toolchain and ABI provenance with the answer.
+Report actual worker activity, accepted source/binary outputs, archive availability,
+grouped blockers and the next concrete action. Source preparation, dependency setup,
+compilation, package completion, installation, QEMU and physical validation are
+separate results. An active controller or queued package is not a compiling app.
+Assemble target roots through apt/dpkg with normal maintainer scripts/services.
+Preserve working sessions and prior artifacts. Follow the publication instructions
+for reviewed exports; include relevant skills/prompts and exclude credentials,
+local account/network setup, bulk logs and SDK binaries. No automatic remote push.
 
-For source exports, follow docs/publication-readiness.md and
-.agents/prompts/publication-review.md. Keep credentials and redacted audit reports
-outside the repository; include reviewed skills and prompts with the source.
+## Evidence required before another app pass
+
+ before submitting another app wave, retain a machine-readable
+review of the whole selected batch's detected dependency gaps using patched
+DSCs, Build-Depends-Indep and registry overrides. Map each gap to an existing
+artifact/index issue, a queued producer, native-tool correction, or explicit
+unresolved intake/architecture blocker; include sources absent from the audit.
+Track incomplete binary sets separately. Compare with the preceding review:
+name newly accepted complete source sets, remaining gaps and regressions.
+A queued run alone does not establish progress. Do not repeat successful
+compilation after a post-build accounting failure: verify retained hashes and
+payloads, preserve the failed receipt and recover accounting when possible.
+
+## Hardware-aware package qualification
+
+Target performance: treat the board, not the build server, as the runtime budget.
+Consult Forge docs/target-performance.md and profiles/target-performance.json.
+Review CPU/ISA/endian assumptions, memory use, CPU-heavy thread pools and latency
+for requested workloads; preserve normal features and security hardening. Use
+qualified compiler defaults, not blanket -O3/fast-math/LTO/native flags. Require
+physical before/after evidence for performance claims. Share applicable fixes
+across boards, with separate ISA/ABI profiles and hardware qualification.
+
+Recurring Python split: cross-build audit must run `cross_build_roles.py` on
+active patched dependencies, including independent outputs. A target
+`python3-dev` wrapper also pulls a target interpreter; review native
+`python3-dev:native` plus target `libpython3-dev` (and versioned equivalents)
+before dispatch. Preserve version constraints and bindings. Resolve the
+hash-pinned role hold or record a source-specific justified exception; never
+silently disable the binding. See Forge `docs/cross-build-roles.md`.

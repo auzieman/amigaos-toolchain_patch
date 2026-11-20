@@ -1,0 +1,29 @@
+{
+  "package": "subunit",
+  "source_lock": "profiles/blocker-retry-sources.lock.json",
+  "source_cache": "dependency-repair-source-cache-20261115",
+  "extra_receipts": [],
+  "scope": "GCC14 shared foundation for Debian sbuild consumers; pinned older library receipts are bootstrap dependency inputs and require GCC14 rebuild before final distribution acceptance.",
+  "native_root_receipt": "work/gcc14-shared-buildd-20261114-009/receipt.json",
+  "native_root_receipt_sha256": "562d7bbe45bf17222252e64472b0dad7eefe4294b12a8071e21c07c672c1238e",
+  "host_architecture": "powerpcspe",
+  "native_toolchain_inputs": [
+    {
+      "receipt": "work/gcc14-sdk-package-20261114-006/receipt.json",
+      "receipt_sha256": "afecee0618122281ac79161c740c771789cb4bec1346e50d432e538cafef17ac",
+      "file": "tabor-spe-toolchain_14.2.0+spe6_amd64.deb"
+    }
+  ],
+  "base_lock": "profiles/trixie-spe-gcc14-base.lock.json",
+  "uapi_version": "6.12.115-2+spe1",
+  "cross_core_version": "1.0+spe13",
+  "native_archive_lock": "profiles/trixie-spe-base.lock.json",
+  "arch_only": true,
+  "source_patch": {
+    "path": "patches/debian/subunit-cross-bootstrap.patch",
+    "sha256": "ed7cefb9251dcf0efc110bf861295f786df648de7b10d2b100f8982575a7d017",
+    "version": "1.4.2-3",
+    "preserve_debian_version": true,
+    "changelog_entry": "Use native Python interpreter and setuptools for build-time scripting."
+  }
+}

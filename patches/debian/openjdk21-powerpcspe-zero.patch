@@ -1,0 +1,124 @@
+--- a/debian/rules
++++ b/debian/rules
+@@ -183,7 +183,7 @@
+ 
+ with_wqy_zenhai = $(if $(filter $(distrel),lenny),,yes)
+ 
+-arch_map	:= alpha=alpha arc=arc arm=arm armel=arm armhf=arm arm64=aarch64 amd64=amd64 hppa=parisc i386=i586 loong64=loong64 m68k=m68k mips=mips mipsel=mipsel mips64=mips64 mips64el=mips64el powerpc=ppc ppc64=ppc64 ppc64el=ppc64le riscv64=riscv64 sparc=sparc sparc64=sparcv9 sh4=sh s390x=s390x ia64=ia64 x32=x32
++arch_map	:= alpha=alpha arc=arc arm=arm armel=arm armhf=arm arm64=aarch64 amd64=amd64 hppa=parisc i386=i586 loong64=loong64 m68k=m68k mips=mips mipsel=mipsel mips64=mips64 mips64el=mips64el powerpc=ppc powerpcspe=ppc ppc64=ppc64 ppc64el=ppc64le riscv64=riscv64 sparc=sparc sparc64=sparcv9 sh4=sh s390x=s390x ia64=ia64 x32=x32
+ 
+ jvmarch		:= $(strip $(patsubst $(DEB_HOST_ARCH_CPU)=%, %, \
+ 			$(filter $(DEB_HOST_ARCH_CPU)=%, $(arch_map))))
+@@ -193,7 +193,7 @@
+ 
+ default_vm = $(if $(filter $(DEB_HOST_ARCH), $(hotspot_archs)),hotspot,zero)
+ 
+-any_archs = alpha amd64 arc armel armhf arm64 i386 loong64 mips64el powerpc ppc64 ppc64el m68k riscv64 sh4 sparc sparc64 s390x x32
++any_archs = alpha amd64 arc armel armhf arm64 i386 loong64 mips64el powerpc powerpcspe ppc64 ppc64el m68k riscv64 sh4 sparc sparc64 s390x x32
+ 
+ altzero_archs = $(hotspot_archs)
+ ifneq (,$(filter $(distrel),trusty))
+@@ -411,7 +411,7 @@
+ DEFAULT_CONFIGURE_ARGS =
+ ZERO_CONFIGURE_ARGS =
+ 
+-no_dtrace_archs = powerpc ppc64 ppc64el sh4 s390x
++no_dtrace_archs = powerpc powerpcspe ppc64 ppc64el sh4 s390x
+ 
+ # PPC*, S390x and SH do not support dtrace probes
+ # https://github.com/openjdk/jdk/pull/13228
+@@ -661,7 +661,7 @@
+ jdk_hl_tools	= jar jarsigner javac javadoc javap jcmd jdb \
+ 	jdeprscan jdeps jfr jimage jinfo jlink jmap jmod jps \
+ 	jrunscript jshell jstack jstat jstatd jwebserver serialver
+-ifeq (,$(filter $(DEB_HOST_ARCH), alpha armel armhf ia64 loong64 m68k mips mipsel mips64el powerpc s390x sh4 sparc64 x32))
++ifeq (,$(filter $(DEB_HOST_ARCH), alpha armel armhf ia64 loong64 m68k mips mipsel mips64el powerpc powerpcspe s390x sh4 sparc64 x32))
+   all_tools	+= jhsdb
+   jdk_hl_tools	+= jhsdb
+ endif
+@@ -691,7 +691,7 @@
+ 
+ ifeq (,$(filter $(distrel),squeeze wheezy jessie precise trusty xenial))
+   bd_cross += \
+-	$(basename)-jdk-headless <cross>,
++	$(basename)-jdk-headless:native <cross>,
+ else
+   bd_cross += \
+ 	file,
+--- a/debian/control
++++ b/debian/control
+@@ -13,9 +13,9 @@
+   openjdk-21-jdk-headless:native | openjdk-20-jdk-headless:native,
+   libxtst-dev, libxi-dev, libxt-dev, libxaw7-dev, libxrender-dev, libcups2-dev, libasound2-dev, liblcms2-dev, libxinerama-dev, libkrb5-dev, xsltproc, libpcsclite-dev, libxrandr-dev, libelf-dev, libfontconfig-dev, libfreetype-dev, libharfbuzz-dev,
+   libffi-dev, libffi-dev:native,
+-  zlib1g-dev:native, zlib1g-dev, libattr1-dev, libpng-dev, libjpeg-dev, libgif-dev, systemtap-sdt-dev [!powerpc !ppc64 !ppc64el !sh4 !s390x],
++  zlib1g-dev:native, zlib1g-dev, libattr1-dev, libpng-dev, libjpeg-dev, libgif-dev, systemtap-sdt-dev [!powerpc !powerpcspe !ppc64 !ppc64el !sh4 !s390x],
+   libnss3-dev (>= 2:3.17.1),
+-  openjdk-21-jdk-headless <cross>,
++  openjdk-21-jdk-headless:native <cross>,
+ Build-Depends-Indep: graphviz, pandoc,
+ Rules-Requires-Root: no
+ Standards-Version: 4.6.2
+@@ -24,7 +24,7 @@
+ Vcs-Git: https://salsa.debian.org/openjdk-team/openjdk.git -b openjdk-21
+ 
+ Package: openjdk-21-jdk-headless
+-Architecture: alpha amd64 arc armel armhf arm64 i386 loong64 mips64el powerpc ppc64 ppc64el m68k riscv64 sh4 sparc sparc64 s390x x32
++Architecture: alpha amd64 arc armel armhf arm64 i386 loong64 mips64el powerpc powerpcspe ppc64 ppc64el m68k riscv64 sh4 sparc sparc64 s390x x32
+ Multi-Arch: same
+ Pre-Depends: ${dpkg:Depends}
+ Depends: openjdk-21-jre-headless (= ${binary:Version}),
+@@ -47,7 +47,7 @@
+  applets, and components using the Java programming language.
+ 
+ Package: openjdk-21-jre-headless
+-Architecture: alpha amd64 arc armel armhf arm64 i386 loong64 mips64el powerpc ppc64 ppc64el m68k riscv64 sh4 sparc sparc64 s390x x32
++Architecture: alpha amd64 arc armel armhf arm64 i386 loong64 mips64el powerpc powerpcspe ppc64 ppc64el m68k riscv64 sh4 sparc sparc64 s390x x32
+ Multi-Arch: same
+ Pre-Depends: ${dpkg:Depends}
+ Depends: ${jredefault:Depends}, ${cacert:Depends},
+@@ -77,7 +77,7 @@
+  using ${vm:Name}.
+ 
+ Package: openjdk-21-jdk
+-Architecture: alpha amd64 arc armel armhf arm64 i386 loong64 mips64el powerpc ppc64 ppc64el m68k riscv64 sh4 sparc sparc64 s390x x32
++Architecture: alpha amd64 arc armel armhf arm64 i386 loong64 mips64el powerpc powerpcspe ppc64 ppc64el m68k riscv64 sh4 sparc sparc64 s390x x32
+ Multi-Arch: same
+ Pre-Depends: ${dpkg:Depends}
+ Depends: openjdk-21-jre (= ${binary:Version}),
+@@ -95,7 +95,7 @@
+  applets, and components using the Java programming language.
+ 
+ Package: openjdk-21-jre
+-Architecture: alpha amd64 arc armel armhf arm64 i386 loong64 mips64el powerpc ppc64 ppc64el m68k riscv64 sh4 sparc sparc64 s390x x32
++Architecture: alpha amd64 arc armel armhf arm64 i386 loong64 mips64el powerpc powerpcspe ppc64 ppc64el m68k riscv64 sh4 sparc sparc64 s390x x32
+ Multi-Arch: same
+ Pre-Depends: ${dpkg:Depends}
+ Depends: openjdk-21-jre-headless (= ${binary:Version}),
+@@ -118,7 +118,7 @@
+  programs, using ${vm:Name}.
+ 
+ Package: openjdk-21-demo
+-Architecture: alpha amd64 arc armel armhf arm64 i386 loong64 mips64el powerpc ppc64 ppc64el m68k riscv64 sh4 sparc sparc64 s390x x32
++Architecture: alpha amd64 arc armel armhf arm64 i386 loong64 mips64el powerpc powerpcspe ppc64 ppc64el m68k riscv64 sh4 sparc sparc64 s390x x32
+ Priority: optional
+ Pre-Depends: ${dpkg:Depends}
+ Depends: openjdk-21-jre (= ${binary:Version}),
+@@ -158,7 +158,7 @@
+  This package contains the API documentation.
+ 
+ Package: openjdk-21-dbg
+-Architecture: alpha amd64 arc armel armhf arm64 i386 loong64 mips64el powerpc ppc64 ppc64el m68k riscv64 sh4 sparc sparc64 s390x x32
++Architecture: alpha amd64 arc armel armhf arm64 i386 loong64 mips64el powerpc powerpcspe ppc64 ppc64el m68k riscv64 sh4 sparc sparc64 s390x x32
+ Multi-Arch: same
+ Priority: optional
+ Section: debug
+@@ -175,7 +175,7 @@
+  This package contains the debugging symbols.
+ 
+ Package: openjdk-21-testsupport
+-Architecture: alpha amd64 arc armel armhf arm64 i386 loong64 mips64el powerpc ppc64 ppc64el m68k riscv64 sh4 sparc sparc64 s390x x32
++Architecture: alpha amd64 arc armel armhf arm64 i386 loong64 mips64el powerpc powerpcspe ppc64 ppc64el m68k riscv64 sh4 sparc sparc64 s390x x32
+ Multi-Arch: same
+ Depends: openjdk-21-jdk (= ${binary:Version}),
+   build-essential, xfwm4, xvfb, dbus-x11, libatk-wrapper-java,

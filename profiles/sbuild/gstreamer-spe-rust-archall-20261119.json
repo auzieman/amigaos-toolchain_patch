@@ -1,0 +1,24 @@
+{
+  "package": "gstreamer1.0",
+  "source_patch": {
+    "path": "patches/debian/gstreamer-spe-rust-archall-20261119.patch",
+    "sha256": "6f0bc5069840a5b06b49404e794b8897d97975727539e1e9d09af3fa7ea2a1a9",
+    "version": "1.26.2-2+spe2",
+    "changelog_entry": "Use the pinned SPE Rust cross support and satisfy Debian architecture-all dependency checks."
+  },
+  "source_lock": "profiles/gstreamer-spe-sources.lock.json",
+  "source_cache": "desktop-full-desktop-source-cache-001",
+  "uapi_version": "6.12.115-2+spe1",
+  "build_input_checks": [
+    {
+      "package": "tabor-rust-spe-cross",
+      "version": "1.85.1+spe2",
+      "files": {},
+      "rust_spe_modes": [
+        "unwind",
+        "abort",
+        "test"
+      ]
+    }
+  ]
+}

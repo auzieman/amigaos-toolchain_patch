@@ -1,0 +1,43 @@
+{
+  "defaults": "profiles/sbuild/libx11.json",
+  "registry": "profiles/port-package-overrides.json",
+  "scope": "Dependency-ready desktop utility, audio and app batch after sudo; hold blockers, re-audit when producers land",
+  "packages": [
+    "alsa-utils",
+    "usbutils",
+    "pulseaudio",
+    "pipewire",
+    "gdk-pixbuf",
+    "cairo",
+    "gtk+3.0",
+    "geany",
+    "netsurf",
+    "audacious",
+    "mousepad",
+    "gimp"
+  ],
+  "bootstrap_packages": [],
+  "concurrency": 2,
+  "build_jobs": {
+    "alsa-utils": 2,
+    "usbutils": 2,
+    "pulseaudio": 2,
+    "pipewire": 2,
+    "gdk-pixbuf": 2,
+    "cairo": 2,
+    "gtk+3.0": 2,
+    "geany": 2,
+    "netsurf": 2,
+    "audacious": 2,
+    "mousepad": 2,
+    "gimp": 2
+  },
+  "configure_cache_sources": [],
+  "patch_series": {},
+  "require_patched_sources": [],
+  "force_full_rebuild": [],
+  "prefetch_frozen_native_archives": true,
+  "require_clean_predecessor": false,
+  "max_failed_attempts": 2,
+  "bootstrap": false
+}

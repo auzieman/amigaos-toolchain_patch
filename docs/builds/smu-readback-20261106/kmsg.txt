@@ -1,0 +1,1121 @@
+4,3653,53719832618,-;Modules linked in: amdgpu(+) amdxcp drm_exec gpu_sched drm_buddy drm_suballoc_helper drm_ttm_helper ttm drm_display_helper drm_kms_helper drm drm_panel_orientation_quirks backlight [last unloaded: amdgpu]
+4,3654,53719850597,-;CPU: 1 UID: 0 PID: 846 Comm: insmod Tainted: G        W          6.12.113-tabor-modular #1 
+4,3655,53719858703,-;Tainted: [W]=WARN
+4,3656,53719860366,-;Hardware name: varisys,TABOR e500v2 0x80211151 Tabor
+4,3657,53719865070,-;NIP:  f1b1f238 LR: f1a35ae4 CTR: c00f889c
+4,3658,53719868823,-;REGS: c4e27a40 TRAP: 0700   Tainted: G        W           (6.12.113-tabor-modular)
+4,3659,53719876138,-;MSR:  00029000 <CE,EE,ME>  CR: 28008242  XER: 20000000
+4,3660,53719881040,c;\x0aGPR00: f1a35aa8 c4e27b30 c4e8cb00 c60c0000 c60e0450 00000000 00029000 00029000 \x0aGPR08: f1c1a454 c453db40 00000000 00000b72 c00f889c 10148fa8 c0005158 00000000 \x0aGPR16: 00000000 00000000 00000000 00000000 08000000 c60c0000 c60c0008 c4229080 \x0aGPR24: f1db0000 c60c0000 c60e0450 c60c0008 00000000 c60cba80 c60cb8d0 c60dfdd8 
+4,3661,53719909517,-;NIP [f1b1f238] amdgpu_irq_put+0x88/0xa4 [amdgpu]
+4,3662,53719916175,-;LR [f1a35ae4] amdgpu_fence_driver_hw_fini+0x118/0x160 [amdgpu]
+4,3663,53719924028,-;Call Trace:
+4,3664,53719925171,-;[c4e27b30] [c60cba80] 0xc60cba80 (unreliable)
+4,3665,53719929281,-;[c4e27b40] [f1a35aa8] amdgpu_fence_driver_hw_fini+0xdc/0x160 [amdgpu]
+4,3666,53719937746,-;[c4e27b80] [f1d82420] amdgpu_device_fini_hw+0xb8/0x3d4 [amdgpu]
+4,3667,53719945693,-;[c4e27bb0] [f1a236d4] amdgpu_driver_load_kms+0x8c/0x90 [amdgpu]
+4,3668,53719953636,-;[c4e27bd0] [f1a17e1c] amdgpu_pci_probe+0x1cc/0x644 [amdgpu]
+4,3669,53719961231,-;[c4e27c10] [c072ebf8] pci_device_probe+0xb8/0x184
+4,3670,53719965691,-;[c4e27c40] [c07cdf08] really_probe+0xd4/0x32c
+4,3671,53719969804,-;[c4e27c60] [c07ce1fc] __driver_probe_device+0x9c/0x230
+4,3672,53719974696,-;[c4e27c80] [c07ce4d4] driver_probe_device+0x44/0x13c
+4,3673,53719979414,-;[c4e27cb0] [c07ce7f0] __driver_attach+0xb4/0x1e4
+4,3674,53719983784,-;[c4e27cd0] [c07cb2c0] bus_for_each_dev+0x94/0xf8
+4,3675,53719988156,-;[c4e27d00] [c07ccd44] bus_add_driver+0x184/0x25c
+4,3676,53719992525,-;[c4e27d30] [c07cf9c8] driver_register+0x8c/0x164
+4,3677,53719996895,-;[c4e27d50] [c0004d14] do_one_initcall+0x74/0x228
+4,3678,53720001269,-;[c4e27dd0] [c01164c4] do_init_module+0x60/0x27c
+4,3679,53720005561,-;[c4e27df0] [c0118960] init_module_from_file+0x98/0xe4
+4,3680,53720010367,-;[c4e27e70] [c0118d80] sys_finit_module+0x250/0x3b4
+4,3681,53720014912,-;[c4e27ee0] [c00126d0] system_call_exception+0xac/0x17c
+4,3682,53720019807,-;[c4e27f00] [c00170e8] ret_from_syscall+0x0/0x28
+4,3683,53720024093,-;--- interrupt: c00 at 0x1008af18
+4,3684,53720027066,-;NIP:  1008af18 LR: 1000467c CTR: 100616b4
+4,3685,53720030818,-;REGS: c4e27f10 TRAP: 0c00   Tainted: G        W           (6.12.113-tabor-modular)
+4,3686,53720038133,-;MSR:  0002d000 <CE,EE,PR,ME>  CR: 20000428  XER: 00000000
+4,3687,53720043298,c;\x0aGPR00: 00000161 bfcfc8c0 1014c520 00000003 101114a0 00000000 feff0000 6f005553 \x0aGPR08: 00000004 00000000 2f2f2f46 00000003 00000001 10148fa8 c0005158 00000000 \x0aGPR16: 00000000 00000000 00000000 00000000 08000000 100000f4 101410f0 10001308 \x0aGPR24: 00000001 bfcfcbe0 00000002 00000003 bfcfceee 101114a0 00000054 00000000 
+4,3688,53720071774,-;NIP [1008af18] 0x1008af18
+4,3689,53720074138,-;LR [1000467c] 0x1000467c
+4,3690,53720076413,-;--- interrupt: c00
+4,3691,53720078166,-;Code: 314affff 7d40492d 40a2fff4 7c0004ac 2c0a0000 39200000 41820010 7d234b78 38210010 4e800020 38210010 4bfffc88 <0fe00000> 3920ffea 4bffffe4 3920ffea 
+4,3692,53720091625,-;---[ end trace 0000000000000000 ]---
+4,3693,53720095539,-;------------[ cut here ]------------
+4,3694,53720098893,-;WARNING: CPU: 1 PID: 846 at drivers/gpu/drm/amd/amdgpu/amdgpu_irq.c:629 amdgpu_irq_put+0x88/0xa4 [amdgpu]
+4,3695,53720110511,-;Modules linked in: amdgpu(+) amdxcp drm_exec gpu_sched drm_buddy drm_suballoc_helper drm_ttm_helper ttm drm_display_helper drm_kms_helper drm drm_panel_orientation_quirks backlight [last unloaded: amdgpu]
+4,3696,53720128492,-;CPU: 1 UID: 0 PID: 846 Comm: insmod Tainted: G        W          6.12.113-tabor-modular #1 
+4,3697,53720136597,-;Tainted: [W]=WARN
+4,3698,53720138260,-;Hardware name: varisys,TABOR e500v2 0x80211151 Tabor
+4,3699,53720142965,-;NIP:  f1b1f238 LR: f1a35ae4 CTR: c00f889c
+4,3700,53720146716,-;REGS: c4e27a40 TRAP: 0700   Tainted: G        W           (6.12.113-tabor-modular)
+4,3701,53720154031,-;MSR:  00029000 <CE,EE,ME>  CR: 28008242  XER: 20000000
+4,3702,53720158934,c;\x0aGPR00: f1a35aa8 c4e27b30 c4e8cb00 c60c0000 c60e0450 00000000 00029000 00029000 \x0aGPR08: f1c1a454 c453db40 00000000 00000b72 c00f889c 10148fa8 c0005158 00000000 \x0aGPR16: 00000000 00000000 00000000 00000000 08000000 c60c0000 c60c0008 c4229080 \x0aGPR24: f1db0000 c60c0000 c60e0450 c60c0008 00000000 c60cba80 c60cb8d4 c60e0000 
+4,3703,53720187411,-;NIP [f1b1f238] amdgpu_irq_put+0x88/0xa4 [amdgpu]
+4,3704,53720194062,-;LR [f1a35ae4] amdgpu_fence_driver_hw_fini+0x118/0x160 [amdgpu]
+4,3705,53720201908,-;Call Trace:
+4,3706,53720203050,-;[c4e27b30] [c60cba80] 0xc60cba80 (unreliable)
+4,3707,53720207160,-;[c4e27b40] [f1a35aa8] amdgpu_fence_driver_hw_fini+0xdc/0x160 [amdgpu]
+4,3708,53720215619,-;[c4e27b80] [f1d82420] amdgpu_device_fini_hw+0xb8/0x3d4 [amdgpu]
+4,3709,53720223560,-;[c4e27bb0] [f1a236d4] amdgpu_driver_load_kms+0x8c/0x90 [amdgpu]
+4,3710,53720231496,-;[c4e27bd0] [f1a17e1c] amdgpu_pci_probe+0x1cc/0x644 [amdgpu]
+4,3711,53720239084,-;[c4e27c10] [c072ebf8] pci_device_probe+0xb8/0x184
+4,3712,53720243544,-;[c4e27c40] [c07cdf08] really_probe+0xd4/0x32c
+4,3713,53720247656,-;[c4e27c60] [c07ce1fc] __driver_probe_device+0x9c/0x230
+4,3714,53720252547,-;[c4e27c80] [c07ce4d4] driver_probe_device+0x44/0x13c
+4,3715,53720257264,-;[c4e27cb0] [c07ce7f0] __driver_attach+0xb4/0x1e4
+4,3716,53720261634,-;[c4e27cd0] [c07cb2c0] bus_for_each_dev+0x94/0xf8
+4,3717,53720266003,-;[c4e27d00] [c07ccd44] bus_add_driver+0x184/0x25c
+4,3718,53720270372,-;[c4e27d30] [c07cf9c8] driver_register+0x8c/0x164
+4,3719,53720274743,-;[c4e27d50] [c0004d14] do_one_initcall+0x74/0x228
+4,3720,53720279116,-;[c4e27dd0] [c01164c4] do_init_module+0x60/0x27c
+4,3721,53720283407,-;[c4e27df0] [c0118960] init_module_from_file+0x98/0xe4
+4,3722,53720288213,-;[c4e27e70] [c0118d80] sys_finit_module+0x250/0x3b4
+4,3723,53720292758,-;[c4e27ee0] [c00126d0] system_call_exception+0xac/0x17c
+4,3724,53720297652,-;[c4e27f00] [c00170e8] ret_from_syscall+0x0/0x28
+4,3725,53720301939,-;--- interrupt: c00 at 0x1008af18
+4,3726,53720304911,-;NIP:  1008af18 LR: 1000467c CTR: 100616b4
+4,3727,53720308663,-;REGS: c4e27f10 TRAP: 0c00   Tainted: G        W           (6.12.113-tabor-modular)
+4,3728,53720315978,-;MSR:  0002d000 <CE,EE,PR,ME>  CR: 20000428  XER: 00000000
+4,3729,53720321143,c;\x0aGPR00: 00000161 bfcfc8c0 1014c520 00000003 101114a0 00000000 feff0000 6f005553 \x0aGPR08: 00000004 00000000 2f2f2f46 00000003 00000001 10148fa8 c0005158 00000000 \x0aGPR16: 00000000 00000000 00000000 00000000 08000000 100000f4 101410f0 10001308 \x0aGPR24: 00000001 bfcfcbe0 00000002 00000003 bfcfceee 101114a0 00000054 00000000 
+4,3730,53720349619,-;NIP [1008af18] 0x1008af18
+4,3731,53720351982,-;LR [1000467c] 0x1000467c
+4,3732,53720354257,-;--- interrupt: c00
+4,3733,53720356010,-;Code: 314affff 7d40492d 40a2fff4 7c0004ac 2c0a0000 39200000 41820010 7d234b78 38210010 4e800020 38210010 4bfffc88 <0fe00000> 3920ffea 4bffffe4 3920ffea 
+4,3734,53720369470,-;---[ end trace 0000000000000000 ]---
+4,3735,53720373233,-;------------[ cut here ]------------
+4,3736,53720376589,-;WARNING: CPU: 1 PID: 846 at drivers/gpu/drm/amd/amdgpu/amdgpu_irq.c:629 amdgpu_irq_put+0x88/0xa4 [amdgpu]
+4,3737,53720388208,-;Modules linked in: amdgpu(+) amdxcp drm_exec gpu_sched drm_buddy drm_suballoc_helper drm_ttm_helper ttm drm_display_helper drm_kms_helper drm drm_panel_orientation_quirks backlight [last unloaded: amdgpu]
+4,3738,53720406187,-;CPU: 1 UID: 0 PID: 846 Comm: insmod Tainted: G        W          6.12.113-tabor-modular #1 
+4,3739,53720414293,-;Tainted: [W]=WARN
+4,3740,53720415956,-;Hardware name: varisys,TABOR e500v2 0x80211151 Tabor
+4,3741,53720420661,-;NIP:  f1b1f238 LR: f1a35ae4 CTR: c00f889c
+4,3742,53720424412,-;REGS: c4e27a40 TRAP: 0700   Tainted: G        W           (6.12.113-tabor-modular)
+4,3743,53720431727,-;MSR:  00029000 <CE,EE,ME>  CR: 28008242  XER: 20000000
+4,3744,53720436629,c;\x0aGPR00: f1a35aa8 c4e27b30 c4e8cb00 c60c0000 c60e0450 00000000 00029000 00029000 \x0aGPR08: f1c1a454 c453db40 00000000 00000b72 c00f889c 10148fa8 c0005158 00000000 \x0aGPR16: 00000000 00000000 00000000 00000000 08000000 c60c0000 c60c0008 c4229080 \x0aGPR24: f1db0000 c60c0000 c60e0450 c60c0008 00000000 c60cba80 c60cb8d8 c60e0228 
+4,3745,53720465107,-;NIP [f1b1f238] amdgpu_irq_put+0x88/0xa4 [amdgpu]
+4,3746,53720471762,-;LR [f1a35ae4] amdgpu_fence_driver_hw_fini+0x118/0x160 [amdgpu]
+4,3747,53720479616,-;Call Trace:
+4,3748,53720480760,-;[c4e27b30] [c60cba80] 0xc60cba80 (unreliable)
+4,3749,53720484870,-;[c4e27b40] [f1a35aa8] amdgpu_fence_driver_hw_fini+0xdc/0x160 [amdgpu]
+4,3750,53720493337,-;[c4e27b80] [f1d82420] amdgpu_device_fini_hw+0xb8/0x3d4 [amdgpu]
+4,3751,53720501282,-;[c4e27bb0] [f1a236d4] amdgpu_driver_load_kms+0x8c/0x90 [amdgpu]
+4,3752,53720509227,-;[c4e27bd0] [f1a17e1c] amdgpu_pci_probe+0x1cc/0x644 [amdgpu]
+4,3753,53720516821,-;[c4e27c10] [c072ebf8] pci_device_probe+0xb8/0x184
+4,3754,53720521280,-;[c4e27c40] [c07cdf08] really_probe+0xd4/0x32c
+4,3755,53720525394,-;[c4e27c60] [c07ce1fc] __driver_probe_device+0x9c/0x230
+4,3756,53720530286,-;[c4e27c80] [c07ce4d4] driver_probe_device+0x44/0x13c
+4,3757,53720535002,-;[c4e27cb0] [c07ce7f0] __driver_attach+0xb4/0x1e4
+4,3758,53720539372,-;[c4e27cd0] [c07cb2c0] bus_for_each_dev+0x94/0xf8
+4,3759,53720543741,-;[c4e27d00] [c07ccd44] bus_add_driver+0x184/0x25c
+4,3760,53720548111,-;[c4e27d30] [c07cf9c8] driver_register+0x8c/0x164
+4,3761,53720552482,-;[c4e27d50] [c0004d14] do_one_initcall+0x74/0x228
+4,3762,53720556854,-;[c4e27dd0] [c01164c4] do_init_module+0x60/0x27c
+4,3763,53720561147,-;[c4e27df0] [c0118960] init_module_from_file+0x98/0xe4
+4,3764,53720565953,-;[c4e27e70] [c0118d80] sys_finit_module+0x250/0x3b4
+4,3765,53720570498,-;[c4e27ee0] [c00126d0] system_call_exception+0xac/0x17c
+4,3766,53720575394,-;[c4e27f00] [c00170e8] ret_from_syscall+0x0/0x28
+4,3767,53720579680,-;--- interrupt: c00 at 0x1008af18
+4,3768,53720582654,-;NIP:  1008af18 LR: 1000467c CTR: 100616b4
+4,3769,53720586407,-;REGS: c4e27f10 TRAP: 0c00   Tainted: G        W           (6.12.113-tabor-modular)
+4,3770,53720593722,-;MSR:  0002d000 <CE,EE,PR,ME>  CR: 20000428  XER: 00000000
+4,3771,53720598888,c;\x0aGPR00: 00000161 bfcfc8c0 1014c520 00000003 101114a0 00000000 feff0000 6f005553 \x0aGPR08: 00000004 00000000 2f2f2f46 00000003 00000001 10148fa8 c0005158 00000000 \x0aGPR16: 00000000 00000000 00000000 00000000 08000000 100000f4 101410f0 10001308 \x0aGPR24: 00000001 bfcfcbe0 00000002 00000003 bfcfceee 101114a0 00000054 00000000 
+4,3772,53720627363,-;NIP [1008af18] 0x1008af18
+4,3773,53720629726,-;LR [1000467c] 0x1000467c
+4,3774,53720632002,-;--- interrupt: c00
+4,3775,53720633755,-;Code: 314affff 7d40492d 40a2fff4 7c0004ac 2c0a0000 39200000 41820010 7d234b78 38210010 4e800020 38210010 4bfffc88 <0fe00000> 3920ffea 4bffffe4 3920ffea 
+4,3776,53720647214,-;---[ end trace 0000000000000000 ]---
+4,3777,53720651958,-;------------[ cut here ]------------
+4,3778,53720655307,-;WARNING: CPU: 1 PID: 846 at drivers/gpu/drm/amd/amdgpu/amdgpu_irq.c:629 amdgpu_irq_put+0x88/0xa4 [amdgpu]
+4,3779,53720666918,-;Modules linked in: amdgpu(+) amdxcp drm_exec gpu_sched drm_buddy drm_suballoc_helper drm_ttm_helper ttm drm_display_helper drm_kms_helper drm drm_panel_orientation_quirks backlight [last unloaded: amdgpu]
+4,3780,53720684896,-;CPU: 1 UID: 0 PID: 846 Comm: insmod Tainted: G        W          6.12.113-tabor-modular #1 
+4,3781,53720693001,-;Tainted: [W]=WARN
+4,3782,53720694664,-;Hardware name: varisys,TABOR e500v2 0x80211151 Tabor
+4,3783,53720699369,-;NIP:  f1b1f238 LR: f1ae8dec CTR: f1ae8dcc
+4,3784,53720703121,-;REGS: c4e27a60 TRAP: 0700   Tainted: G        W           (6.12.113-tabor-modular)
+4,3785,53720710436,-;MSR:  00029000 <CE,EE,ME>  CR: 28008242  XER: 20000000
+4,3786,53720715339,c;\x0aGPR00: f1d8264c c4e27b50 c4e8cb00 c60c0000 c60c0808 00000000 00000000 00000007 \x0aGPR08: f1ae88f0 c4d1e3c8 00000000 00000b72 c000cd68 10148fa8 c0005158 00000000 \x0aGPR16: 00000000 00000000 00000000 00000000 08000000 c60c0000 c60c0008 c4229080 \x0aGPR24: f1db0000 00000000 f1eaf474 00000001 c60d0000 c60f0000 c60f26f2 c60c0000 
+4,3787,53720743816,-;NIP [f1b1f238] amdgpu_irq_put+0x88/0xa4 [amdgpu]
+4,3788,53720750468,-;LR [f1ae8dec] gmc_v8_0_hw_fini+0x20/0xc0 [amdgpu]
+4,3789,53720757197,-;Call Trace:
+4,3790,53720758340,-;[c4e27b50] [28008242] 0x28008242 (unreliable)
+4,3791,53720762450,-;[c4e27b60] [c4229000] 0xc4229000
+4,3792,53720765427,-;[c4e27b80] [f1d8264c] amdgpu_device_fini_hw+0x2e4/0x3d4 [amdgpu]
+4,3793,53720773456,-;[c4e27bb0] [f1a236d4] amdgpu_driver_load_kms+0x8c/0x90 [amdgpu]
+4,3794,53720781394,-;[c4e27bd0] [f1a17e1c] amdgpu_pci_probe+0x1cc/0x644 [amdgpu]
+4,3795,53720788981,-;[c4e27c10] [c072ebf8] pci_device_probe+0xb8/0x184
+4,3796,53720793441,-;[c4e27c40] [c07cdf08] really_probe+0xd4/0x32c
+4,3797,53720797555,-;[c4e27c60] [c07ce1fc] __driver_probe_device+0x9c/0x230
+4,3798,53720802446,-;[c4e27c80] [c07ce4d4] driver_probe_device+0x44/0x13c
+4,3799,53720807163,-;[c4e27cb0] [c07ce7f0] __driver_attach+0xb4/0x1e4
+4,3800,53720811533,-;[c4e27cd0] [c07cb2c0] bus_for_each_dev+0x94/0xf8
+4,3801,53720815902,-;[c4e27d00] [c07ccd44] bus_add_driver+0x184/0x25c
+4,3802,53720820271,-;[c4e27d30] [c07cf9c8] driver_register+0x8c/0x164
+4,3803,53720824644,-;[c4e27d50] [c0004d14] do_one_initcall+0x74/0x228
+4,3804,53720829016,-;[c4e27dd0] [c01164c4] do_init_module+0x60/0x27c
+4,3805,53720833307,-;[c4e27df0] [c0118960] init_module_from_file+0x98/0xe4
+4,3806,53720838114,-;[c4e27e70] [c0118d80] sys_finit_module+0x250/0x3b4
+4,3807,53720842659,-;[c4e27ee0] [c00126d0] system_call_exception+0xac/0x17c
+4,3808,53720847553,-;[c4e27f00] [c00170e8] ret_from_syscall+0x0/0x28
+4,3809,53720851839,-;--- interrupt: c00 at 0x1008af18
+4,3810,53720854810,-;NIP:  1008af18 LR: 1000467c CTR: 100616b4
+4,3811,53720858562,-;REGS: c4e27f10 TRAP: 0c00   Tainted: G        W           (6.12.113-tabor-modular)
+4,3812,53720865877,-;MSR:  0002d000 <CE,EE,PR,ME>  CR: 20000428  XER: 00000000
+4,3813,53720871042,c;\x0aGPR00: 00000161 bfcfc8c0 1014c520 00000003 101114a0 00000000 feff0000 6f005553 \x0aGPR08: 00000004 00000000 2f2f2f46 00000003 00000001 10148fa8 c0005158 00000000 \x0aGPR16: 00000000 00000000 00000000 00000000 08000000 100000f4 101410f0 10001308 \x0aGPR24: 00000001 bfcfcbe0 00000002 00000003 bfcfceee 101114a0 00000054 00000000 
+4,3814,53720899517,-;NIP [1008af18] 0x1008af18
+4,3815,53720901880,-;LR [1000467c] 0x1000467c
+4,3816,53720904155,-;--- interrupt: c00
+4,3817,53720905908,-;Code: 314affff 7d40492d 40a2fff4 7c0004ac 2c0a0000 39200000 41820010 7d234b78 38210010 4e800020 38210010 4bfffc88 <0fe00000> 3920ffea 4bffffe4 3920ffea 
+4,3818,53720919368,-;---[ end trace 0000000000000000 ]---
+3,3819,53720923510,-;amdgpu 0001:01:00.0: probe with driver amdgpu failed with error -22
+ SUBSYSTEM=pci
+ DEVICE=+pci:0001:01:00.0
+6,3820,53720931367,-;[drm] amdgpu: ttm finalized
+4,3821,53720934227,-;------------[ cut here ]------------
+4,3822,53720937559,-;WARNING: CPU: 0 PID: 846 at drivers/gpu/drm/amd/amdgpu/amdgpu_i2c.c:223 amdgpu_i2c_destroy+0x50/0x58 [amdgpu]
+4,3823,53720949569,-;Modules linked in: amdgpu(+) amdxcp drm_exec gpu_sched drm_buddy drm_suballoc_helper drm_ttm_helper ttm drm_display_helper drm_kms_helper drm drm_panel_orientation_quirks backlight [last unloaded: amdgpu]
+4,3824,53720967565,-;CPU: 0 UID: 0 PID: 846 Comm: insmod Tainted: G        W          6.12.113-tabor-modular #1 
+4,3825,53720975673,-;Tainted: [W]=WARN
+4,3826,53720977340,-;Hardware name: varisys,TABOR e500v2 0x80211151 Tabor
+4,3827,53720982045,-;NIP:  f1a42c34 LR: f1a42cbc CTR: c07ed2c4
+4,3828,53720985799,-;REGS: c4e27a00 TRAP: 0700   Tainted: G        W           (6.12.113-tabor-modular)
+4,3829,53720993117,-;MSR:  00029000 <CE,EE,ME>  CR: 48000242  XER: 20000000
+4,3830,53720998024,c;\x0aGPR00: f1a42cbc c4e27af0 c4e8cb00 c4b28800 00000000 00000000 c4e27a7c 00cf0201 \x0aGPR08: c60c0000 00000001 0d000000 000009d0 c07ed2c4 10148fa8 c0005158 00000000 \x0aGPR16: 00000000 00000000 00000000 00000000 08000000 c248f390 c248f734 c248f334 \x0aGPR24: 00000000 101114a0 c4229230 c60d0000 c60f0000 00000000 c60c03c8 c4b28800 
+4,3831,53721026530,-;NIP [f1a42c34] amdgpu_i2c_destroy+0x50/0x58 [amdgpu]
+4,3832,53721033565,-;LR [f1a42cbc] amdgpu_i2c_fini+0x34/0x5c [amdgpu]
+4,3833,53721040247,-;Call Trace:
+4,3834,53721041392,-;[c4e27af0] [c60cb8d8] 0xc60cb8d8 (unreliable)
+4,3835,53721045505,-;[c4e27b10] [f1a42cbc] amdgpu_i2c_fini+0x34/0x5c [amdgpu]
+4,3836,53721052890,-;[c4e27b30] [f1a1ca28] amdgpu_device_fini_sw+0x254/0x3e8 [amdgpu]
+4,3837,53721060970,-;[c4e27b70] [f1a25bf4] amdgpu_driver_release_kms+0x1c/0x3c [amdgpu]
+4,3838,53721069221,-;[c4e27b90] [f10f1394] drm_dev_put.part.0+0x60/0x8c [drm]
+4,3839,53721074900,-;[c4e27bb0] [c07d3f40] release_nodes+0x6c/0xfc
+4,3840,53721079026,-;[c4e27be0] [c07d5ab0] devres_release_all+0x9c/0x110
+4,3841,53721083660,-;[c4e27c20] [c07cd5cc] device_unbind_cleanup+0x18/0x78
+4,3842,53721088469,-;[c4e27c40] [c07ce070] really_probe+0x23c/0x32c
+4,3843,53721092668,-;[c4e27c60] [c07ce1fc] __driver_probe_device+0x9c/0x230
+4,3844,53721097563,-;[c4e27c80] [c07ce4d4] driver_probe_device+0x44/0x13c
+4,3845,53721102283,-;[c4e27cb0] [c07ce7f0] __driver_attach+0xb4/0x1e4
+4,3846,53721106657,-;[c4e27cd0] [c07cb2c0] bus_for_each_dev+0x94/0xf8
+4,3847,53721111030,-;[c4e27d00] [c07ccd44] bus_add_driver+0x184/0x25c
+4,3848,53721115403,-;[c4e27d30] [c07cf9c8] driver_register+0x8c/0x164
+4,3849,53721119776,-;[c4e27d50] [c0004d14] do_one_initcall+0x74/0x228
+4,3850,53721124152,-;[c4e27dd0] [c01164c4] do_init_module+0x60/0x27c
+4,3851,53721128448,-;[c4e27df0] [c0118960] init_module_from_file+0x98/0xe4
+4,3852,53721133258,-;[c4e27e70] [c0118d80] sys_finit_module+0x250/0x3b4
+4,3853,53721137807,-;[c4e27ee0] [c00126d0] system_call_exception+0xac/0x17c
+4,3854,53721142704,-;[c4e27f00] [c00170e8] ret_from_syscall+0x0/0x28
+4,3855,53721146993,-;--- interrupt: c00 at 0x1008af18
+4,3856,53721149968,-;NIP:  1008af18 LR: 1000467c CTR: 100616b4
+4,3857,53721153721,-;REGS: c4e27f10 TRAP: 0c00   Tainted: G        W           (6.12.113-tabor-modular)
+4,3858,53721161038,-;MSR:  0002d000 <CE,EE,PR,ME>  CR: 20000428  XER: 00000000
+4,3859,53721166209,c;\x0aGPR00: 00000161 bfcfc8c0 1014c520 00000003 101114a0 00000000 feff0000 6f005553 \x0aGPR08: 00000004 00000000 2f2f2f46 00000003 00000001 10148fa8 c0005158 00000000 \x0aGPR16: 00000000 00000000 00000000 00000000 08000000 100000f4 101410f0 10001308 \x0aGPR24: 00000001 bfcfcbe0 00000002 00000003 bfcfceee 101114a0 00000054 00000000 
+4,3860,53721194711,-;NIP [1008af18] 0x1008af18
+4,3861,53721197075,-;LR [1000467c] 0x1000467c
+4,3862,53721199352,-;--- interrupt: c00
+4,3863,53721201107,-;Code: 40820030 7fe3fb78 4834b865 7fe3fb78 80010024 83e1001c 38210020 7c0803a6 4834ba9c 83e1001c 38210020 4e800020 <0fe00000> 4bffffd0 3d20f1db 9421ffe0 
+4,3864,53721214581,-;---[ end trace 0000000000000000 ]---
+6,3865,58967860072,-;[drm] initializing kernel modesetting (POLARIS11 0x1002:0x67FF 0x1002:0x0B04 0xFF).
+6,3866,58967867607,-;[drm] register mmio base: 0x50200000
+6,3867,58967870944,-;[drm] register mmio size: 262144
+6,3868,58967874397,-;[drm] add ip block number 0 <vi_common>
+6,3869,58967878106,-;[drm] add ip block number 1 <gmc_v8_0>
+6,3870,58967881678,-;[drm] add ip block number 2 <tonga_ih>
+6,3871,58967885231,-;[drm] add ip block number 3 <gfx_v8_0>
+6,3872,58967888788,-;[drm] add ip block number 4 <sdma_v3_0>
+6,3873,58967892423,-;[drm] add ip block number 5 <powerplay>
+6,3874,58967896065,-;[drm] add ip block number 6 <dce_v11_0>
+6,3875,58967899698,-;[drm] add ip block number 7 <uvd_v6_0>
+6,3876,58967903293,-;[drm] add ip block number 8 <vce_v3_0>
+6,3877,58968252949,-;amdgpu 0001:01:00.0: amdgpu: Fetched VBIOS from ROM BAR
+ SUBSYSTEM=pci
+ DEVICE=+pci:0001:01:00.0
+6,3878,58968258051,-;amdgpu: ATOM BIOS: 
+6,3879,58968260367,-;[drm] UVD is enabled in VM mode
+6,3880,58968263325,-;[drm] UVD ENC is enabled in VM mode
+6,3881,58968266566,-;[drm] VCE enabled in VM mode
+6,3882,58968269238,-;amdgpu 0001:01:00.0: amdgpu: Trusted Memory Zone (TMZ) feature not supported
+ SUBSYSTEM=pci
+ DEVICE=+pci:0001:01:00.0
+6,3883,58968276090,-;amdgpu 0001:01:00.0: amdgpu: PCIE atomic ops is not supported
+ SUBSYSTEM=pci
+ DEVICE=+pci:0001:01:00.0
+6,3884,58968284624,-;[drm] vm size is 64 GB, 2 levels, block size is 10-bit, fragment size is 9-bit
+6,3885,58968291975,-;amdgpu 0001:01:00.0: BAR 2 [mem 0xc50000000-0xc501fffff 64bit pref]: releasing
+ SUBSYSTEM=pci
+ DEVICE=+pci:0001:01:00.0
+6,3886,58968299057,-;amdgpu 0001:01:00.0: BAR 0 [mem 0xc40000000-0xc4fffffff 64bit pref]: releasing
+ SUBSYSTEM=pci
+ DEVICE=+pci:0001:01:00.0
+3,3887,58968306107,-;[drm:amdgpu_device_resize_fb_bar [amdgpu]] *ERROR* Problem resizing BAR0 (-22).
+6,3888,58968308495,-;amdgpu 0001:01:00.0: BAR 0 [mem 0xc40000000-0xc4fffffff 64bit pref]: assigned
+ SUBSYSTEM=pci
+ DEVICE=+pci:0001:01:00.0
+6,3889,58968322540,-;amdgpu 0001:01:00.0: BAR 2 [mem 0xc50000000-0xc501fffff 64bit pref]: assigned
+ SUBSYSTEM=pci
+ DEVICE=+pci:0001:01:00.0
+6,3890,58968329538,-;amdgpu 0001:01:00.0: amdgpu: VRAM: 4096M 0x000000F400000000 - 0x000000F4FFFFFFFF (4096M used)
+ SUBSYSTEM=pci
+ DEVICE=+pci:0001:01:00.0
+6,3891,58968337888,-;amdgpu 0001:01:00.0: amdgpu: GART: 256M 0x000000FF00000000 - 0x000000FF0FFFFFFF
+ SUBSYSTEM=pci
+ DEVICE=+pci:0001:01:00.0
+6,3892,58968345039,-;[drm] Detected VRAM RAM=4096M, BAR=256M
+6,3893,58968348682,-;[drm] RAM width 128bits GDDR5
+6,3894,58968351936,-;[drm] amdgpu: 4096M of VRAM memory ready
+6,3895,58968355717,-;[drm] amdgpu: 1711M of GTT memory ready.
+6,3896,58968359608,-;[drm] GART: num cpu pages 65536, num gpu pages 65536
+6,3897,58968368330,-;[drm] PCIE GART of 256M enabled (table at 0x000000F400300000).
+6,3898,58968376822,-;[drm] Chained IB support enabled!
+6,3899,58968386072,-;amdgpu: hwmgr_sw_init smu backed is polaris10_smu
+6,3900,58968390914,-;[drm] AMDGPU Display Connectors
+6,3901,58968393904,-;[drm] Connector 0:
+6,3902,58968395719,-;[drm]   DP-1
+6,3903,58968396966,-;[drm]   HPD5
+6,3904,58968398196,-;[drm]   DDC: 0x4868 0x4868 0x4869 0x4869 0x486a 0x486a 0x486b 0x486b
+6,3905,58968404378,-;[drm]   Encoders:
+6,3906,58968406062,-;[drm]     DFP1: INTERNAL_UNIPHY1
+6,3907,58968409092,-;[drm] Connector 1:
+6,3908,58968410866,-;[drm]   HDMI-A-1
+6,3909,58968412496,-;[drm]   HPD3
+6,3910,58968413747,-;[drm]   DDC: 0x4874 0x4874 0x4875 0x4875 0x4876 0x4876 0x4877 0x4877
+6,3911,58968419901,-;[drm]   Encoders:
+6,3912,58968421582,-;[drm]     DFP2: INTERNAL_UNIPHY1
+6,3913,58968424604,-;[drm] Connector 2:
+6,3914,58968426378,-;[drm]   DVI-D-1
+6,3915,58968427921,-;[drm]   HPD4
+6,3916,58968429172,-;[drm]   DDC: 0x4878 0x4878 0x4879 0x4879 0x487a 0x487a 0x487b 0x487b
+6,3917,58968435327,-;[drm]   Encoders:
+6,3918,58968437010,-;[drm]     DFP3: INTERNAL_UNIPHY
+6,3919,58968442551,-;[drm] Found UVD firmware Version: 1.130 Family ID: 16
+6,3920,58968466145,-;[drm] Found VCE firmware Version: 53.26 Binary ID: 3
+6,3921,58968475409,-;amdgpu: SMU_DIAG protected=1 security=1
+6,3922,58968479035,-;amdgpu: SMU_DIAG before-start pc=00000088 status=00000000 events=000f0084 flags=aaaa5555 resp=00000000
+6,3923,58968488184,-;amdgpu 0001:01:00.0: amdgpu: SMU_DIAG firmware=amdgpu/polaris11_k_smc.bin
+ SUBSYSTEM=pci
+ DEVICE=+pci:0001:01:00.0
+6,3924,58968495442,-;amdgpu 0001:01:00.0: amdgpu: SMU_DIAG version=00001800 bytes=129972 offset=256 start=00020000
+ SUBSYSTEM=pci
+ DEVICE=+pci:0001:01:00.0
+6,3925,58968503822,-;amdgpu: SMU_DIAG upload security=1 version=00001800 bytes=129972 first_native=801e7735 first_le=35771e80
+6,3926,58968562864,-;amdgpu: SMU_READBACK words=32493 mismatches=32493 first_offset=00000000 expected=35771e80 actual=aaaa5555
+6,3927,58968572293,-;amdgpu: SMU_DIAG after-interrupt-wait pc=00002ac8 status=00000000 events=000f0084 flags=aaaa5555 resp=00000000
+6,3928,58973202644,-;amdgpu 0001:01:00.0: amdgpu: \x0alast message was failed ret is 0
+ SUBSYSTEM=pci
+ DEVICE=+pci:0001:01:00.0
+6,3929,58975519260,-;amdgpu: SMU_DIAG after-test-message pc=00000080 status=00000000 events=000f0084 flags=aaaa5555 resp=00000000
+6,3930,58977881092,-;amdgpu: SMU_DIAG after-done-wait pc=00000088 status=00000000 events=000f0084 flags=aaaa5555 resp=00000000
+4,3931,58977890501,-;amdgpu: SMU Firmware start failed!
+4,3932,58977893720,-;amdgpu: Failed to load SMU ucode.
+3,3933,58977896842,-;amdgpu: fw load failed
+3,3934,58977898956,-;amdgpu: smu firmware loading failed
+3,3935,58977902245,-;amdgpu 0001:01:00.0: amdgpu: amdgpu_device_ip_init failed
+ SUBSYSTEM=pci
+ DEVICE=+pci:0001:01:00.0
+3,3936,58977907469,-;amdgpu 0001:01:00.0: amdgpu: Fatal error during GPU init
+ SUBSYSTEM=pci
+ DEVICE=+pci:0001:01:00.0
+6,3937,58977912590,-;amdgpu 0001:01:00.0: amdgpu: amdgpu: finishing device.
+ SUBSYSTEM=pci
+ DEVICE=+pci:0001:01:00.0
+4,3938,58977918007,-;------------[ cut here ]------------
+4,3939,58977921353,-;WARNING: CPU: 0 PID: 932 at drivers/gpu/drm/amd/amdgpu/amdgpu_irq.c:629 amdgpu_irq_put+0x88/0xa4 [amdgpu]
+4,3940,58977933040,-;Modules linked in: amdgpu(+) amdxcp drm_exec gpu_sched drm_buddy drm_suballoc_helper drm_ttm_helper ttm drm_display_helper drm_kms_helper drm drm_panel_orientation_quirks backlight [last unloaded: amdgpu]
+4,3941,58977951039,-;CPU: 0 UID: 0 PID: 932 Comm: insmod Tainted: G        W          6.12.113-tabor-modular #1 
+4,3942,58977959147,-;Tainted: [W]=WARN
+4,3943,58977960812,-;Hardware name: varisys,TABOR e500v2 0x80211151 Tabor
+4,3944,58977965518,-;NIP:  f1b1f238 LR: f1a35ae4 CTR: c00f889c
+4,3945,58977969271,-;REGS: c4e2da40 TRAP: 0700   Tainted: G        W           (6.12.113-tabor-modular)
+4,3946,58977976589,-;MSR:  00029000 <CE,EE,ME>  CR: 28008244  XER: 20000000
+4,3947,58977981496,c;\x0aGPR00: f1a35aa8 c4e2db30 c4e892c0 c60c0000 c60d9a94 00000000 00029000 00029000 \x0aGPR08: f1b4bc30 c4866780 00000000 00001e28 c00f889c 10148fa8 c0005158 00000000 \x0aGPR16: 00000000 00000000 00000000 00000000 08000000 c60c0000 c60c0008 c4229080 \x0aGPR24: f1db0000 c60c0000 c60d9a94 c60c0008 00000000 c60cba80 c60cb894 c60d0c38 
+4,3948,58978010000,-;NIP [f1b1f238] amdgpu_irq_put+0x88/0xa4 [amdgpu]
+4,3949,58978016701,-;LR [f1a35ae4] amdgpu_fence_driver_hw_fini+0x118/0x160 [amdgpu]
+4,3950,58978024598,-;Call Trace:
+4,3951,58978025742,-;[c4e2db30] [c60cba80] 0xc60cba80 (unreliable)
+4,3952,58978029855,-;[c4e2db40] [f1a35aa8] amdgpu_fence_driver_hw_fini+0xdc/0x160 [amdgpu]
+4,3953,58978038366,-;[c4e2db80] [f1d825ac] amdgpu_device_fini_hw+0xb8/0x3d4 [amdgpu]
+4,3954,58978046345,-;[c4e2dbb0] [f1a236d4] amdgpu_driver_load_kms+0x8c/0x90 [amdgpu]
+4,3955,58978054331,-;[c4e2dbd0] [f1a17e1c] amdgpu_pci_probe+0x1cc/0x644 [amdgpu]
+4,3956,58978061968,-;[c4e2dc10] [c072ebf8] pci_device_probe+0xb8/0x184
+4,3957,58978066431,-;[c4e2dc40] [c07cdf08] really_probe+0xd4/0x32c
+4,3958,58978070547,-;[c4e2dc60] [c07ce1fc] __driver_probe_device+0x9c/0x230
+4,3959,58978075440,-;[c4e2dc80] [c07ce4d4] driver_probe_device+0x44/0x13c
+4,3960,58978080160,-;[c4e2dcb0] [c07ce7f0] __driver_attach+0xb4/0x1e4
+4,3961,58978084533,-;[c4e2dcd0] [c07cb2c0] bus_for_each_dev+0x94/0xf8
+4,3962,58978088906,-;[c4e2dd00] [c07ccd44] bus_add_driver+0x184/0x25c
+4,3963,58978093278,-;[c4e2dd30] [c07cf9c8] driver_register+0x8c/0x164
+4,3964,58978097651,-;[c4e2dd50] [c0004d14] do_one_initcall+0x74/0x228
+4,3965,58978102027,-;[c4e2ddd0] [c01164c4] do_init_module+0x60/0x27c
+4,3966,58978106322,-;[c4e2ddf0] [c0118960] init_module_from_file+0x98/0xe4
+4,3967,58978111132,-;[c4e2de70] [c0118d80] sys_finit_module+0x250/0x3b4
+4,3968,58978115680,-;[c4e2dee0] [c00126d0] system_call_exception+0xac/0x17c
+4,3969,58978120577,-;[c4e2df00] [c00170e8] ret_from_syscall+0x0/0x28
+4,3970,58978124866,-;--- interrupt: c00 at 0x1008af18
+4,3971,58978127838,-;NIP:  1008af18 LR: 1000467c CTR: 100616b4
+4,3972,58978131591,-;REGS: c4e2df10 TRAP: 0c00   Tainted: G        W           (6.12.113-tabor-modular)
+4,3973,58978138907,-;MSR:  0002d000 <CE,EE,PR,ME>  CR: 20000428  XER: 00000000
+4,3974,58978144078,c;\x0aGPR00: 00000161 bfd7e680 1014c520 00000003 101114a0 00000000 feff0000 6f005553 \x0aGPR08: 00000004 00000000 2f2f4641 00000002 00000000 10148fa8 c0005158 00000000 \x0aGPR16: 00000000 00000000 00000000 00000000 08000000 100000f4 101410f0 10001308 \x0aGPR24: 00000001 bfd7e9a0 00000002 00000003 bfd7eeed 101114a0 00000054 00000000 
+4,3975,58978172578,-;NIP [1008af18] 0x1008af18
+4,3976,58978174943,-;LR [1000467c] 0x1000467c
+4,3977,58978177220,-;--- interrupt: c00
+4,3978,58978178974,-;Code: 314affff 7d40492d 40a2fff4 7c0004ac 2c0a0000 39200000 41820010 7d234b78 38210010 4e800020 38210010 4bfffc88 <0fe00000> 3920ffea 4bffffe4 3920ffea 
+4,3979,58978192447,-;---[ end trace 0000000000000000 ]---
+4,3980,58978196183,-;------------[ cut here ]------------
+4,3981,58978199538,-;WARNING: CPU: 0 PID: 932 at drivers/gpu/drm/amd/amdgpu/amdgpu_irq.c:629 amdgpu_irq_put+0x88/0xa4 [amdgpu]
+4,3982,58978211201,-;Modules linked in: amdgpu(+) amdxcp drm_exec gpu_sched drm_buddy drm_suballoc_helper drm_ttm_helper ttm drm_display_helper drm_kms_helper drm drm_panel_orientation_quirks backlight [last unloaded: amdgpu]
+4,3983,58978229192,-;CPU: 0 UID: 0 PID: 932 Comm: insmod Tainted: G        W          6.12.113-tabor-modular #1 
+4,3984,58978237301,-;Tainted: [W]=WARN
+4,3985,58978238966,-;Hardware name: varisys,TABOR e500v2 0x80211151 Tabor
+4,3986,58978243672,-;NIP:  f1b1f238 LR: f1a35ae4 CTR: c00f889c
+4,3987,58978247426,-;REGS: c4e2da40 TRAP: 0700   Tainted: G        W           (6.12.113-tabor-modular)
+4,3988,58978254744,-;MSR:  00029000 <CE,EE,ME>  CR: 28008242  XER: 20000000
+4,3989,58978259651,c;\x0aGPR00: f1a35aa8 c4e2db30 c4e892c0 c60c0000 c60d9a94 00000002 00029000 00029000 \x0aGPR08: f1b4bc30 c4866788 00000000 00001e28 c00f889c 10148fa8 c0005158 00000000 \x0aGPR16: 00000000 00000000 00000000 00000000 08000000 c60c0000 c60c0008 c4229080 \x0aGPR24: f1db0000 c60c0000 c60d9a94 c60c0008 00000000 c60cba80 c60cb898 c60d1090 
+4,3990,58978288154,-;NIP [f1b1f238] amdgpu_irq_put+0x88/0xa4 [amdgpu]
+4,3991,58978294853,-;LR [f1a35ae4] amdgpu_fence_driver_hw_fini+0x118/0x160 [amdgpu]
+4,3992,58978302750,-;Call Trace:
+4,3993,58978303895,-;[c4e2db30] [c60cba80] 0xc60cba80 (unreliable)
+4,3994,58978308007,-;[c4e2db40] [f1a35aa8] amdgpu_fence_driver_hw_fini+0xdc/0x160 [amdgpu]
+4,3995,58978316519,-;[c4e2db80] [f1d825ac] amdgpu_device_fini_hw+0xb8/0x3d4 [amdgpu]
+4,3996,58978324484,-;[c4e2dbb0] [f1a236d4] amdgpu_driver_load_kms+0x8c/0x90 [amdgpu]
+4,3997,58978332470,-;[c4e2dbd0] [f1a17e1c] amdgpu_pci_probe+0x1cc/0x644 [amdgpu]
+4,3998,58978340107,-;[c4e2dc10] [c072ebf8] pci_device_probe+0xb8/0x184
+4,3999,58978344570,-;[c4e2dc40] [c07cdf08] really_probe+0xd4/0x32c
+4,4000,58978348686,-;[c4e2dc60] [c07ce1fc] __driver_probe_device+0x9c/0x230
+4,4001,58978353580,-;[c4e2dc80] [c07ce4d4] driver_probe_device+0x44/0x13c
+4,4002,58978358301,-;[c4e2dcb0] [c07ce7f0] __driver_attach+0xb4/0x1e4
+4,4003,58978362673,-;[c4e2dcd0] [c07cb2c0] bus_for_each_dev+0x94/0xf8
+4,4004,58978367046,-;[c4e2dd00] [c07ccd44] bus_add_driver+0x184/0x25c
+4,4005,58978371418,-;[c4e2dd30] [c07cf9c8] driver_register+0x8c/0x164
+4,4006,58978375792,-;[c4e2dd50] [c0004d14] do_one_initcall+0x74/0x228
+4,4007,58978380168,-;[c4e2ddd0] [c01164c4] do_init_module+0x60/0x27c
+4,4008,58978384463,-;[c4e2ddf0] [c0118960] init_module_from_file+0x98/0xe4
+4,4009,58978389271,-;[c4e2de70] [c0118d80] sys_finit_module+0x250/0x3b4
+4,4010,58978393820,-;[c4e2dee0] [c00126d0] system_call_exception+0xac/0x17c
+4,4011,58978398716,-;[c4e2df00] [c00170e8] ret_from_syscall+0x0/0x28
+4,4012,58978403006,-;--- interrupt: c00 at 0x1008af18
+4,4013,58978405980,-;NIP:  1008af18 LR: 1000467c CTR: 100616b4
+4,4014,58978409734,-;REGS: c4e2df10 TRAP: 0c00   Tainted: G        W           (6.12.113-tabor-modular)
+4,4015,58978417053,-;MSR:  0002d000 <CE,EE,PR,ME>  CR: 20000428  XER: 00000000
+4,4016,58978422224,c;\x0aGPR00: 00000161 bfd7e680 1014c520 00000003 101114a0 00000000 feff0000 6f005553 \x0aGPR08: 00000004 00000000 2f2f4641 00000002 00000000 10148fa8 c0005158 00000000 \x0aGPR16: 00000000 00000000 00000000 00000000 08000000 100000f4 101410f0 10001308 \x0aGPR24: 00000001 bfd7e9a0 00000002 00000003 bfd7eeed 101114a0 00000054 00000000 
+4,4017,58978450721,-;NIP [1008af18] 0x1008af18
+4,4018,58978453086,-;LR [1000467c] 0x1000467c
+4,4019,58978455363,-;--- interrupt: c00
+4,4020,58978457117,-;Code: 314affff 7d40492d 40a2fff4 7c0004ac 2c0a0000 39200000 41820010 7d234b78 38210010 4e800020 38210010 4bfffc88 <0fe00000> 3920ffea 4bffffe4 3920ffea 
+4,4021,58978470589,-;---[ end trace 0000000000000000 ]---
+4,4022,58978474324,-;------------[ cut here ]------------
+4,4023,58978477680,-;WARNING: CPU: 0 PID: 932 at drivers/gpu/drm/amd/amdgpu/amdgpu_irq.c:629 amdgpu_irq_put+0x88/0xa4 [amdgpu]
+4,4024,58978489474,-;Modules linked in: amdgpu(+) amdxcp drm_exec gpu_sched drm_buddy drm_suballoc_helper drm_ttm_helper ttm drm_display_helper drm_kms_helper drm drm_panel_orientation_quirks backlight [last unloaded: amdgpu]
+4,4025,58978507465,-;CPU: 0 UID: 0 PID: 932 Comm: insmod Tainted: G        W          6.12.113-tabor-modular #1 
+4,4026,58978515574,-;Tainted: [W]=WARN
+4,4027,58978517239,-;Hardware name: varisys,TABOR e500v2 0x80211151 Tabor
+4,4028,58978521945,-;NIP:  f1b1f238 LR: f1a35ae4 CTR: c00f889c
+4,4029,58978525699,-;REGS: c4e2da40 TRAP: 0700   Tainted: G        W           (6.12.113-tabor-modular)
+4,4030,58978533018,-;MSR:  00029000 <CE,EE,ME>  CR: 28008242  XER: 20000000
+4,4031,58978537925,c;\x0aGPR00: f1a35aa8 c4e2db30 c4e892c0 c60c0000 c60d9a94 00000002 00029000 00029000 \x0aGPR08: f1b4bc30 c4866788 00000000 00001e28 c00f889c 10148fa8 c0005158 00000000 \x0aGPR16: 00000000 00000000 00000000 00000000 08000000 c60c0000 c60c0008 c4229080 \x0aGPR24: f1db0000 c60c0000 c60d9a94 c60c0008 00000000 c60cba80 c60cb89c c60d12b8 
+4,4032,58978566427,-;NIP [f1b1f238] amdgpu_irq_put+0x88/0xa4 [amdgpu]
+4,4033,58978573158,-;LR [f1a35ae4] amdgpu_fence_driver_hw_fini+0x118/0x160 [amdgpu]
+4,4034,58978581091,-;Call Trace:
+4,4035,58978582236,-;[c4e2db30] [c60cba80] 0xc60cba80 (unreliable)
+4,4036,58978586348,-;[c4e2db40] [f1a35aa8] amdgpu_fence_driver_hw_fini+0xdc/0x160 [amdgpu]
+4,4037,58978594889,-;[c4e2db80] [f1d825ac] amdgpu_device_fini_hw+0xb8/0x3d4 [amdgpu]
+4,4038,58978602902,-;[c4e2dbb0] [f1a236d4] amdgpu_driver_load_kms+0x8c/0x90 [amdgpu]
+4,4039,58978610919,-;[c4e2dbd0] [f1a17e1c] amdgpu_pci_probe+0x1cc/0x644 [amdgpu]
+4,4040,58978618590,-;[c4e2dc10] [c072ebf8] pci_device_probe+0xb8/0x184
+4,4041,58978623053,-;[c4e2dc40] [c07cdf08] really_probe+0xd4/0x32c
+4,4042,58978627168,-;[c4e2dc60] [c07ce1fc] __driver_probe_device+0x9c/0x230
+4,4043,58978632062,-;[c4e2dc80] [c07ce4d4] driver_probe_device+0x44/0x13c
+4,4044,58978636780,-;[c4e2dcb0] [c07ce7f0] __driver_attach+0xb4/0x1e4
+4,4045,58978641154,-;[c4e2dcd0] [c07cb2c0] bus_for_each_dev+0x94/0xf8
+4,4046,58978645527,-;[c4e2dd00] [c07ccd44] bus_add_driver+0x184/0x25c
+4,4047,58978649898,-;[c4e2dd30] [c07cf9c8] driver_register+0x8c/0x164
+4,4048,58978654273,-;[c4e2dd50] [c0004d14] do_one_initcall+0x74/0x228
+4,4049,58978658648,-;[c4e2ddd0] [c01164c4] do_init_module+0x60/0x27c
+4,4050,58978662942,-;[c4e2ddf0] [c0118960] init_module_from_file+0x98/0xe4
+4,4051,58978667751,-;[c4e2de70] [c0118d80] sys_finit_module+0x250/0x3b4
+4,4052,58978672298,-;[c4e2dee0] [c00126d0] system_call_exception+0xac/0x17c
+4,4053,58978677195,-;[c4e2df00] [c00170e8] ret_from_syscall+0x0/0x28
+4,4054,58978681483,-;--- interrupt: c00 at 0x1008af18
+4,4055,58978684458,-;NIP:  1008af18 LR: 1000467c CTR: 100616b4
+4,4056,58978688212,-;REGS: c4e2df10 TRAP: 0c00   Tainted: G        W           (6.12.113-tabor-modular)
+4,4057,58978695530,-;MSR:  0002d000 <CE,EE,PR,ME>  CR: 20000428  XER: 00000000
+4,4058,58978700701,c;\x0aGPR00: 00000161 bfd7e680 1014c520 00000003 101114a0 00000000 feff0000 6f005553 \x0aGPR08: 00000004 00000000 2f2f4641 00000002 00000000 10148fa8 c0005158 00000000 \x0aGPR16: 00000000 00000000 00000000 00000000 08000000 100000f4 101410f0 10001308 \x0aGPR24: 00000001 bfd7e9a0 00000002 00000003 bfd7eeed 101114a0 00000054 00000000 
+4,4059,58978729201,-;NIP [1008af18] 0x1008af18
+4,4060,58978731565,-;LR [1000467c] 0x1000467c
+4,4061,58978733843,-;--- interrupt: c00
+4,4062,58978735597,-;Code: 314affff 7d40492d 40a2fff4 7c0004ac 2c0a0000 39200000 41820010 7d234b78 38210010 4e800020 38210010 4bfffc88 <0fe00000> 3920ffea 4bffffe4 3920ffea 
+4,4063,58978749068,-;---[ end trace 0000000000000000 ]---
+4,4064,58978752811,-;------------[ cut here ]------------
+4,4065,58978756168,-;WARNING: CPU: 0 PID: 932 at drivers/gpu/drm/amd/amdgpu/amdgpu_irq.c:629 amdgpu_irq_put+0x88/0xa4 [amdgpu]
+4,4066,58978767861,-;Modules linked in: amdgpu(+) amdxcp drm_exec gpu_sched drm_buddy drm_suballoc_helper drm_ttm_helper ttm drm_display_helper drm_kms_helper drm drm_panel_orientation_quirks backlight [last unloaded: amdgpu]
+4,4067,58978785854,-;CPU: 0 UID: 0 PID: 932 Comm: insmod Tainted: G        W          6.12.113-tabor-modular #1 
+4,4068,58978793963,-;Tainted: [W]=WARN
+4,4069,58978795628,-;Hardware name: varisys,TABOR e500v2 0x80211151 Tabor
+4,4070,58978800335,-;NIP:  f1b1f238 LR: f1a35ae4 CTR: c00f889c
+4,4071,58978804088,-;REGS: c4e2da40 TRAP: 0700   Tainted: G        W           (6.12.113-tabor-modular)
+4,4072,58978811406,-;MSR:  00029000 <CE,EE,ME>  CR: 28008242  XER: 20000000
+4,4073,58978816313,c;\x0aGPR00: f1a35aa8 c4e2db30 c4e892c0 c60c0000 c60d9a94 00000002 00029000 00029000 \x0aGPR08: f1b4bc30 c4866788 00000000 00001e28 c00f889c 10148fa8 c0005158 00000000 \x0aGPR16: 00000000 00000000 00000000 00000000 08000000 c60c0000 c60c0008 c4229080 \x0aGPR24: f1db0000 c60c0000 c60d9a94 c60c0008 00000000 c60cba80 c60cb8a0 c60d14e0 
+4,4074,58978844814,-;NIP [f1b1f238] amdgpu_irq_put+0x88/0xa4 [amdgpu]
+4,4075,58978851547,-;LR [f1a35ae4] amdgpu_fence_driver_hw_fini+0x118/0x160 [amdgpu]
+4,4076,58978859474,-;Call Trace:
+4,4077,58978860619,-;[c4e2db30] [c60cba80] 0xc60cba80 (unreliable)
+4,4078,58978864731,-;[c4e2db40] [f1a35aa8] amdgpu_fence_driver_hw_fini+0xdc/0x160 [amdgpu]
+4,4079,58978873273,-;[c4e2db80] [f1d825ac] amdgpu_device_fini_hw+0xb8/0x3d4 [amdgpu]
+4,4080,58978881282,-;[c4e2dbb0] [f1a236d4] amdgpu_driver_load_kms+0x8c/0x90 [amdgpu]
+4,4081,58978889299,-;[c4e2dbd0] [f1a17e1c] amdgpu_pci_probe+0x1cc/0x644 [amdgpu]
+4,4082,58978896965,-;[c4e2dc10] [c072ebf8] pci_device_probe+0xb8/0x184
+4,4083,58978901427,-;[c4e2dc40] [c07cdf08] really_probe+0xd4/0x32c
+4,4084,58978905543,-;[c4e2dc60] [c07ce1fc] __driver_probe_device+0x9c/0x230
+4,4085,58978910437,-;[c4e2dc80] [c07ce4d4] driver_probe_device+0x44/0x13c
+4,4086,58978915157,-;[c4e2dcb0] [c07ce7f0] __driver_attach+0xb4/0x1e4
+4,4087,58978919531,-;[c4e2dcd0] [c07cb2c0] bus_for_each_dev+0x94/0xf8
+4,4088,58978923904,-;[c4e2dd00] [c07ccd44] bus_add_driver+0x184/0x25c
+4,4089,58978928277,-;[c4e2dd30] [c07cf9c8] driver_register+0x8c/0x164
+4,4090,58978932651,-;[c4e2dd50] [c0004d14] do_one_initcall+0x74/0x228
+4,4091,58978937027,-;[c4e2ddd0] [c01164c4] do_init_module+0x60/0x27c
+4,4092,58978941322,-;[c4e2ddf0] [c0118960] init_module_from_file+0x98/0xe4
+4,4093,58978946131,-;[c4e2de70] [c0118d80] sys_finit_module+0x250/0x3b4
+4,4094,58978950679,-;[c4e2dee0] [c00126d0] system_call_exception+0xac/0x17c
+4,4095,58978955576,-;[c4e2df00] [c00170e8] ret_from_syscall+0x0/0x28
+4,4096,58978959866,-;--- interrupt: c00 at 0x1008af18
+4,4097,58978962840,-;NIP:  1008af18 LR: 1000467c CTR: 100616b4
+4,4098,58978966594,-;REGS: c4e2df10 TRAP: 0c00   Tainted: G        W           (6.12.113-tabor-modular)
+4,4099,58978973913,-;MSR:  0002d000 <CE,EE,PR,ME>  CR: 20000428  XER: 00000000
+4,4100,58978979084,c;\x0aGPR00: 00000161 bfd7e680 1014c520 00000003 101114a0 00000000 feff0000 6f005553 \x0aGPR08: 00000004 00000000 2f2f4641 00000002 00000000 10148fa8 c0005158 00000000 \x0aGPR16: 00000000 00000000 00000000 00000000 08000000 100000f4 101410f0 10001308 \x0aGPR24: 00000001 bfd7e9a0 00000002 00000003 bfd7eeed 101114a0 00000054 00000000 
+4,4101,58979007587,-;NIP [1008af18] 0x1008af18
+4,4102,58979009952,-;LR [1000467c] 0x1000467c
+4,4103,58979012229,-;--- interrupt: c00
+4,4104,58979013984,-;Code: 314affff 7d40492d 40a2fff4 7c0004ac 2c0a0000 39200000 41820010 7d234b78 38210010 4e800020 38210010 4bfffc88 <0fe00000> 3920ffea 4bffffe4 3920ffea 
+4,4105,58979027456,-;---[ end trace 0000000000000000 ]---
+4,4106,58979031217,-;------------[ cut here ]------------
+4,4107,58979034574,-;WARNING: CPU: 0 PID: 932 at drivers/gpu/drm/amd/amdgpu/amdgpu_irq.c:629 amdgpu_irq_put+0x88/0xa4 [amdgpu]
+4,4108,58979046262,-;Modules linked in: amdgpu(+) amdxcp drm_exec gpu_sched drm_buddy drm_suballoc_helper drm_ttm_helper ttm drm_display_helper drm_kms_helper drm drm_panel_orientation_quirks backlight [last unloaded: amdgpu]
+4,4109,58979064254,-;CPU: 0 UID: 0 PID: 932 Comm: insmod Tainted: G        W          6.12.113-tabor-modular #1 
+4,4110,58979072363,-;Tainted: [W]=WARN
+4,4111,58979074029,-;Hardware name: varisys,TABOR e500v2 0x80211151 Tabor
+4,4112,58979078736,-;NIP:  f1b1f238 LR: f1a35ae4 CTR: c00f889c
+4,4113,58979082489,-;REGS: c4e2da40 TRAP: 0700   Tainted: G        W           (6.12.113-tabor-modular)
+4,4114,58979089807,-;MSR:  00029000 <CE,EE,ME>  CR: 28008242  XER: 20000000
+4,4115,58979094715,c;\x0aGPR00: f1a35aa8 c4e2db30 c4e892c0 c60c0000 c60d9a94 00000002 00029000 00029000 \x0aGPR08: f1b4bc30 c4866788 00000000 00001e28 c00f889c 10148fa8 c0005158 00000000 \x0aGPR16: 00000000 00000000 00000000 00000000 08000000 c60c0000 c60c0008 c4229080 \x0aGPR24: f1db0000 c60c0000 c60d9a94 c60c0008 00000000 c60cba80 c60cb8a4 c60d1708 
+4,4116,58979123219,-;NIP [f1b1f238] amdgpu_irq_put+0x88/0xa4 [amdgpu]
+4,4117,58979129942,-;LR [f1a35ae4] amdgpu_fence_driver_hw_fini+0x118/0x160 [amdgpu]
+4,4118,58979137872,-;Call Trace:
+4,4119,58979139016,-;[c4e2db30] [c60cba80] 0xc60cba80 (unreliable)
+4,4120,58979143129,-;[c4e2db40] [f1a35aa8] amdgpu_fence_driver_hw_fini+0xdc/0x160 [amdgpu]
+4,4121,58979151664,-;[c4e2db80] [f1d825ac] amdgpu_device_fini_hw+0xb8/0x3d4 [amdgpu]
+4,4122,58979159652,-;[c4e2dbb0] [f1a236d4] amdgpu_driver_load_kms+0x8c/0x90 [amdgpu]
+4,4123,58979167662,-;[c4e2dbd0] [f1a17e1c] amdgpu_pci_probe+0x1cc/0x644 [amdgpu]
+4,4124,58979175324,-;[c4e2dc10] [c072ebf8] pci_device_probe+0xb8/0x184
+4,4125,58979179787,-;[c4e2dc40] [c07cdf08] really_probe+0xd4/0x32c
+4,4126,58979183903,-;[c4e2dc60] [c07ce1fc] __driver_probe_device+0x9c/0x230
+4,4127,58979188797,-;[c4e2dc80] [c07ce4d4] driver_probe_device+0x44/0x13c
+4,4128,58979193516,-;[c4e2dcb0] [c07ce7f0] __driver_attach+0xb4/0x1e4
+4,4129,58979197890,-;[c4e2dcd0] [c07cb2c0] bus_for_each_dev+0x94/0xf8
+4,4130,58979202262,-;[c4e2dd00] [c07ccd44] bus_add_driver+0x184/0x25c
+4,4131,58979206634,-;[c4e2dd30] [c07cf9c8] driver_register+0x8c/0x164
+4,4132,58979211009,-;[c4e2dd50] [c0004d14] do_one_initcall+0x74/0x228
+4,4133,58979215385,-;[c4e2ddd0] [c01164c4] do_init_module+0x60/0x27c
+4,4134,58979219680,-;[c4e2ddf0] [c0118960] init_module_from_file+0x98/0xe4
+4,4135,58979224489,-;[c4e2de70] [c0118d80] sys_finit_module+0x250/0x3b4
+4,4136,58979229037,-;[c4e2dee0] [c00126d0] system_call_exception+0xac/0x17c
+4,4137,58979233933,-;[c4e2df00] [c00170e8] ret_from_syscall+0x0/0x28
+4,4138,58979238224,-;--- interrupt: c00 at 0x1008af18
+4,4139,58979241200,-;NIP:  1008af18 LR: 1000467c CTR: 100616b4
+4,4140,58979244953,-;REGS: c4e2df10 TRAP: 0c00   Tainted: G        W           (6.12.113-tabor-modular)
+4,4141,58979252272,-;MSR:  0002d000 <CE,EE,PR,ME>  CR: 20000428  XER: 00000000
+4,4142,58979257442,c;\x0aGPR00: 00000161 bfd7e680 1014c520 00000003 101114a0 00000000 feff0000 6f005553 \x0aGPR08: 00000004 00000000 2f2f4641 00000002 00000000 10148fa8 c0005158 00000000 \x0aGPR16: 00000000 00000000 00000000 00000000 08000000 100000f4 101410f0 10001308 \x0aGPR24: 00000001 bfd7e9a0 00000002 00000003 bfd7eeed 101114a0 00000054 00000000 
+4,4143,58979285943,-;NIP [1008af18] 0x1008af18
+4,4144,58979288307,-;LR [1000467c] 0x1000467c
+4,4145,58979290585,-;--- interrupt: c00
+4,4146,58979292339,-;Code: 314affff 7d40492d 40a2fff4 7c0004ac 2c0a0000 39200000 41820010 7d234b78 38210010 4e800020 38210010 4bfffc88 <0fe00000> 3920ffea 4bffffe4 3920ffea 
+4,4147,58979305810,-;---[ end trace 0000000000000000 ]---
+4,4148,58979309575,-;------------[ cut here ]------------
+4,4149,58979312929,-;WARNING: CPU: 0 PID: 932 at drivers/gpu/drm/amd/amdgpu/amdgpu_irq.c:629 amdgpu_irq_put+0x88/0xa4 [amdgpu]
+4,4150,58979324609,-;Modules linked in: amdgpu(+) amdxcp drm_exec gpu_sched drm_buddy drm_suballoc_helper drm_ttm_helper ttm drm_display_helper drm_kms_helper drm drm_panel_orientation_quirks backlight [last unloaded: amdgpu]
+4,4151,58979342602,-;CPU: 0 UID: 0 PID: 932 Comm: insmod Tainted: G        W          6.12.113-tabor-modular #1 
+4,4152,58979350710,-;Tainted: [W]=WARN
+4,4153,58979352375,-;Hardware name: varisys,TABOR e500v2 0x80211151 Tabor
+4,4154,58979357081,-;NIP:  f1b1f238 LR: f1a35ae4 CTR: c00f889c
+4,4155,58979360834,-;REGS: c4e2da40 TRAP: 0700   Tainted: G        W           (6.12.113-tabor-modular)
+4,4156,58979368152,-;MSR:  00029000 <CE,EE,ME>  CR: 28008242  XER: 20000000
+4,4157,58979373059,c;\x0aGPR00: f1a35aa8 c4e2db30 c4e892c0 c60c0000 c60d9a94 00000002 00029000 00029000 \x0aGPR08: f1b4bc30 c4866788 00000000 00001e28 c00f889c 10148fa8 c0005158 00000000 \x0aGPR16: 00000000 00000000 00000000 00000000 08000000 c60c0000 c60c0008 c4229080 \x0aGPR24: f1db0000 c60c0000 c60d9a94 c60c0008 00000000 c60cba80 c60cb8a8 c60d1930 
+4,4158,58979401560,-;NIP [f1b1f238] amdgpu_irq_put+0x88/0xa4 [amdgpu]
+4,4159,58979408262,-;LR [f1a35ae4] amdgpu_fence_driver_hw_fini+0x118/0x160 [amdgpu]
+4,4160,58979416162,-;Call Trace:
+4,4161,58979417306,-;[c4e2db30] [c60cba80] 0xc60cba80 (unreliable)
+4,4162,58979421419,-;[c4e2db40] [f1a35aa8] amdgpu_fence_driver_hw_fini+0xdc/0x160 [amdgpu]
+4,4163,58979429932,-;[c4e2db80] [f1d825ac] amdgpu_device_fini_hw+0xb8/0x3d4 [amdgpu]
+4,4164,58979437913,-;[c4e2dbb0] [f1a236d4] amdgpu_driver_load_kms+0x8c/0x90 [amdgpu]
+4,4165,58979445901,-;[c4e2dbd0] [f1a17e1c] amdgpu_pci_probe+0x1cc/0x644 [amdgpu]
+4,4166,58979453540,-;[c4e2dc10] [c072ebf8] pci_device_probe+0xb8/0x184
+4,4167,58979458003,-;[c4e2dc40] [c07cdf08] really_probe+0xd4/0x32c
+4,4168,58979462119,-;[c4e2dc60] [c07ce1fc] __driver_probe_device+0x9c/0x230
+4,4169,58979467013,-;[c4e2dc80] [c07ce4d4] driver_probe_device+0x44/0x13c
+4,4170,58979471733,-;[c4e2dcb0] [c07ce7f0] __driver_attach+0xb4/0x1e4
+4,4171,58979476105,-;[c4e2dcd0] [c07cb2c0] bus_for_each_dev+0x94/0xf8
+4,4172,58979480478,-;[c4e2dd00] [c07ccd44] bus_add_driver+0x184/0x25c
+4,4173,58979484851,-;[c4e2dd30] [c07cf9c8] driver_register+0x8c/0x164
+4,4174,58979489225,-;[c4e2dd50] [c0004d14] do_one_initcall+0x74/0x228
+4,4175,58979493601,-;[c4e2ddd0] [c01164c4] do_init_module+0x60/0x27c
+4,4176,58979497897,-;[c4e2ddf0] [c0118960] init_module_from_file+0x98/0xe4
+4,4177,58979502706,-;[c4e2de70] [c0118d80] sys_finit_module+0x250/0x3b4
+4,4178,58979507254,-;[c4e2dee0] [c00126d0] system_call_exception+0xac/0x17c
+4,4179,58979512151,-;[c4e2df00] [c00170e8] ret_from_syscall+0x0/0x28
+4,4180,58979516441,-;--- interrupt: c00 at 0x1008af18
+4,4181,58979519416,-;NIP:  1008af18 LR: 1000467c CTR: 100616b4
+4,4182,58979523169,-;REGS: c4e2df10 TRAP: 0c00   Tainted: G        W           (6.12.113-tabor-modular)
+4,4183,58979530487,-;MSR:  0002d000 <CE,EE,PR,ME>  CR: 20000428  XER: 00000000
+4,4184,58979535657,c;\x0aGPR00: 00000161 bfd7e680 1014c520 00000003 101114a0 00000000 feff0000 6f005553 \x0aGPR08: 00000004 00000000 2f2f4641 00000002 00000000 10148fa8 c0005158 00000000 \x0aGPR16: 00000000 00000000 00000000 00000000 08000000 100000f4 101410f0 10001308 \x0aGPR24: 00000001 bfd7e9a0 00000002 00000003 bfd7eeed 101114a0 00000054 00000000 
+4,4185,58979564156,-;NIP [1008af18] 0x1008af18
+4,4186,58979566521,-;LR [1000467c] 0x1000467c
+4,4187,58979568799,-;--- interrupt: c00
+4,4188,58979570555,-;Code: 314affff 7d40492d 40a2fff4 7c0004ac 2c0a0000 39200000 41820010 7d234b78 38210010 4e800020 38210010 4bfffc88 <0fe00000> 3920ffea 4bffffe4 3920ffea 
+4,4189,58979584026,-;---[ end trace 0000000000000000 ]---
+4,4190,58979587753,-;------------[ cut here ]------------
+4,4191,58979591108,-;WARNING: CPU: 0 PID: 932 at drivers/gpu/drm/amd/amdgpu/amdgpu_irq.c:629 amdgpu_irq_put+0x88/0xa4 [amdgpu]
+4,4192,58979602787,-;Modules linked in: amdgpu(+) amdxcp drm_exec gpu_sched drm_buddy drm_suballoc_helper drm_ttm_helper ttm drm_display_helper drm_kms_helper drm drm_panel_orientation_quirks backlight [last unloaded: amdgpu]
+4,4193,58979620778,-;CPU: 0 UID: 0 PID: 932 Comm: insmod Tainted: G        W          6.12.113-tabor-modular #1 
+4,4194,58979628886,-;Tainted: [W]=WARN
+4,4195,58979630551,-;Hardware name: varisys,TABOR e500v2 0x80211151 Tabor
+4,4196,58979635258,-;NIP:  f1b1f238 LR: f1a35ae4 CTR: c00f889c
+4,4197,58979639011,-;REGS: c4e2da40 TRAP: 0700   Tainted: G        W           (6.12.113-tabor-modular)
+4,4198,58979646330,-;MSR:  00029000 <CE,EE,ME>  CR: 28008242  XER: 20000000
+4,4199,58979651236,c;\x0aGPR00: f1a35aa8 c4e2db30 c4e892c0 c60c0000 c60d9a94 00000002 00029000 00029000 \x0aGPR08: f1b4bc30 c4866788 00000000 00001e28 c00f889c 10148fa8 c0005158 00000000 \x0aGPR16: 00000000 00000000 00000000 00000000 08000000 c60c0000 c60c0008 c4229080 \x0aGPR24: f1db0000 c60c0000 c60d9a94 c60c0008 00000000 c60cba80 c60cb8ac c60d1b58 
+4,4200,58979679736,-;NIP [f1b1f238] amdgpu_irq_put+0x88/0xa4 [amdgpu]
+4,4201,58979686437,-;LR [f1a35ae4] amdgpu_fence_driver_hw_fini+0x118/0x160 [amdgpu]
+4,4202,58979694334,-;Call Trace:
+4,4203,58979695478,-;[c4e2db30] [c60cba80] 0xc60cba80 (unreliable)
+4,4204,58979699591,-;[c4e2db40] [f1a35aa8] amdgpu_fence_driver_hw_fini+0xdc/0x160 [amdgpu]
+4,4205,58979708101,-;[c4e2db80] [f1d825ac] amdgpu_device_fini_hw+0xb8/0x3d4 [amdgpu]
+4,4206,58979716068,-;[c4e2dbb0] [f1a236d4] amdgpu_driver_load_kms+0x8c/0x90 [amdgpu]
+4,4207,58979724057,-;[c4e2dbd0] [f1a17e1c] amdgpu_pci_probe+0x1cc/0x644 [amdgpu]
+4,4208,58979731696,-;[c4e2dc10] [c072ebf8] pci_device_probe+0xb8/0x184
+4,4209,58979736158,-;[c4e2dc40] [c07cdf08] really_probe+0xd4/0x32c
+4,4210,58979740274,-;[c4e2dc60] [c07ce1fc] __driver_probe_device+0x9c/0x230
+4,4211,58979745168,-;[c4e2dc80] [c07ce4d4] driver_probe_device+0x44/0x13c
+4,4212,58979749888,-;[c4e2dcb0] [c07ce7f0] __driver_attach+0xb4/0x1e4
+4,4213,58979754261,-;[c4e2dcd0] [c07cb2c0] bus_for_each_dev+0x94/0xf8
+4,4214,58979758634,-;[c4e2dd00] [c07ccd44] bus_add_driver+0x184/0x25c
+4,4215,58979763007,-;[c4e2dd30] [c07cf9c8] driver_register+0x8c/0x164
+4,4216,58979767381,-;[c4e2dd50] [c0004d14] do_one_initcall+0x74/0x228
+4,4217,58979771756,-;[c4e2ddd0] [c01164c4] do_init_module+0x60/0x27c
+4,4218,58979776050,-;[c4e2ddf0] [c0118960] init_module_from_file+0x98/0xe4
+4,4219,58979780859,-;[c4e2de70] [c0118d80] sys_finit_module+0x250/0x3b4
+4,4220,58979785408,-;[c4e2dee0] [c00126d0] system_call_exception+0xac/0x17c
+4,4221,58979790305,-;[c4e2df00] [c00170e8] ret_from_syscall+0x0/0x28
+4,4222,58979794595,-;--- interrupt: c00 at 0x1008af18
+4,4223,58979797569,-;NIP:  1008af18 LR: 1000467c CTR: 100616b4
+4,4224,58979801323,-;REGS: c4e2df10 TRAP: 0c00   Tainted: G        W           (6.12.113-tabor-modular)
+4,4225,58979808641,-;MSR:  0002d000 <CE,EE,PR,ME>  CR: 20000428  XER: 00000000
+4,4226,58979813812,c;\x0aGPR00: 00000161 bfd7e680 1014c520 00000003 101114a0 00000000 feff0000 6f005553 \x0aGPR08: 00000004 00000000 2f2f4641 00000002 00000000 10148fa8 c0005158 00000000 \x0aGPR16: 00000000 00000000 00000000 00000000 08000000 100000f4 101410f0 10001308 \x0aGPR24: 00000001 bfd7e9a0 00000002 00000003 bfd7eeed 101114a0 00000054 00000000 
+4,4227,58979842310,-;NIP [1008af18] 0x1008af18
+4,4228,58979844675,-;LR [1000467c] 0x1000467c
+4,4229,58979846952,-;--- interrupt: c00
+4,4230,58979848707,-;Code: 314affff 7d40492d 40a2fff4 7c0004ac 2c0a0000 39200000 41820010 7d234b78 38210010 4e800020 38210010 4bfffc88 <0fe00000> 3920ffea 4bffffe4 3920ffea 
+4,4231,58979862178,-;---[ end trace 0000000000000000 ]---
+4,4232,58979865905,-;------------[ cut here ]------------
+4,4233,58979869261,-;WARNING: CPU: 0 PID: 932 at drivers/gpu/drm/amd/amdgpu/amdgpu_irq.c:629 amdgpu_irq_put+0x88/0xa4 [amdgpu]
+4,4234,58979880928,-;Modules linked in: amdgpu(+) amdxcp drm_exec gpu_sched drm_buddy drm_suballoc_helper drm_ttm_helper ttm drm_display_helper drm_kms_helper drm drm_panel_orientation_quirks backlight [last unloaded: amdgpu]
+4,4235,58979898919,-;CPU: 0 UID: 0 PID: 932 Comm: insmod Tainted: G        W          6.12.113-tabor-modular #1 
+4,4236,58979907028,-;Tainted: [W]=WARN
+4,4237,58979908693,-;Hardware name: varisys,TABOR e500v2 0x80211151 Tabor
+4,4238,58979913399,-;NIP:  f1b1f238 LR: f1a35ae4 CTR: c00f889c
+4,4239,58979917153,-;REGS: c4e2da40 TRAP: 0700   Tainted: G        W           (6.12.113-tabor-modular)
+4,4240,58979924471,-;MSR:  00029000 <CE,EE,ME>  CR: 28008242  XER: 20000000
+4,4241,58979929378,c;\x0aGPR00: f1a35aa8 c4e2db30 c4e892c0 c60c0000 c60d9a94 00000002 00029000 00029000 \x0aGPR08: f1b4bc30 c4866788 00000000 00001e28 c00f889c 10148fa8 c0005158 00000000 \x0aGPR16: 00000000 00000000 00000000 00000000 08000000 c60c0000 c60c0008 c4229080 \x0aGPR24: f1db0000 c60c0000 c60d9a94 c60c0008 00000000 c60cba80 c60cb8b0 c60d1d80 
+4,4242,58979957878,-;NIP [f1b1f238] amdgpu_irq_put+0x88/0xa4 [amdgpu]
+4,4243,58979964577,-;LR [f1a35ae4] amdgpu_fence_driver_hw_fini+0x118/0x160 [amdgpu]
+4,4244,58979972474,-;Call Trace:
+4,4245,58979973618,-;[c4e2db30] [c60cba80] 0xc60cba80 (unreliable)
+4,4246,58979977730,-;[c4e2db40] [f1a35aa8] amdgpu_fence_driver_hw_fini+0xdc/0x160 [amdgpu]
+4,4247,58979986245,-;[c4e2db80] [f1d825ac] amdgpu_device_fini_hw+0xb8/0x3d4 [amdgpu]
+4,4248,58979994226,-;[c4e2dbb0] [f1a236d4] amdgpu_driver_load_kms+0x8c/0x90 [amdgpu]
+4,4249,58980002213,-;[c4e2dbd0] [f1a17e1c] amdgpu_pci_probe+0x1cc/0x644 [amdgpu]
+4,4250,58980009853,-;[c4e2dc10] [c072ebf8] pci_device_probe+0xb8/0x184
+4,4251,58980014314,-;[c4e2dc40] [c07cdf08] really_probe+0xd4/0x32c
+4,4252,58980018430,-;[c4e2dc60] [c07ce1fc] __driver_probe_device+0x9c/0x230
+4,4253,58980023324,-;[c4e2dc80] [c07ce4d4] driver_probe_device+0x44/0x13c
+4,4254,58980028045,-;[c4e2dcb0] [c07ce7f0] __driver_attach+0xb4/0x1e4
+4,4255,58980032417,-;[c4e2dcd0] [c07cb2c0] bus_for_each_dev+0x94/0xf8
+4,4256,58980036790,-;[c4e2dd00] [c07ccd44] bus_add_driver+0x184/0x25c
+4,4257,58980041162,-;[c4e2dd30] [c07cf9c8] driver_register+0x8c/0x164
+4,4258,58980045537,-;[c4e2dd50] [c0004d14] do_one_initcall+0x74/0x228
+4,4259,58980049913,-;[c4e2ddd0] [c01164c4] do_init_module+0x60/0x27c
+4,4260,58980054207,-;[c4e2ddf0] [c0118960] init_module_from_file+0x98/0xe4
+4,4261,58980059017,-;[c4e2de70] [c0118d80] sys_finit_module+0x250/0x3b4
+4,4262,58980063565,-;[c4e2dee0] [c00126d0] system_call_exception+0xac/0x17c
+4,4263,58980068462,-;[c4e2df00] [c00170e8] ret_from_syscall+0x0/0x28
+4,4264,58980072751,-;--- interrupt: c00 at 0x1008af18
+4,4265,58980075726,-;NIP:  1008af18 LR: 1000467c CTR: 100616b4
+4,4266,58980079480,-;REGS: c4e2df10 TRAP: 0c00   Tainted: G        W           (6.12.113-tabor-modular)
+4,4267,58980086797,-;MSR:  0002d000 <CE,EE,PR,ME>  CR: 20000428  XER: 00000000
+4,4268,58980091968,c;\x0aGPR00: 00000161 bfd7e680 1014c520 00000003 101114a0 00000000 feff0000 6f005553 \x0aGPR08: 00000004 00000000 2f2f4641 00000002 00000000 10148fa8 c0005158 00000000 \x0aGPR16: 00000000 00000000 00000000 00000000 08000000 100000f4 101410f0 10001308 \x0aGPR24: 00000001 bfd7e9a0 00000002 00000003 bfd7eeed 101114a0 00000054 00000000 
+4,4269,58980120466,-;NIP [1008af18] 0x1008af18
+4,4270,58980122832,-;LR [1000467c] 0x1000467c
+4,4271,58980125109,-;--- interrupt: c00
+4,4272,58980126863,-;Code: 314affff 7d40492d 40a2fff4 7c0004ac 2c0a0000 39200000 41820010 7d234b78 38210010 4e800020 38210010 4bfffc88 <0fe00000> 3920ffea 4bffffe4 3920ffea 
+4,4273,58980140336,-;---[ end trace 0000000000000000 ]---
+4,4274,58980144065,-;------------[ cut here ]------------
+4,4275,58980147423,-;WARNING: CPU: 0 PID: 932 at drivers/gpu/drm/amd/amdgpu/amdgpu_irq.c:629 amdgpu_irq_put+0x88/0xa4 [amdgpu]
+4,4276,58980159085,-;Modules linked in: amdgpu(+) amdxcp drm_exec gpu_sched drm_buddy drm_suballoc_helper drm_ttm_helper ttm drm_display_helper drm_kms_helper drm drm_panel_orientation_quirks backlight [last unloaded: amdgpu]
+4,4277,58980177076,-;CPU: 0 UID: 0 PID: 932 Comm: insmod Tainted: G        W          6.12.113-tabor-modular #1 
+4,4278,58980185184,-;Tainted: [W]=WARN
+4,4279,58980186850,-;Hardware name: varisys,TABOR e500v2 0x80211151 Tabor
+4,4280,58980191556,-;NIP:  f1b1f238 LR: f1a35ae4 CTR: c00f889c
+4,4281,58980195310,-;REGS: c4e2da40 TRAP: 0700   Tainted: G        W           (6.12.113-tabor-modular)
+4,4282,58980202627,-;MSR:  00029000 <CE,EE,ME>  CR: 28008242  XER: 20000000
+4,4283,58980207534,c;\x0aGPR00: f1a35aa8 c4e2db30 c4e892c0 c60c0000 c60d9a94 00000002 00029000 00029000 \x0aGPR08: f1b4bc30 c4866788 00000000 00001e28 c00f889c 10148fa8 c0005158 00000000 \x0aGPR16: 00000000 00000000 00000000 00000000 08000000 c60c0000 c60c0008 c4229080 \x0aGPR24: f1db0000 c60c0000 c60d9a94 c60c0008 00000000 c60cba80 c60cb8b4 c60d1fa8 
+4,4284,58980236037,-;NIP [f1b1f238] amdgpu_irq_put+0x88/0xa4 [amdgpu]
+4,4285,58980242740,-;LR [f1a35ae4] amdgpu_fence_driver_hw_fini+0x118/0x160 [amdgpu]
+4,4286,58980250639,-;Call Trace:
+4,4287,58980251784,-;[c4e2db30] [c60cba80] 0xc60cba80 (unreliable)
+4,4288,58980255896,-;[c4e2db40] [f1a35aa8] amdgpu_fence_driver_hw_fini+0xdc/0x160 [amdgpu]
+4,4289,58980264407,-;[c4e2db80] [f1d825ac] amdgpu_device_fini_hw+0xb8/0x3d4 [amdgpu]
+4,4290,58980272375,-;[c4e2dbb0] [f1a236d4] amdgpu_driver_load_kms+0x8c/0x90 [amdgpu]
+4,4291,58980280363,-;[c4e2dbd0] [f1a17e1c] amdgpu_pci_probe+0x1cc/0x644 [amdgpu]
+4,4292,58980288003,-;[c4e2dc10] [c072ebf8] pci_device_probe+0xb8/0x184
+4,4293,58980292465,-;[c4e2dc40] [c07cdf08] really_probe+0xd4/0x32c
+4,4294,58980296582,-;[c4e2dc60] [c07ce1fc] __driver_probe_device+0x9c/0x230
+4,4295,58980301475,-;[c4e2dc80] [c07ce4d4] driver_probe_device+0x44/0x13c
+4,4296,58980306195,-;[c4e2dcb0] [c07ce7f0] __driver_attach+0xb4/0x1e4
+4,4297,58980310568,-;[c4e2dcd0] [c07cb2c0] bus_for_each_dev+0x94/0xf8
+4,4298,58980314940,-;[c4e2dd00] [c07ccd44] bus_add_driver+0x184/0x25c
+4,4299,58980319313,-;[c4e2dd30] [c07cf9c8] driver_register+0x8c/0x164
+4,4300,58980323687,-;[c4e2dd50] [c0004d14] do_one_initcall+0x74/0x228
+4,4301,58980328063,-;[c4e2ddd0] [c01164c4] do_init_module+0x60/0x27c
+4,4302,58980332358,-;[c4e2ddf0] [c0118960] init_module_from_file+0x98/0xe4
+4,4303,58980337167,-;[c4e2de70] [c0118d80] sys_finit_module+0x250/0x3b4
+4,4304,58980341715,-;[c4e2dee0] [c00126d0] system_call_exception+0xac/0x17c
+4,4305,58980346612,-;[c4e2df00] [c00170e8] ret_from_syscall+0x0/0x28
+4,4306,58980350902,-;--- interrupt: c00 at 0x1008af18
+4,4307,58980353877,-;NIP:  1008af18 LR: 1000467c CTR: 100616b4
+4,4308,58980357631,-;REGS: c4e2df10 TRAP: 0c00   Tainted: G        W           (6.12.113-tabor-modular)
+4,4309,58980364949,-;MSR:  0002d000 <CE,EE,PR,ME>  CR: 20000428  XER: 00000000
+4,4310,58980370120,c;\x0aGPR00: 00000161 bfd7e680 1014c520 00000003 101114a0 00000000 feff0000 6f005553 \x0aGPR08: 00000004 00000000 2f2f4641 00000002 00000000 10148fa8 c0005158 00000000 \x0aGPR16: 00000000 00000000 00000000 00000000 08000000 100000f4 101410f0 10001308 \x0aGPR24: 00000001 bfd7e9a0 00000002 00000003 bfd7eeed 101114a0 00000054 00000000 
+4,4311,58980398619,-;NIP [1008af18] 0x1008af18
+4,4312,58980400984,-;LR [1000467c] 0x1000467c
+4,4313,58980403261,-;--- interrupt: c00
+4,4314,58980405016,-;Code: 314affff 7d40492d 40a2fff4 7c0004ac 2c0a0000 39200000 41820010 7d234b78 38210010 4e800020 38210010 4bfffc88 <0fe00000> 3920ffea 4bffffe4 3920ffea 
+4,4315,58980418488,-;---[ end trace 0000000000000000 ]---
+4,4316,58980422215,-;------------[ cut here ]------------
+4,4317,58980425571,-;WARNING: CPU: 0 PID: 932 at drivers/gpu/drm/amd/amdgpu/amdgpu_irq.c:629 amdgpu_irq_put+0x88/0xa4 [amdgpu]
+4,4318,58980437237,-;Modules linked in: amdgpu(+) amdxcp drm_exec gpu_sched drm_buddy drm_suballoc_helper drm_ttm_helper ttm drm_display_helper drm_kms_helper drm drm_panel_orientation_quirks backlight [last unloaded: amdgpu]
+4,4319,58980455228,-;CPU: 0 UID: 0 PID: 932 Comm: insmod Tainted: G        W          6.12.113-tabor-modular #1 
+4,4320,58980463337,-;Tainted: [W]=WARN
+4,4321,58980465001,-;Hardware name: varisys,TABOR e500v2 0x80211151 Tabor
+4,4322,58980469708,-;NIP:  f1b1f238 LR: f1a35ae4 CTR: c00f889c
+4,4323,58980473462,-;REGS: c4e2da40 TRAP: 0700   Tainted: G        W           (6.12.113-tabor-modular)
+4,4324,58980480780,-;MSR:  00029000 <CE,EE,ME>  CR: 28008242  XER: 20000000
+4,4325,58980485687,c;\x0aGPR00: f1a35aa8 c4e2db30 c4e892c0 c60c0000 c60decd8 00000000 00029000 00029000 \x0aGPR08: f1bd2ef0 c4330300 00000000 00001e28 c00f889c 10148fa8 c0005158 00000000 \x0aGPR16: 00000000 00000000 00000000 00000000 08000000 c60c0000 c60c0008 c4229080 \x0aGPR24: f1db0000 c60c0000 c60decd8 c60c0008 00000000 c60cba80 c60cb8bc c60da4e8 
+4,4326,58980514187,-;NIP [f1b1f238] amdgpu_irq_put+0x88/0xa4 [amdgpu]
+4,4327,58980520888,-;LR [f1a35ae4] amdgpu_fence_driver_hw_fini+0x118/0x160 [amdgpu]
+4,4328,58980528801,-;Call Trace:
+4,4329,58980529946,-;[c4e2db30] [c60cba80] 0xc60cba80 (unreliable)
+4,4330,58980534059,-;[c4e2db40] [f1a35aa8] amdgpu_fence_driver_hw_fini+0xdc/0x160 [amdgpu]
+4,4331,58980542571,-;[c4e2db80] [f1d825ac] amdgpu_device_fini_hw+0xb8/0x3d4 [amdgpu]
+4,4332,58980550549,-;[c4e2dbb0] [f1a236d4] amdgpu_driver_load_kms+0x8c/0x90 [amdgpu]
+4,4333,58980558538,-;[c4e2dbd0] [f1a17e1c] amdgpu_pci_probe+0x1cc/0x644 [amdgpu]
+4,4334,58980566177,-;[c4e2dc10] [c072ebf8] pci_device_probe+0xb8/0x184
+4,4335,58980570640,-;[c4e2dc40] [c07cdf08] really_probe+0xd4/0x32c
+4,4336,58980574755,-;[c4e2dc60] [c07ce1fc] __driver_probe_device+0x9c/0x230
+4,4337,58980579649,-;[c4e2dc80] [c07ce4d4] driver_probe_device+0x44/0x13c
+4,4338,58980584369,-;[c4e2dcb0] [c07ce7f0] __driver_attach+0xb4/0x1e4
+4,4339,58980588741,-;[c4e2dcd0] [c07cb2c0] bus_for_each_dev+0x94/0xf8
+4,4340,58980593113,-;[c4e2dd00] [c07ccd44] bus_add_driver+0x184/0x25c
+4,4341,58980597487,-;[c4e2dd30] [c07cf9c8] driver_register+0x8c/0x164
+4,4342,58980601860,-;[c4e2dd50] [c0004d14] do_one_initcall+0x74/0x228
+4,4343,58980606235,-;[c4e2ddd0] [c01164c4] do_init_module+0x60/0x27c
+4,4344,58980610529,-;[c4e2ddf0] [c0118960] init_module_from_file+0x98/0xe4
+4,4345,58980615337,-;[c4e2de70] [c0118d80] sys_finit_module+0x250/0x3b4
+4,4346,58980619884,-;[c4e2dee0] [c00126d0] system_call_exception+0xac/0x17c
+4,4347,58980624781,-;[c4e2df00] [c00170e8] ret_from_syscall+0x0/0x28
+4,4348,58980629071,-;--- interrupt: c00 at 0x1008af18
+4,4349,58980632046,-;NIP:  1008af18 LR: 1000467c CTR: 100616b4
+4,4350,58980635799,-;REGS: c4e2df10 TRAP: 0c00   Tainted: G        W           (6.12.113-tabor-modular)
+4,4351,58980643117,-;MSR:  0002d000 <CE,EE,PR,ME>  CR: 20000428  XER: 00000000
+4,4352,58980648290,c;\x0aGPR00: 00000161 bfd7e680 1014c520 00000003 101114a0 00000000 feff0000 6f005553 \x0aGPR08: 00000004 00000000 2f2f4641 00000002 00000000 10148fa8 c0005158 00000000 \x0aGPR16: 00000000 00000000 00000000 00000000 08000000 100000f4 101410f0 10001308 \x0aGPR24: 00000001 bfd7e9a0 00000002 00000003 bfd7eeed 101114a0 00000054 00000000 
+4,4353,58980676789,-;NIP [1008af18] 0x1008af18
+4,4354,58980679153,-;LR [1000467c] 0x1000467c
+4,4355,58980681431,-;--- interrupt: c00
+4,4356,58980683185,-;Code: 314affff 7d40492d 40a2fff4 7c0004ac 2c0a0000 39200000 41820010 7d234b78 38210010 4e800020 38210010 4bfffc88 <0fe00000> 3920ffea 4bffffe4 3920ffea 
+4,4357,58980696658,-;---[ end trace 0000000000000000 ]---
+4,4358,58980700383,-;------------[ cut here ]------------
+4,4359,58980703739,-;WARNING: CPU: 0 PID: 932 at drivers/gpu/drm/amd/amdgpu/amdgpu_irq.c:629 amdgpu_irq_put+0x88/0xa4 [amdgpu]
+4,4360,58980715404,-;Modules linked in: amdgpu(+) amdxcp drm_exec gpu_sched drm_buddy drm_suballoc_helper drm_ttm_helper ttm drm_display_helper drm_kms_helper drm drm_panel_orientation_quirks backlight [last unloaded: amdgpu]
+4,4361,58980733394,-;CPU: 0 UID: 0 PID: 932 Comm: insmod Tainted: G        W          6.12.113-tabor-modular #1 
+4,4362,58980741503,-;Tainted: [W]=WARN
+4,4363,58980743169,-;Hardware name: varisys,TABOR e500v2 0x80211151 Tabor
+4,4364,58980747876,-;NIP:  f1b1f238 LR: f1a35ae4 CTR: c00f889c
+4,4365,58980751630,-;REGS: c4e2da40 TRAP: 0700   Tainted: G        W           (6.12.113-tabor-modular)
+4,4366,58980758947,-;MSR:  00029000 <CE,EE,ME>  CR: 28008242  XER: 20000000
+4,4367,58980763853,c;\x0aGPR00: f1a35aa8 c4e2db30 c4e892c0 c60c0000 c60decd8 00000001 00029000 00029000 \x0aGPR08: f1bd2ef0 c4330304 00000000 00001e28 c00f889c 10148fa8 c0005158 00000000 \x0aGPR16: 00000000 00000000 00000000 00000000 08000000 c60c0000 c60c0008 c4229080 \x0aGPR24: f1db0000 c60c0000 c60decd8 c60c0008 00000000 c60cba80 c60cb8c0 c60da968 
+4,4368,58980792355,-;NIP [f1b1f238] amdgpu_irq_put+0x88/0xa4 [amdgpu]
+4,4369,58980799056,-;LR [f1a35ae4] amdgpu_fence_driver_hw_fini+0x118/0x160 [amdgpu]
+4,4370,58980806953,-;Call Trace:
+4,4371,58980808098,-;[c4e2db30] [c60cba80] 0xc60cba80 (unreliable)
+4,4372,58980812210,-;[c4e2db40] [f1a35aa8] amdgpu_fence_driver_hw_fini+0xdc/0x160 [amdgpu]
+4,4373,58980820722,-;[c4e2db80] [f1d825ac] amdgpu_device_fini_hw+0xb8/0x3d4 [amdgpu]
+4,4374,58980828689,-;[c4e2dbb0] [f1a236d4] amdgpu_driver_load_kms+0x8c/0x90 [amdgpu]
+4,4375,58980836678,-;[c4e2dbd0] [f1a17e1c] amdgpu_pci_probe+0x1cc/0x644 [amdgpu]
+4,4376,58980844317,-;[c4e2dc10] [c072ebf8] pci_device_probe+0xb8/0x184
+4,4377,58980848779,-;[c4e2dc40] [c07cdf08] really_probe+0xd4/0x32c
+4,4378,58980852896,-;[c4e2dc60] [c07ce1fc] __driver_probe_device+0x9c/0x230
+4,4379,58980857790,-;[c4e2dc80] [c07ce4d4] driver_probe_device+0x44/0x13c
+4,4380,58980862510,-;[c4e2dcb0] [c07ce7f0] __driver_attach+0xb4/0x1e4
+4,4381,58980866884,-;[c4e2dcd0] [c07cb2c0] bus_for_each_dev+0x94/0xf8
+4,4382,58980871256,-;[c4e2dd00] [c07ccd44] bus_add_driver+0x184/0x25c
+4,4383,58980875630,-;[c4e2dd30] [c07cf9c8] driver_register+0x8c/0x164
+4,4384,58980880004,-;[c4e2dd50] [c0004d14] do_one_initcall+0x74/0x228
+4,4385,58980884379,-;[c4e2ddd0] [c01164c4] do_init_module+0x60/0x27c
+4,4386,58980888675,-;[c4e2ddf0] [c0118960] init_module_from_file+0x98/0xe4
+4,4387,58980893484,-;[c4e2de70] [c0118d80] sys_finit_module+0x250/0x3b4
+4,4388,58980898031,-;[c4e2dee0] [c00126d0] system_call_exception+0xac/0x17c
+4,4389,58980902929,-;[c4e2df00] [c00170e8] ret_from_syscall+0x0/0x28
+4,4390,58980907220,-;--- interrupt: c00 at 0x1008af18
+4,4391,58980910195,-;NIP:  1008af18 LR: 1000467c CTR: 100616b4
+4,4392,58980913948,-;REGS: c4e2df10 TRAP: 0c00   Tainted: G        W           (6.12.113-tabor-modular)
+4,4393,58980921266,-;MSR:  0002d000 <CE,EE,PR,ME>  CR: 20000428  XER: 00000000
+4,4394,58980926437,c;\x0aGPR00: 00000161 bfd7e680 1014c520 00000003 101114a0 00000000 feff0000 6f005553 \x0aGPR08: 00000004 00000000 2f2f4641 00000002 00000000 10148fa8 c0005158 00000000 \x0aGPR16: 00000000 00000000 00000000 00000000 08000000 100000f4 101410f0 10001308 \x0aGPR24: 00000001 bfd7e9a0 00000002 00000003 bfd7eeed 101114a0 00000054 00000000 
+4,4395,58980954936,-;NIP [1008af18] 0x1008af18
+4,4396,58980957302,-;LR [1000467c] 0x1000467c
+4,4397,58980959579,-;--- interrupt: c00
+4,4398,58980961335,-;Code: 314affff 7d40492d 40a2fff4 7c0004ac 2c0a0000 39200000 41820010 7d234b78 38210010 4e800020 38210010 4bfffc88 <0fe00000> 3920ffea 4bffffe4 3920ffea 
+4,4399,58980974805,-;---[ end trace 0000000000000000 ]---
+4,4400,58980978532,-;------------[ cut here ]------------
+4,4401,58980981888,-;WARNING: CPU: 0 PID: 932 at drivers/gpu/drm/amd/amdgpu/amdgpu_irq.c:629 amdgpu_irq_put+0x88/0xa4 [amdgpu]
+4,4402,58980993556,-;Modules linked in: amdgpu(+) amdxcp drm_exec gpu_sched drm_buddy drm_suballoc_helper drm_ttm_helper ttm drm_display_helper drm_kms_helper drm drm_panel_orientation_quirks backlight [last unloaded: amdgpu]
+4,4403,58981011548,-;CPU: 0 UID: 0 PID: 932 Comm: insmod Tainted: G        W          6.12.113-tabor-modular #1 
+4,4404,58981019657,-;Tainted: [W]=WARN
+4,4405,58981021322,-;Hardware name: varisys,TABOR e500v2 0x80211151 Tabor
+4,4406,58981026028,-;NIP:  f1b1f238 LR: f1a35ae4 CTR: c00f889c
+4,4407,58981029782,-;REGS: c4e2da40 TRAP: 0700   Tainted: G        W           (6.12.113-tabor-modular)
+4,4408,58981037099,-;MSR:  00029000 <CE,EE,ME>  CR: 28008242  XER: 20000000
+4,4409,58981042006,c;\x0aGPR00: f1a35aa8 c4e2db30 c4e892c0 c60c0000 c60df400 00000000 00029000 00029000 \x0aGPR08: f1c0bcf0 c4b04f00 00000000 00001e28 c00f889c 10148fa8 c0005158 00000000 \x0aGPR16: 00000000 00000000 00000000 00000000 08000000 c60c0000 c60c0008 c4229080 \x0aGPR24: f1db0000 c60c0000 c60df400 c60c0008 00000000 c60cba80 c60cb8c4 c60ded88 
+4,4410,58981070506,-;NIP [f1b1f238] amdgpu_irq_put+0x88/0xa4 [amdgpu]
+4,4411,58981077206,-;LR [f1a35ae4] amdgpu_fence_driver_hw_fini+0x118/0x160 [amdgpu]
+4,4412,58981085112,-;Call Trace:
+4,4413,58981086256,-;[c4e2db30] [c60cba80] 0xc60cba80 (unreliable)
+4,4414,58981090368,-;[c4e2db40] [f1a35aa8] amdgpu_fence_driver_hw_fini+0xdc/0x160 [amdgpu]
+4,4415,58981098880,-;[c4e2db80] [f1d825ac] amdgpu_device_fini_hw+0xb8/0x3d4 [amdgpu]
+4,4416,58981106863,-;[c4e2dbb0] [f1a236d4] amdgpu_driver_load_kms+0x8c/0x90 [amdgpu]
+4,4417,58981114850,-;[c4e2dbd0] [f1a17e1c] amdgpu_pci_probe+0x1cc/0x644 [amdgpu]
+4,4418,58981122489,-;[c4e2dc10] [c072ebf8] pci_device_probe+0xb8/0x184
+4,4419,58981126951,-;[c4e2dc40] [c07cdf08] really_probe+0xd4/0x32c
+4,4420,58981131067,-;[c4e2dc60] [c07ce1fc] __driver_probe_device+0x9c/0x230
+4,4421,58981135961,-;[c4e2dc80] [c07ce4d4] driver_probe_device+0x44/0x13c
+4,4422,58981140682,-;[c4e2dcb0] [c07ce7f0] __driver_attach+0xb4/0x1e4
+4,4423,58981145055,-;[c4e2dcd0] [c07cb2c0] bus_for_each_dev+0x94/0xf8
+4,4424,58981149428,-;[c4e2dd00] [c07ccd44] bus_add_driver+0x184/0x25c
+4,4425,58981153800,-;[c4e2dd30] [c07cf9c8] driver_register+0x8c/0x164
+4,4426,58981158175,-;[c4e2dd50] [c0004d14] do_one_initcall+0x74/0x228
+4,4427,58981162551,-;[c4e2ddd0] [c01164c4] do_init_module+0x60/0x27c
+4,4428,58981166847,-;[c4e2ddf0] [c0118960] init_module_from_file+0x98/0xe4
+4,4429,58981171657,-;[c4e2de70] [c0118d80] sys_finit_module+0x250/0x3b4
+4,4430,58981176204,-;[c4e2dee0] [c00126d0] system_call_exception+0xac/0x17c
+4,4431,58981181101,-;[c4e2df00] [c00170e8] ret_from_syscall+0x0/0x28
+4,4432,58981185391,-;--- interrupt: c00 at 0x1008af18
+4,4433,58981188366,-;NIP:  1008af18 LR: 1000467c CTR: 100616b4
+4,4434,58981192120,-;REGS: c4e2df10 TRAP: 0c00   Tainted: G        W           (6.12.113-tabor-modular)
+4,4435,58981199438,-;MSR:  0002d000 <CE,EE,PR,ME>  CR: 20000428  XER: 00000000
+4,4436,58981204609,c;\x0aGPR00: 00000161 bfd7e680 1014c520 00000003 101114a0 00000000 feff0000 6f005553 \x0aGPR08: 00000004 00000000 2f2f4641 00000002 00000000 10148fa8 c0005158 00000000 \x0aGPR16: 00000000 00000000 00000000 00000000 08000000 100000f4 101410f0 10001308 \x0aGPR24: 00000001 bfd7e9a0 00000002 00000003 bfd7eeed 101114a0 00000054 00000000 
+4,4437,58981233107,-;NIP [1008af18] 0x1008af18
+4,4438,58981235472,-;LR [1000467c] 0x1000467c
+4,4439,58981237749,-;--- interrupt: c00
+4,4440,58981239504,-;Code: 314affff 7d40492d 40a2fff4 7c0004ac 2c0a0000 39200000 41820010 7d234b78 38210010 4e800020 38210010 4bfffc88 <0fe00000> 3920ffea 4bffffe4 3920ffea 
+4,4441,58981252976,-;---[ end trace 0000000000000000 ]---
+4,4442,58981256703,-;------------[ cut here ]------------
+4,4443,58981260060,-;WARNING: CPU: 0 PID: 932 at drivers/gpu/drm/amd/amdgpu/amdgpu_irq.c:629 amdgpu_irq_put+0x88/0xa4 [amdgpu]
+4,4444,58981271724,-;Modules linked in: amdgpu(+) amdxcp drm_exec gpu_sched drm_buddy drm_suballoc_helper drm_ttm_helper ttm drm_display_helper drm_kms_helper drm drm_panel_orientation_quirks backlight [last unloaded: amdgpu]
+4,4445,58981289714,-;CPU: 0 UID: 0 PID: 932 Comm: insmod Tainted: G        W          6.12.113-tabor-modular #1 
+4,4446,58981297822,-;Tainted: [W]=WARN
+4,4447,58981299487,-;Hardware name: varisys,TABOR e500v2 0x80211151 Tabor
+4,4448,58981304193,-;NIP:  f1b1f238 LR: f1a35ae4 CTR: c00f889c
+4,4449,58981307947,-;REGS: c4e2da40 TRAP: 0700   Tainted: G        W           (6.12.113-tabor-modular)
+4,4450,58981315265,-;MSR:  00029000 <CE,EE,ME>  CR: 28008242  XER: 20000000
+4,4451,58981320172,c;\x0aGPR00: f1a35aa8 c4e2db30 c4e892c0 c60c0000 c60df400 00000000 00029000 00029000 \x0aGPR08: f1c0bcf0 c4b04f00 00000000 00001e28 c00f889c 10148fa8 c0005158 00000000 \x0aGPR16: 00000000 00000000 00000000 00000000 08000000 c60c0000 c60c0008 c4229080 \x0aGPR24: f1db0000 c60c0000 c60df400 c60c0008 00000000 c60cba80 c60cb8c8 c60defb0 
+4,4452,58981348673,-;NIP [f1b1f238] amdgpu_irq_put+0x88/0xa4 [amdgpu]
+4,4453,58981355373,-;LR [f1a35ae4] amdgpu_fence_driver_hw_fini+0x118/0x160 [amdgpu]
+4,4454,58981363271,-;Call Trace:
+4,4455,58981364415,-;[c4e2db30] [c60cba80] 0xc60cba80 (unreliable)
+4,4456,58981368527,-;[c4e2db40] [f1a35aa8] amdgpu_fence_driver_hw_fini+0xdc/0x160 [amdgpu]
+4,4457,58981377037,-;[c4e2db80] [f1d825ac] amdgpu_device_fini_hw+0xb8/0x3d4 [amdgpu]
+4,4458,58981385016,-;[c4e2dbb0] [f1a236d4] amdgpu_driver_load_kms+0x8c/0x90 [amdgpu]
+4,4459,58981393006,-;[c4e2dbd0] [f1a17e1c] amdgpu_pci_probe+0x1cc/0x644 [amdgpu]
+4,4460,58981400646,-;[c4e2dc10] [c072ebf8] pci_device_probe+0xb8/0x184
+4,4461,58981405109,-;[c4e2dc40] [c07cdf08] really_probe+0xd4/0x32c
+4,4462,58981409225,-;[c4e2dc60] [c07ce1fc] __driver_probe_device+0x9c/0x230
+4,4463,58981414119,-;[c4e2dc80] [c07ce4d4] driver_probe_device+0x44/0x13c
+4,4464,58981418839,-;[c4e2dcb0] [c07ce7f0] __driver_attach+0xb4/0x1e4
+4,4465,58981423212,-;[c4e2dcd0] [c07cb2c0] bus_for_each_dev+0x94/0xf8
+4,4466,58981427584,-;[c4e2dd00] [c07ccd44] bus_add_driver+0x184/0x25c
+4,4467,58981431956,-;[c4e2dd30] [c07cf9c8] driver_register+0x8c/0x164
+4,4468,58981436329,-;[c4e2dd50] [c0004d14] do_one_initcall+0x74/0x228
+4,4469,58981440705,-;[c4e2ddd0] [c01164c4] do_init_module+0x60/0x27c
+4,4470,58981445000,-;[c4e2ddf0] [c0118960] init_module_from_file+0x98/0xe4
+4,4471,58981449809,-;[c4e2de70] [c0118d80] sys_finit_module+0x250/0x3b4
+4,4472,58981454357,-;[c4e2dee0] [c00126d0] system_call_exception+0xac/0x17c
+4,4473,58981459254,-;[c4e2df00] [c00170e8] ret_from_syscall+0x0/0x28
+4,4474,58981463544,-;--- interrupt: c00 at 0x1008af18
+4,4475,58981466519,-;NIP:  1008af18 LR: 1000467c CTR: 100616b4
+4,4476,58981470273,-;REGS: c4e2df10 TRAP: 0c00   Tainted: G        W           (6.12.113-tabor-modular)
+4,4477,58981477590,-;MSR:  0002d000 <CE,EE,PR,ME>  CR: 20000428  XER: 00000000
+4,4478,58981482762,c;\x0aGPR00: 00000161 bfd7e680 1014c520 00000003 101114a0 00000000 feff0000 6f005553 \x0aGPR08: 00000004 00000000 2f2f4641 00000002 00000000 10148fa8 c0005158 00000000 \x0aGPR16: 00000000 00000000 00000000 00000000 08000000 100000f4 101410f0 10001308 \x0aGPR24: 00000001 bfd7e9a0 00000002 00000003 bfd7eeed 101114a0 00000054 00000000 
+4,4479,58981511261,-;NIP [1008af18] 0x1008af18
+4,4480,58981513625,-;LR [1000467c] 0x1000467c
+4,4481,58981515902,-;--- interrupt: c00
+4,4482,58981517658,-;Code: 314affff 7d40492d 40a2fff4 7c0004ac 2c0a0000 39200000 41820010 7d234b78 38210010 4e800020 38210010 4bfffc88 <0fe00000> 3920ffea 4bffffe4 3920ffea 
+4,4483,58981531129,-;---[ end trace 0000000000000000 ]---
+4,4484,58981534861,-;------------[ cut here ]------------
+4,4485,58981538216,-;WARNING: CPU: 0 PID: 932 at drivers/gpu/drm/amd/amdgpu/amdgpu_irq.c:629 amdgpu_irq_put+0x88/0xa4 [amdgpu]
+4,4486,58981549889,-;Modules linked in: amdgpu(+) amdxcp drm_exec gpu_sched drm_buddy drm_suballoc_helper drm_ttm_helper ttm drm_display_helper drm_kms_helper drm drm_panel_orientation_quirks backlight [last unloaded: amdgpu]
+4,4487,58981567879,-;CPU: 0 UID: 0 PID: 932 Comm: insmod Tainted: G        W          6.12.113-tabor-modular #1 
+4,4488,58981575987,-;Tainted: [W]=WARN
+4,4489,58981577653,-;Hardware name: varisys,TABOR e500v2 0x80211151 Tabor
+4,4490,58981582359,-;NIP:  f1b1f238 LR: f1a35ae4 CTR: c00f889c
+4,4491,58981586114,-;REGS: c4e2da40 TRAP: 0700   Tainted: G        W           (6.12.113-tabor-modular)
+4,4492,58981593431,-;MSR:  00029000 <CE,EE,ME>  CR: 28008242  XER: 20000000
+4,4493,58981598339,c;\x0aGPR00: f1a35aa8 c4e2db30 c4e892c0 c60c0000 c60df400 00000000 00029000 00029000 \x0aGPR08: f1c0bcf0 c4b04f00 00000000 00001e28 c00f889c 10148fa8 c0005158 00000000 \x0aGPR16: 00000000 00000000 00000000 00000000 08000000 c60c0000 c60c0008 c4229080 \x0aGPR24: f1db0000 c60c0000 c60df400 c60c0008 00000000 c60cba80 c60cb8cc c60df1d8 
+4,4494,58981626840,-;NIP [f1b1f238] amdgpu_irq_put+0x88/0xa4 [amdgpu]
+4,4495,58981633542,-;LR [f1a35ae4] amdgpu_fence_driver_hw_fini+0x118/0x160 [amdgpu]
+4,4496,58981641447,-;Call Trace:
+4,4497,58981642591,-;[c4e2db30] [c60cba80] 0xc60cba80 (unreliable)
+4,4498,58981646703,-;[c4e2db40] [f1a35aa8] amdgpu_fence_driver_hw_fini+0xdc/0x160 [amdgpu]
+4,4499,58981655216,-;[c4e2db80] [f1d825ac] amdgpu_device_fini_hw+0xb8/0x3d4 [amdgpu]
+4,4500,58981663185,-;[c4e2dbb0] [f1a236d4] amdgpu_driver_load_kms+0x8c/0x90 [amdgpu]
+4,4501,58981671173,-;[c4e2dbd0] [f1a17e1c] amdgpu_pci_probe+0x1cc/0x644 [amdgpu]
+4,4502,58981678813,-;[c4e2dc10] [c072ebf8] pci_device_probe+0xb8/0x184
+4,4503,58981683275,-;[c4e2dc40] [c07cdf08] really_probe+0xd4/0x32c
+4,4504,58981687391,-;[c4e2dc60] [c07ce1fc] __driver_probe_device+0x9c/0x230
+4,4505,58981692285,-;[c4e2dc80] [c07ce4d4] driver_probe_device+0x44/0x13c
+4,4506,58981697005,-;[c4e2dcb0] [c07ce7f0] __driver_attach+0xb4/0x1e4
+4,4507,58981701379,-;[c4e2dcd0] [c07cb2c0] bus_for_each_dev+0x94/0xf8
+4,4508,58981705751,-;[c4e2dd00] [c07ccd44] bus_add_driver+0x184/0x25c
+4,4509,58981710123,-;[c4e2dd30] [c07cf9c8] driver_register+0x8c/0x164
+4,4510,58981714498,-;[c4e2dd50] [c0004d14] do_one_initcall+0x74/0x228
+4,4511,58981718873,-;[c4e2ddd0] [c01164c4] do_init_module+0x60/0x27c
+4,4512,58981723168,-;[c4e2ddf0] [c0118960] init_module_from_file+0x98/0xe4
+4,4513,58981727978,-;[c4e2de70] [c0118d80] sys_finit_module+0x250/0x3b4
+4,4514,58981732526,-;[c4e2dee0] [c00126d0] system_call_exception+0xac/0x17c
+4,4515,58981737424,-;[c4e2df00] [c00170e8] ret_from_syscall+0x0/0x28
+4,4516,58981741715,-;--- interrupt: c00 at 0x1008af18
+4,4517,58981744690,-;NIP:  1008af18 LR: 1000467c CTR: 100616b4
+4,4518,58981748443,-;REGS: c4e2df10 TRAP: 0c00   Tainted: G        W           (6.12.113-tabor-modular)
+4,4519,58981755761,-;MSR:  0002d000 <CE,EE,PR,ME>  CR: 20000428  XER: 00000000
+4,4520,58981760932,c;\x0aGPR00: 00000161 bfd7e680 1014c520 00000003 101114a0 00000000 feff0000 6f005553 \x0aGPR08: 00000004 00000000 2f2f4641 00000002 00000000 10148fa8 c0005158 00000000 \x0aGPR16: 00000000 00000000 00000000 00000000 08000000 100000f4 101410f0 10001308 \x0aGPR24: 00000001 bfd7e9a0 00000002 00000003 bfd7eeed 101114a0 00000054 00000000 
+4,4521,58981789429,-;NIP [1008af18] 0x1008af18
+4,4522,58981791794,-;LR [1000467c] 0x1000467c
+4,4523,58981794071,-;--- interrupt: c00
+4,4524,58981795825,-;Code: 314affff 7d40492d 40a2fff4 7c0004ac 2c0a0000 39200000 41820010 7d234b78 38210010 4e800020 38210010 4bfffc88 <0fe00000> 3920ffea 4bffffe4 3920ffea 
+4,4525,58981809296,-;---[ end trace 0000000000000000 ]---
+4,4526,58981813020,-;------------[ cut here ]------------
+4,4527,58981816376,-;WARNING: CPU: 0 PID: 932 at drivers/gpu/drm/amd/amdgpu/amdgpu_irq.c:629 amdgpu_irq_put+0x88/0xa4 [amdgpu]
+4,4528,58981828037,-;Modules linked in: amdgpu(+) amdxcp drm_exec gpu_sched drm_buddy drm_suballoc_helper drm_ttm_helper ttm drm_display_helper drm_kms_helper drm drm_panel_orientation_quirks backlight [last unloaded: amdgpu]
+4,4529,58981846029,-;CPU: 0 UID: 0 PID: 932 Comm: insmod Tainted: G        W          6.12.113-tabor-modular #1 
+4,4530,58981854138,-;Tainted: [W]=WARN
+4,4531,58981855803,-;Hardware name: varisys,TABOR e500v2 0x80211151 Tabor
+4,4532,58981860509,-;NIP:  f1b1f238 LR: f1a35ae4 CTR: c00f889c
+4,4533,58981864263,-;REGS: c4e2da40 TRAP: 0700   Tainted: G        W           (6.12.113-tabor-modular)
+4,4534,58981871581,-;MSR:  00029000 <CE,EE,ME>  CR: 28008242  XER: 20000000
+4,4535,58981876487,c;\x0aGPR00: f1a35aa8 c4e2db30 c4e892c0 c60c0000 c60e0450 00000000 00029000 00029000 \x0aGPR08: f1c1a454 c4d1e108 00000000 00001e28 c00f889c 10148fa8 c0005158 00000000 \x0aGPR16: 00000000 00000000 00000000 00000000 08000000 c60c0000 c60c0008 c4229080 \x0aGPR24: f1db0000 c60c0000 c60e0450 c60c0008 00000000 c60cba80 c60cb8d0 c60dfdd8 
+4,4536,58981904989,-;NIP [f1b1f238] amdgpu_irq_put+0x88/0xa4 [amdgpu]
+4,4537,58981911689,-;LR [f1a35ae4] amdgpu_fence_driver_hw_fini+0x118/0x160 [amdgpu]
+4,4538,58981919587,-;Call Trace:
+4,4539,58981920730,-;[c4e2db30] [c60cba80] 0xc60cba80 (unreliable)
+4,4540,58981924843,-;[c4e2db40] [f1a35aa8] amdgpu_fence_driver_hw_fini+0xdc/0x160 [amdgpu]
+4,4541,58981933354,-;[c4e2db80] [f1d825ac] amdgpu_device_fini_hw+0xb8/0x3d4 [amdgpu]
+4,4542,58981941344,-;[c4e2dbb0] [f1a236d4] amdgpu_driver_load_kms+0x8c/0x90 [amdgpu]
+4,4543,58981949332,-;[c4e2dbd0] [f1a17e1c] amdgpu_pci_probe+0x1cc/0x644 [amdgpu]
+4,4544,58981956972,-;[c4e2dc10] [c072ebf8] pci_device_probe+0xb8/0x184
+4,4545,58981961434,-;[c4e2dc40] [c07cdf08] really_probe+0xd4/0x32c
+4,4546,58981965549,-;[c4e2dc60] [c07ce1fc] __driver_probe_device+0x9c/0x230
+4,4547,58981970443,-;[c4e2dc80] [c07ce4d4] driver_probe_device+0x44/0x13c
+4,4548,58981975163,-;[c4e2dcb0] [c07ce7f0] __driver_attach+0xb4/0x1e4
+4,4549,58981979536,-;[c4e2dcd0] [c07cb2c0] bus_for_each_dev+0x94/0xf8
+4,4550,58981983909,-;[c4e2dd00] [c07ccd44] bus_add_driver+0x184/0x25c
+4,4551,58981988282,-;[c4e2dd30] [c07cf9c8] driver_register+0x8c/0x164
+4,4552,58981992656,-;[c4e2dd50] [c0004d14] do_one_initcall+0x74/0x228
+4,4553,58981997032,-;[c4e2ddd0] [c01164c4] do_init_module+0x60/0x27c
+4,4554,58982001327,-;[c4e2ddf0] [c0118960] init_module_from_file+0x98/0xe4
+4,4555,58982006136,-;[c4e2de70] [c0118d80] sys_finit_module+0x250/0x3b4
+4,4556,58982010684,-;[c4e2dee0] [c00126d0] system_call_exception+0xac/0x17c
+4,4557,58982015580,-;[c4e2df00] [c00170e8] ret_from_syscall+0x0/0x28
+4,4558,58982019871,-;--- interrupt: c00 at 0x1008af18
+4,4559,58982022845,-;NIP:  1008af18 LR: 1000467c CTR: 100616b4
+4,4560,58982026599,-;REGS: c4e2df10 TRAP: 0c00   Tainted: G        W           (6.12.113-tabor-modular)
+4,4561,58982033916,-;MSR:  0002d000 <CE,EE,PR,ME>  CR: 20000428  XER: 00000000
+4,4562,58982039087,c;\x0aGPR00: 00000161 bfd7e680 1014c520 00000003 101114a0 00000000 feff0000 6f005553 \x0aGPR08: 00000004 00000000 2f2f4641 00000002 00000000 10148fa8 c0005158 00000000 \x0aGPR16: 00000000 00000000 00000000 00000000 08000000 100000f4 101410f0 10001308 \x0aGPR24: 00000001 bfd7e9a0 00000002 00000003 bfd7eeed 101114a0 00000054 00000000 
+4,4563,58982067586,-;NIP [1008af18] 0x1008af18
+4,4564,58982069951,-;LR [1000467c] 0x1000467c
+4,4565,58982072228,-;--- interrupt: c00
+4,4566,58982073983,-;Code: 314affff 7d40492d 40a2fff4 7c0004ac 2c0a0000 39200000 41820010 7d234b78 38210010 4e800020 38210010 4bfffc88 <0fe00000> 3920ffea 4bffffe4 3920ffea 
+4,4567,58982087455,-;---[ end trace 0000000000000000 ]---
+4,4568,58982091184,-;------------[ cut here ]------------
+4,4569,58982094539,-;WARNING: CPU: 0 PID: 932 at drivers/gpu/drm/amd/amdgpu/amdgpu_irq.c:629 amdgpu_irq_put+0x88/0xa4 [amdgpu]
+4,4570,58982106209,-;Modules linked in: amdgpu(+) amdxcp drm_exec gpu_sched drm_buddy drm_suballoc_helper drm_ttm_helper ttm drm_display_helper drm_kms_helper drm drm_panel_orientation_quirks backlight [last unloaded: amdgpu]
+4,4571,58982124198,-;CPU: 0 UID: 0 PID: 932 Comm: insmod Tainted: G        W          6.12.113-tabor-modular #1 
+4,4572,58982132307,-;Tainted: [W]=WARN
+4,4573,58982133973,-;Hardware name: varisys,TABOR e500v2 0x80211151 Tabor
+4,4574,58982138679,-;NIP:  f1b1f238 LR: f1a35ae4 CTR: c00f889c
+4,4575,58982142433,-;REGS: c4e2da40 TRAP: 0700   Tainted: G        W           (6.12.113-tabor-modular)
+4,4576,58982149750,-;MSR:  00029000 <CE,EE,ME>  CR: 28008242  XER: 20000000
+4,4577,58982154658,c;\x0aGPR00: f1a35aa8 c4e2db30 c4e892c0 c60c0000 c60e0450 00000000 00029000 00029000 \x0aGPR08: f1c1a454 c4d1e108 00000000 00001e28 c00f889c 10148fa8 c0005158 00000000 \x0aGPR16: 00000000 00000000 00000000 00000000 08000000 c60c0000 c60c0008 c4229080 \x0aGPR24: f1db0000 c60c0000 c60e0450 c60c0008 00000000 c60cba80 c60cb8d4 c60e0000 
+4,4578,58982183160,-;NIP [f1b1f238] amdgpu_irq_put+0x88/0xa4 [amdgpu]
+4,4579,58982189862,-;LR [f1a35ae4] amdgpu_fence_driver_hw_fini+0x118/0x160 [amdgpu]
+4,4580,58982197770,-;Call Trace:
+4,4581,58982198914,-;[c4e2db30] [c60cba80] 0xc60cba80 (unreliable)
+4,4582,58982203026,-;[c4e2db40] [f1a35aa8] amdgpu_fence_driver_hw_fini+0xdc/0x160 [amdgpu]
+4,4583,58982211538,-;[c4e2db80] [f1d825ac] amdgpu_device_fini_hw+0xb8/0x3d4 [amdgpu]
+4,4584,58982219504,-;[c4e2dbb0] [f1a236d4] amdgpu_driver_load_kms+0x8c/0x90 [amdgpu]
+4,4585,58982227494,-;[c4e2dbd0] [f1a17e1c] amdgpu_pci_probe+0x1cc/0x644 [amdgpu]
+4,4586,58982235133,-;[c4e2dc10] [c072ebf8] pci_device_probe+0xb8/0x184
+4,4587,58982239597,-;[c4e2dc40] [c07cdf08] really_probe+0xd4/0x32c
+4,4588,58982243712,-;[c4e2dc60] [c07ce1fc] __driver_probe_device+0x9c/0x230
+4,4589,58982248605,-;[c4e2dc80] [c07ce4d4] driver_probe_device+0x44/0x13c
+4,4590,58982253323,-;[c4e2dcb0] [c07ce7f0] __driver_attach+0xb4/0x1e4
+4,4591,58982257696,-;[c4e2dcd0] [c07cb2c0] bus_for_each_dev+0x94/0xf8
+4,4592,58982262069,-;[c4e2dd00] [c07ccd44] bus_add_driver+0x184/0x25c
+4,4593,58982266441,-;[c4e2dd30] [c07cf9c8] driver_register+0x8c/0x164
+4,4594,58982270814,-;[c4e2dd50] [c0004d14] do_one_initcall+0x74/0x228
+4,4595,58982275188,-;[c4e2ddd0] [c01164c4] do_init_module+0x60/0x27c
+4,4596,58982279484,-;[c4e2ddf0] [c0118960] init_module_from_file+0x98/0xe4
+4,4597,58982284293,-;[c4e2de70] [c0118d80] sys_finit_module+0x250/0x3b4
+4,4598,58982288840,-;[c4e2dee0] [c00126d0] system_call_exception+0xac/0x17c
+4,4599,58982293738,-;[c4e2df00] [c00170e8] ret_from_syscall+0x0/0x28
+4,4600,58982298029,-;--- interrupt: c00 at 0x1008af18
+4,4601,58982301004,-;NIP:  1008af18 LR: 1000467c CTR: 100616b4
+4,4602,58982304759,-;REGS: c4e2df10 TRAP: 0c00   Tainted: G        W           (6.12.113-tabor-modular)
+4,4603,58982312076,-;MSR:  0002d000 <CE,EE,PR,ME>  CR: 20000428  XER: 00000000
+4,4604,58982317247,c;\x0aGPR00: 00000161 bfd7e680 1014c520 00000003 101114a0 00000000 feff0000 6f005553 \x0aGPR08: 00000004 00000000 2f2f4641 00000002 00000000 10148fa8 c0005158 00000000 \x0aGPR16: 00000000 00000000 00000000 00000000 08000000 100000f4 101410f0 10001308 \x0aGPR24: 00000001 bfd7e9a0 00000002 00000003 bfd7eeed 101114a0 00000054 00000000 
+4,4605,58982345745,-;NIP [1008af18] 0x1008af18
+4,4606,58982348110,-;LR [1000467c] 0x1000467c
+4,4607,58982350388,-;--- interrupt: c00
+4,4608,58982352143,-;Code: 314affff 7d40492d 40a2fff4 7c0004ac 2c0a0000 39200000 41820010 7d234b78 38210010 4e800020 38210010 4bfffc88 <0fe00000> 3920ffea 4bffffe4 3920ffea 
+4,4609,58982365616,-;---[ end trace 0000000000000000 ]---
+4,4610,58982369341,-;------------[ cut here ]------------
+4,4611,58982372698,-;WARNING: CPU: 0 PID: 932 at drivers/gpu/drm/amd/amdgpu/amdgpu_irq.c:629 amdgpu_irq_put+0x88/0xa4 [amdgpu]
+4,4612,58982384361,-;Modules linked in: amdgpu(+) amdxcp drm_exec gpu_sched drm_buddy drm_suballoc_helper drm_ttm_helper ttm drm_display_helper drm_kms_helper drm drm_panel_orientation_quirks backlight [last unloaded: amdgpu]
+4,4613,58982402351,-;CPU: 0 UID: 0 PID: 932 Comm: insmod Tainted: G        W          6.12.113-tabor-modular #1 
+4,4614,58982410460,-;Tainted: [W]=WARN
+4,4615,58982412125,-;Hardware name: varisys,TABOR e500v2 0x80211151 Tabor
+4,4616,58982416831,-;NIP:  f1b1f238 LR: f1a35ae4 CTR: c00f889c
+4,4617,58982420585,-;REGS: c4e2da40 TRAP: 0700   Tainted: G        W           (6.12.113-tabor-modular)
+4,4618,58982427903,-;MSR:  00029000 <CE,EE,ME>  CR: 28008242  XER: 20000000
+4,4619,58982432810,c;\x0aGPR00: f1a35aa8 c4e2db30 c4e892c0 c60c0000 c60e0450 00000000 00029000 00029000 \x0aGPR08: f1c1a454 c4d1e108 00000000 00001e28 c00f889c 10148fa8 c0005158 00000000 \x0aGPR16: 00000000 00000000 00000000 00000000 08000000 c60c0000 c60c0008 c4229080 \x0aGPR24: f1db0000 c60c0000 c60e0450 c60c0008 00000000 c60cba80 c60cb8d8 c60e0228 
+4,4620,58982461310,-;NIP [f1b1f238] amdgpu_irq_put+0x88/0xa4 [amdgpu]
+4,4621,58982468011,-;LR [f1a35ae4] amdgpu_fence_driver_hw_fini+0x118/0x160 [amdgpu]
+4,4622,58982475907,-;Call Trace:
+4,4623,58982477051,-;[c4e2db30] [c60cba80] 0xc60cba80 (unreliable)
+4,4624,58982481164,-;[c4e2db40] [f1a35aa8] amdgpu_fence_driver_hw_fini+0xdc/0x160 [amdgpu]
+4,4625,58982489676,-;[c4e2db80] [f1d825ac] amdgpu_device_fini_hw+0xb8/0x3d4 [amdgpu]
+4,4626,58982497657,-;[c4e2dbb0] [f1a236d4] amdgpu_driver_load_kms+0x8c/0x90 [amdgpu]
+4,4627,58982505646,-;[c4e2dbd0] [f1a17e1c] amdgpu_pci_probe+0x1cc/0x644 [amdgpu]
+4,4628,58982513285,-;[c4e2dc10] [c072ebf8] pci_device_probe+0xb8/0x184
+4,4629,58982517747,-;[c4e2dc40] [c07cdf08] really_probe+0xd4/0x32c
+4,4630,58982521863,-;[c4e2dc60] [c07ce1fc] __driver_probe_device+0x9c/0x230
+4,4631,58982526756,-;[c4e2dc80] [c07ce4d4] driver_probe_device+0x44/0x13c
+4,4632,58982531477,-;[c4e2dcb0] [c07ce7f0] __driver_attach+0xb4/0x1e4
+4,4633,58982535850,-;[c4e2dcd0] [c07cb2c0] bus_for_each_dev+0x94/0xf8
+4,4634,58982540221,-;[c4e2dd00] [c07ccd44] bus_add_driver+0x184/0x25c
+4,4635,58982544594,-;[c4e2dd30] [c07cf9c8] driver_register+0x8c/0x164
+4,4636,58982548969,-;[c4e2dd50] [c0004d14] do_one_initcall+0x74/0x228
+4,4637,58982553345,-;[c4e2ddd0] [c01164c4] do_init_module+0x60/0x27c
+4,4638,58982557640,-;[c4e2ddf0] [c0118960] init_module_from_file+0x98/0xe4
+4,4639,58982562449,-;[c4e2de70] [c0118d80] sys_finit_module+0x250/0x3b4
+4,4640,58982566996,-;[c4e2dee0] [c00126d0] system_call_exception+0xac/0x17c
+4,4641,58982571892,-;[c4e2df00] [c00170e8] ret_from_syscall+0x0/0x28
+4,4642,58982576182,-;--- interrupt: c00 at 0x1008af18
+4,4643,58982579156,-;NIP:  1008af18 LR: 1000467c CTR: 100616b4
+4,4644,58982582911,-;REGS: c4e2df10 TRAP: 0c00   Tainted: G        W           (6.12.113-tabor-modular)
+4,4645,58982590229,-;MSR:  0002d000 <CE,EE,PR,ME>  CR: 20000428  XER: 00000000
+4,4646,58982595401,c;\x0aGPR00: 00000161 bfd7e680 1014c520 00000003 101114a0 00000000 feff0000 6f005553 \x0aGPR08: 00000004 00000000 2f2f4641 00000002 00000000 10148fa8 c0005158 00000000 \x0aGPR16: 00000000 00000000 00000000 00000000 08000000 100000f4 101410f0 10001308 \x0aGPR24: 00000001 bfd7e9a0 00000002 00000003 bfd7eeed 101114a0 00000054 00000000 
+4,4647,58982623899,-;NIP [1008af18] 0x1008af18
+4,4648,58982626264,-;LR [1000467c] 0x1000467c
+4,4649,58982628541,-;--- interrupt: c00
+4,4650,58982630296,-;Code: 314affff 7d40492d 40a2fff4 7c0004ac 2c0a0000 39200000 41820010 7d234b78 38210010 4e800020 38210010 4bfffc88 <0fe00000> 3920ffea 4bffffe4 3920ffea 
+4,4651,58982643768,-;---[ end trace 0000000000000000 ]---
+4,4652,58982648446,-;------------[ cut here ]------------
+4,4653,58982651795,-;WARNING: CPU: 0 PID: 932 at drivers/gpu/drm/amd/amdgpu/amdgpu_irq.c:629 amdgpu_irq_put+0x88/0xa4 [amdgpu]
+4,4654,58982663458,-;Modules linked in: amdgpu(+) amdxcp drm_exec gpu_sched drm_buddy drm_suballoc_helper drm_ttm_helper ttm drm_display_helper drm_kms_helper drm drm_panel_orientation_quirks backlight [last unloaded: amdgpu]
+4,4655,58982681449,-;CPU: 0 UID: 0 PID: 932 Comm: insmod Tainted: G        W          6.12.113-tabor-modular #1 
+4,4656,58982689556,-;Tainted: [W]=WARN
+4,4657,58982691221,-;Hardware name: varisys,TABOR e500v2 0x80211151 Tabor
+4,4658,58982695928,-;NIP:  f1b1f238 LR: f1ae8dec CTR: f1ae8dcc
+4,4659,58982699681,-;REGS: c4e2da60 TRAP: 0700   Tainted: G        W           (6.12.113-tabor-modular)
+4,4660,58982706999,-;MSR:  00029000 <CE,EE,ME>  CR: 28008242  XER: 20000000
+4,4661,58982711906,c;\x0aGPR00: f1d827d8 c4e2db50 c4e892c0 c60c0000 c60c0808 00000000 00000000 00000007 \x0aGPR08: f1ae88f0 c453dea0 00000000 00001e28 c000cd68 10148fa8 c0005158 00000000 \x0aGPR16: 00000000 00000000 00000000 00000000 08000000 c60c0000 c60c0008 c4229080 \x0aGPR24: f1db0000 00000000 f1eaf474 00000001 c60d0000 c60f0000 c60f26f2 c60c0000 
+4,4662,58982740407,-;NIP [f1b1f238] amdgpu_irq_put+0x88/0xa4 [amdgpu]
+4,4663,58982747107,-;LR [f1ae8dec] gmc_v8_0_hw_fini+0x20/0xc0 [amdgpu]
+4,4664,58982753888,-;Call Trace:
+4,4665,58982755032,-;[c4e2db50] [28008242] 0x28008242 (unreliable)
+4,4666,58982759145,-;[c4e2db60] [c4229000] 0xc4229000
+4,4667,58982762123,-;[c4e2db80] [f1d827d8] amdgpu_device_fini_hw+0x2e4/0x3d4 [amdgpu]
+4,4668,58982770179,-;[c4e2dbb0] [f1a236d4] amdgpu_driver_load_kms+0x8c/0x90 [amdgpu]
+4,4669,58982778181,-;[c4e2dbd0] [f1a17e1c] amdgpu_pci_probe+0x1cc/0x644 [amdgpu]
+4,4670,58982785820,-;[c4e2dc10] [c072ebf8] pci_device_probe+0xb8/0x184
+4,4671,58982790283,-;[c4e2dc40] [c07cdf08] really_probe+0xd4/0x32c
+4,4672,58982794399,-;[c4e2dc60] [c07ce1fc] __driver_probe_device+0x9c/0x230
+4,4673,58982799293,-;[c4e2dc80] [c07ce4d4] driver_probe_device+0x44/0x13c
+4,4674,58982804014,-;[c4e2dcb0] [c07ce7f0] __driver_attach+0xb4/0x1e4
+4,4675,58982808386,-;[c4e2dcd0] [c07cb2c0] bus_for_each_dev+0x94/0xf8
+4,4676,58982812758,-;[c4e2dd00] [c07ccd44] bus_add_driver+0x184/0x25c
+4,4677,58982817130,-;[c4e2dd30] [c07cf9c8] driver_register+0x8c/0x164
+4,4678,58982821505,-;[c4e2dd50] [c0004d14] do_one_initcall+0x74/0x228
+4,4679,58982825880,-;[c4e2ddd0] [c01164c4] do_init_module+0x60/0x27c
+4,4680,58982830175,-;[c4e2ddf0] [c0118960] init_module_from_file+0x98/0xe4
+4,4681,58982834985,-;[c4e2de70] [c0118d80] sys_finit_module+0x250/0x3b4
+4,4682,58982839533,-;[c4e2dee0] [c00126d0] system_call_exception+0xac/0x17c
+4,4683,58982844430,-;[c4e2df00] [c00170e8] ret_from_syscall+0x0/0x28
+4,4684,58982848719,-;--- interrupt: c00 at 0x1008af18
+4,4685,58982851694,-;NIP:  1008af18 LR: 1000467c CTR: 100616b4
+4,4686,58982855448,-;REGS: c4e2df10 TRAP: 0c00   Tainted: G        W           (6.12.113-tabor-modular)
+4,4687,58982862767,-;MSR:  0002d000 <CE,EE,PR,ME>  CR: 20000428  XER: 00000000
+4,4688,58982867937,c;\x0aGPR00: 00000161 bfd7e680 1014c520 00000003 101114a0 00000000 feff0000 6f005553 \x0aGPR08: 00000004 00000000 2f2f4641 00000002 00000000 10148fa8 c0005158 00000000 \x0aGPR16: 00000000 00000000 00000000 00000000 08000000 100000f4 101410f0 10001308 \x0aGPR24: 00000001 bfd7e9a0 00000002 00000003 bfd7eeed 101114a0 00000054 00000000 
+4,4689,58982896436,-;NIP [1008af18] 0x1008af18
+4,4690,58982898801,-;LR [1000467c] 0x1000467c
+4,4691,58982901078,-;--- interrupt: c00
+4,4692,58982902833,-;Code: 314affff 7d40492d 40a2fff4 7c0004ac 2c0a0000 39200000 41820010 7d234b78 38210010 4e800020 38210010 4bfffc88 <0fe00000> 3920ffea 4bffffe4 3920ffea 
+4,4693,58982916305,-;---[ end trace 0000000000000000 ]---
+3,4694,58982920324,-;amdgpu 0001:01:00.0: probe with driver amdgpu failed with error -22
+ SUBSYSTEM=pci
+ DEVICE=+pci:0001:01:00.0
+6,4695,58982928055,-;[drm] amdgpu: ttm finalized
+4,4696,58982930901,-;------------[ cut here ]------------
+4,4697,58982934232,-;WARNING: CPU: 1 PID: 932 at drivers/gpu/drm/amd/amdgpu/amdgpu_i2c.c:223 amdgpu_i2c_destroy+0x50/0x58 [amdgpu]
+4,4698,58982946171,-;Modules linked in: amdgpu(+) amdxcp drm_exec gpu_sched drm_buddy drm_suballoc_helper drm_ttm_helper ttm drm_display_helper drm_kms_helper drm drm_panel_orientation_quirks backlight [last unloaded: amdgpu]
+4,4699,58982964156,-;CPU: 1 UID: 0 PID: 932 Comm: insmod Tainted: G        W          6.12.113-tabor-modular #1 
+4,4700,58982972261,-;Tainted: [W]=WARN
+4,4701,58982973924,-;Hardware name: varisys,TABOR e500v2 0x80211151 Tabor
+4,4702,58982978628,-;NIP:  f1a42c34 LR: f1a42cbc CTR: c07ed2c4
+4,4703,58982982380,-;REGS: c4e2da00 TRAP: 0700   Tainted: G        W           (6.12.113-tabor-modular)
+4,4704,58982989694,-;MSR:  00029000 <CE,EE,ME>  CR: 48000242  XER: 20000000
+4,4705,58982994597,c;\x0aGPR00: f1a42cbc c4e2daf0 c4e892c0 c4fb9800 00000000 00000000 c4e2da7c 00110201 \x0aGPR08: c60c0000 00000001 0d000000 00000aea c07ed2c4 10148fa8 c0005158 00000000 \x0aGPR16: 00000000 00000000 00000000 00000000 08000000 c248f508 c248f734 c248f334 \x0aGPR24: 00000000 101114a0 c4229230 c60d0000 c60f0000 00000000 c60c03c8 c4fb9800 
+4,4706,58983023077,-;NIP [f1a42c34] amdgpu_i2c_destroy+0x50/0x58 [amdgpu]
+4,4707,58983030049,-;LR [f1a42cbc] amdgpu_i2c_fini+0x34/0x5c [amdgpu]
+4,4708,58983036668,-;Call Trace:
+4,4709,58983037812,-;[c4e2daf0] [c60cb8d8] 0xc60cb8d8 (unreliable)
+4,4710,58983041922,-;[c4e2db10] [f1a42cbc] amdgpu_i2c_fini+0x34/0x5c [amdgpu]
+4,4711,58983049242,-;[c4e2db30] [f1a1ca28] amdgpu_device_fini_sw+0x254/0x3e8 [amdgpu]
+4,4712,58983057251,-;[c4e2db70] [f1a25bf4] amdgpu_driver_release_kms+0x1c/0x3c [amdgpu]
+4,4713,58983065437,-;[c4e2db90] [f10f1394] drm_dev_put.part.0+0x60/0x8c [drm]
+4,4714,58983071094,-;[c4e2dbb0] [c07d3f40] release_nodes+0x6c/0xfc
+4,4715,58983075216,-;[c4e2dbe0] [c07d5ab0] devres_release_all+0x9c/0x110
+4,4716,58983079848,-;[c4e2dc20] [c07cd5cc] device_unbind_cleanup+0x18/0x78
+4,4717,58983084652,-;[c4e2dc40] [c07ce070] really_probe+0x23c/0x32c
+4,4718,58983088849,-;[c4e2dc60] [c07ce1fc] __driver_probe_device+0x9c/0x230
+4,4719,58983093741,-;[c4e2dc80] [c07ce4d4] driver_probe_device+0x44/0x13c
+4,4720,58983098458,-;[c4e2dcb0] [c07ce7f0] __driver_attach+0xb4/0x1e4
+4,4721,58983102828,-;[c4e2dcd0] [c07cb2c0] bus_for_each_dev+0x94/0xf8
+4,4722,58983107197,-;[c4e2dd00] [c07ccd44] bus_add_driver+0x184/0x25c
+4,4723,58983111567,-;[c4e2dd30] [c07cf9c8] driver_register+0x8c/0x164
+4,4724,58983115938,-;[c4e2dd50] [c0004d14] do_one_initcall+0x74/0x228
+4,4725,58983120311,-;[c4e2ddd0] [c01164c4] do_init_module+0x60/0x27c
+4,4726,58983124603,-;[c4e2ddf0] [c0118960] init_module_from_file+0x98/0xe4
+4,4727,58983129408,-;[c4e2de70] [c0118d80] sys_finit_module+0x250/0x3b4
+4,4728,58983133953,-;[c4e2dee0] [c00126d0] system_call_exception+0xac/0x17c
+4,4729,58983138848,-;[c4e2df00] [c00170e8] ret_from_syscall+0x0/0x28
+4,4730,58983143135,-;--- interrupt: c00 at 0x1008af18
+4,4731,58983146108,-;NIP:  1008af18 LR: 1000467c CTR: 100616b4
+4,4732,58983149859,-;REGS: c4e2df10 TRAP: 0c00   Tainted: G        W           (6.12.113-tabor-modular)
+4,4733,58983157173,-;MSR:  0002d000 <CE,EE,PR,ME>  CR: 20000428  XER: 00000000
+4,4734,58983162337,c;\x0aGPR00: 00000161 bfd7e680 1014c520 00000003 101114a0 00000000 feff0000 6f005553 \x0aGPR08: 00000004 00000000 2f2f4641 00000002 00000000 10148fa8 c0005158 00000000 \x0aGPR16: 00000000 00000000 00000000 00000000 08000000 100000f4 101410f0 10001308 \x0aGPR24: 00000001 bfd7e9a0 00000002 00000003 bfd7eeed 101114a0 00000054 00000000 
+4,4735,58983190816,-;NIP [1008af18] 0x1008af18
+4,4736,58983193179,-;LR [1000467c] 0x1000467c
+4,4737,58983195454,-;--- interrupt: c00
+4,4738,58983197207,-;Code: 40820030 7fe3fb78 4834b9ed 7fe3fb78 80010024 83e1001c 38210020 7c0803a6 4834bc24 83e1001c 38210020 4e800020 <0fe00000> 4bffffd0 3d20f1db 9421ffe0 
+4,4739,58983210667,-;---[ end trace 0000000000000000 ]---

@@ -1,0 +1,23 @@
+[require]
+GL ES >= 3.0
+GLSL ES >= 3.00
+
+[vertex shader]
+#version 300 es
+void main() {
+  float x = float((gl_VertexID << 1) & 2);
+  float y = float(gl_VertexID & 2);
+  gl_Position = vec4(x * 2.0 - 1.0, y * 2.0 - 1.0, 0.0, 1.0);
+}
+
+[fragment shader]
+#version 300 es
+precision highp float;
+out vec4 color;
+void main() { color = vec4(1.0, 0.0, 0.0, 1.0); }
+
+[test]
+clear color 0.0 0.0 0.0 0.0
+clear
+draw arrays GL_TRIANGLES 0 3
+probe all rgba 1.0 0.0 0.0 1.0

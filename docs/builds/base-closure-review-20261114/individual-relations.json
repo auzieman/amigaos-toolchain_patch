@@ -1,0 +1,313 @@
+{
+  "status": "individual-source-relations-audited",
+  "relation_count": 165,
+  "unsatisfied": [
+    {
+      "source": "libftdi1",
+      "field": "Build-Depends-Arch",
+      "relation": "libboost-test-dev",
+      "reasons": [
+        {
+          "missing": {
+            "pkg": {
+              "package": "relation-probe-7",
+              "version": 1,
+              "architecture": "any",
+              "type": "src",
+              "unsat-dependency": "libboost-test-dev:powerpcspe"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "source": "libftdi1",
+      "field": "Build-Depends-Arch",
+      "relation": "libconfuse-dev",
+      "reasons": [
+        {
+          "missing": {
+            "pkg": {
+              "package": "relation-probe-8",
+              "version": 1,
+              "architecture": "any",
+              "type": "src",
+              "unsat-dependency": "libconfuse-dev:powerpcspe"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "source": "libftdi1",
+      "field": "Build-Depends-Arch",
+      "relation": "libpython3-all-dev",
+      "reasons": [
+        {
+          "missing": {
+            "pkg": {
+              "package": "libpython3-dev",
+              "version": "3.13.5-1",
+              "architecture": "powerpcspe",
+              "unsat-dependency": "libpython3.13-dev:powerpcspe (>= 3.13.5-1~)"
+            },
+            "depchains": [
+              {
+                "depchain": [
+                  {
+                    "package": "relation-probe-9",
+                    "version": 1,
+                    "architecture": "any",
+                    "type": "src",
+                    "depends": "libpython3-all-dev:powerpcspe"
+                  },
+                  {
+                    "package": "libpython3-all-dev",
+                    "version": "3.13.5-1",
+                    "architecture": "powerpcspe",
+                    "depends": "libpython3-dev:powerpcspe (= 3.13.5-1)"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "source": "policykit-1",
+      "field": "Build-Depends",
+      "relation": "dh-sequence-gir",
+      "reasons": [
+        {
+          "missing": {
+            "pkg": {
+              "package": "relation-probe-17",
+              "version": 1,
+              "architecture": "any",
+              "type": "src",
+              "unsat-dependency": "dh-sequence-gir:powerpcspe | dh-sequence-gir:powerpcspe"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "source": "policykit-1",
+      "field": "Build-Depends",
+      "relation": "duktape-dev",
+      "reasons": [
+        {
+          "missing": {
+            "pkg": {
+              "package": "relation-probe-19",
+              "version": 1,
+              "architecture": "any",
+              "type": "src",
+              "unsat-dependency": "duktape-dev:powerpcspe"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "source": "policykit-1",
+      "field": "Build-Depends",
+      "relation": "gir1.2-gio-2.0-dev",
+      "reasons": [
+        {
+          "missing": {
+            "pkg": {
+              "package": "relation-probe-20",
+              "version": 1,
+              "architecture": "any",
+              "type": "src",
+              "unsat-dependency": "gir1.2-gio-2.0-dev:powerpcspe | gir1.2-gio-2.0-dev:powerpcspe"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "source": "policykit-1",
+      "field": "Build-Depends",
+      "relation": "gobject-introspection (>= 1.78.1-9~)",
+      "reasons": [
+        {
+          "missing": {
+            "pkg": {
+              "package": "relation-probe-21",
+              "version": 1,
+              "architecture": "any",
+              "type": "src",
+              "unsat-dependency": "gobject-introspection:powerpcspe (>= 1.78.1-9~)"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "source": "tpm2-tss",
+      "field": "Build-Depends",
+      "relation": "libftdi1-dev",
+      "reasons": [
+        {
+          "missing": {
+            "pkg": {
+              "package": "relation-probe-46",
+              "version": 1,
+              "architecture": "any",
+              "type": "src",
+              "unsat-dependency": "libftdi1-dev:powerpcspe"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "source": "tpm2-tss",
+      "field": "Build-Depends",
+      "relation": "libini-config-dev",
+      "reasons": [
+        {
+          "missing": {
+            "pkg": {
+              "package": "relation-probe-47",
+              "version": 1,
+              "architecture": "any",
+              "type": "src",
+              "unsat-dependency": "libini-config-dev:powerpcspe"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "source": "tpm2-tss",
+      "field": "Build-Depends",
+      "relation": "libtpms-dev",
+      "reasons": [
+        {
+          "missing": {
+            "pkg": {
+              "package": "relation-probe-52",
+              "version": 1,
+              "architecture": "any",
+              "type": "src",
+              "unsat-dependency": "libtpms-dev:powerpcspe"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "source": "tpm2-tss",
+      "field": "Build-Depends",
+      "relation": "uthash-dev",
+      "reasons": [
+        {
+          "missing": {
+            "pkg": {
+              "package": "relation-probe-56",
+              "version": 1,
+              "architecture": "any",
+              "type": "src",
+              "unsat-dependency": "uthash-dev:powerpcspe"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "source": "systemd",
+      "field": "Build-Depends",
+      "relation": "libpolkit-gobject-1-dev <!stage1>",
+      "reasons": [
+        {
+          "missing": {
+            "pkg": {
+              "package": "relation-probe-107",
+              "version": 1,
+              "architecture": "any",
+              "type": "src",
+              "unsat-dependency": "libpolkit-gobject-1-dev:powerpcspe"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "source": "systemd",
+      "field": "Build-Depends",
+      "relation": "libtss2-dev <!stage1>",
+      "reasons": [
+        {
+          "missing": {
+            "pkg": {
+              "package": "relation-probe-109",
+              "version": 1,
+              "architecture": "any",
+              "type": "src",
+              "unsat-dependency": "libtss2-dev:powerpcspe"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "source": "systemd",
+      "field": "Build-Depends",
+      "relation": "libqrencode-dev <!stage1>",
+      "reasons": [
+        {
+          "missing": {
+            "pkg": {
+              "package": "relation-probe-113",
+              "version": 1,
+              "architecture": "any",
+              "type": "src",
+              "unsat-dependency": "libqrencode-dev:powerpcspe"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "source": "systemd",
+      "field": "Build-Depends",
+      "relation": "libpwquality-dev <!stage1>",
+      "reasons": [
+        {
+          "missing": {
+            "pkg": {
+              "package": "relation-probe-115",
+              "version": 1,
+              "architecture": "any",
+              "type": "src",
+              "unsat-dependency": "libpwquality-dev:powerpcspe"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "source": "gnupg2",
+      "field": "Build-Depends",
+      "relation": "libtss2-dev <!pkg.gnupg2.gpgvonly>",
+      "reasons": [
+        {
+          "missing": {
+            "pkg": {
+              "package": "relation-probe-156",
+              "version": 1,
+              "architecture": "any",
+              "type": "src",
+              "unsat-dependency": "libtss2-dev:powerpcspe"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "limit": "Relations checked individually; whole-source coinstallation remains separate Debian audit/sbuild gate"
+}

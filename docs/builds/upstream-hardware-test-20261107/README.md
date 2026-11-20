@@ -56,3 +56,44 @@ source 0x09000000
 For the verified old6.12 kernel instead, use boot-rollback.scr in the fatload
 line. Single-core test is not yet run. Existing saved Linux entry still invokes
 the unchanged normal script; it does not select the single-core variant.
+
+## Build/configuration assurance review
+
+User challenged whether compile success established a correct board build. It
+does not. Working6.12 and candidate7.3 tabor.c are byte-identical (SHA256
+1b4e9b97291266f8af33c5c253a6595ae68dcf0756774c1ee6c046e2f83dafc5),
+as is their compiled DTB. Kbuild/modules and U-Boot payload/CRC verification
+passed, but the kernel remains unqualified on hardware. The candidate is AMD
+drm-amdgpu-next7.3-rc6, not the frozen Debian6.12 package baseline.
+
+Configuration comparison identifies PREEMPT_NONE/PREEMPT_NONE_BUILD in the
+working kernel versus PREEMPT_LAZY/PREEMPT_BUILD/PREEMPTION/PREEMPT_COUNT in
+the candidate. New kernel/Kconfig.preempt restricts PREEMPT_NONE with
+ARCH_NO_PREEMPT and defaults lazy where supported: this is an upstream semantic
+change, not proof that setting an obsolete option will restore old behavior.
+No evidence yet establishes it as the boot failure. CPU/SMP/KUAP/HIGHMEM and
+GIANFAR essentials have no unexplained direct value change in the scoped audit.
+The maxcpus=1 script tests secondary bring-up only; it cannot certify all early
+boot behavior. Keep the known-working6.12 board kernel as accepted baseline.
+
+## User-selected single-core physical attempt
+
+User reported booting the separate7.3 single-core option. Subsequent SSH probes
+returned no route to host. VLC snapshot vlcsnap-2026-11-07-15h08m30s702.png
+again shows successful checksums/decompression/ramdisk and DTB relocation,
+ending Loading Device Tree ... OK without visible Linux output. Cmdline and
+CPU count could not be verified from Linux, so this does not conclusively
+exclude an SMP issue. No observed improvement and no AMDGPU bind. Stop this
+experimental hardware detour and return to verified6.12 using boot-rollback.scr.
+The frozen Trixie baseline and updated userspace/compiler work remain primary.
+
+Verified rollback boot: physical A1222 returned on6.12.113-tabor-modular,
+CPUs0-1 online, taint0, no modules. Restored normal boot/uImage-modular from
+verified6.12 copy, preserving experimental image as boot/uImage-upstream-7.3.
+Original boot.scr hash unchanged. Initial unmount failed because the update
+shell was still inside the mount; after shell exit, separate unmount succeeded.
+Corrected retained cleanup trap to cd / before unmount. No filesystem repair,
+GPU load, userspace install or firmware change. Normal saved Linux boot now
+selects the working6.12 again. Separate single-core script currently refers to
+the normal kernel filename; its7.3 experiment is finished and should not be
+reused as evidence of7.3 after this default restoration.

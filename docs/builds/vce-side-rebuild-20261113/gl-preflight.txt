@@ -1,0 +1,29 @@
+Waffle platform: surfaceless_egl
+Waffle api: gles2
+OpenGL vendor string: AMD
+OpenGL renderer string: AMD Radeon Graphics (radeonsi, polaris11, ACO, DRM 3.61, 6.12.113-tabor-e2e-015)
+OpenGL version string: OpenGL ES 2.0 Mesa 25.0.7
+Usage: /opt/tabor-radeonsi-20261109/usr/bin/kmscube [-ADfMmSsVvx]
+
+options:
+    -A, --atomic             use atomic modesetting and fencing
+    -c, --count              run for the specified number of frames
+    -D, --device=DEVICE      use the given device
+    -f, --format=FOURCC      framebuffer format
+    -M, --mode=MODE          specify mode, one of:
+        smooth    -  smooth shaded cube (default)
+        rgba      -  rgba textured cube
+        nv12-2img -  yuv textured (color conversion in shader)
+        nv12-1img -  yuv textured (single nv12 texture)
+    -m, --modifier=MODIFIER  hardcode the selected modifier
+    -p, --perfcntr=LIST      sample specified performance counters using
+                             the AMD_performance_monitor extension (comma
+                             separated list, shadertoy mode only)
+    -S, --shadertoy=FILE     use specified shadertoy shader
+    -s, --samples=N          use MSAA
+    -V, --video=FILE         video textured cube (comma separated list)
+    -v, --vmode=VMODE        specify the video mode in the format
+                             <mode>[-<vrefresh>]
+    -x, --surfaceless        use surfaceless mode, instead of gbm surface
+/usr/share/libdrm/amdgpu.ids: No such file or directory
+/opt/tabor-radeonsi-20261109/usr/bin/kmscube: unrecognized option '--help'

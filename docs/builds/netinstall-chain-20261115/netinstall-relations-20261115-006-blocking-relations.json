@@ -1,0 +1,772 @@
+[
+  {
+    "source": "glibc",
+    "version": "2.41-12+deb13u4",
+    "field": "Build-Depends",
+    "relation": "binutils-for-host (>= 2.38)",
+    "profiles": "cross,nocheck,nobiarch,pkg.glibc.nodevtools",
+    "reasons": [
+      {
+        "missing": {
+          "pkg": {
+            "package": "probe-glibc-build-depends-21",
+            "version": "1",
+            "architecture": "any,all",
+            "type": "src",
+            "unsat-dependency": "binutils-for-host:powerpcspe (>= 2.38)"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "source": "glibc",
+    "version": "2.41-12+deb13u4",
+    "field": "Build-Depends",
+    "relation": "g++-14-for-host",
+    "profiles": "cross,nocheck,nobiarch,pkg.glibc.nodevtools",
+    "reasons": [
+      {
+        "missing": {
+          "pkg": {
+            "package": "probe-glibc-build-depends-22",
+            "version": "1",
+            "architecture": "any,all",
+            "type": "src",
+            "unsat-dependency": "g++-14-for-host:powerpcspe"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "source": "glibc",
+    "version": "2.41-12+deb13u4",
+    "field": "Build-Depends",
+    "relation": "libgd-dev <!stage1 !stage2>",
+    "profiles": "cross,nocheck,nobiarch,pkg.glibc.nodevtools",
+    "reasons": [
+      {
+        "missing": {
+          "pkg": {
+            "package": "probe-glibc-build-depends-28",
+            "version": "1",
+            "architecture": "any,all",
+            "type": "src",
+            "unsat-dependency": "libgd-dev:powerpcspe"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "source": "apparmor",
+    "version": "4.1.0-1",
+    "field": "Build-Depends",
+    "relation": "apache2-dev <!stage1>",
+    "profiles": "cross,nocheck",
+    "reasons": [
+      {
+        "missing": {
+          "pkg": {
+            "package": "probe-apparmor-build-depends-0",
+            "version": "1",
+            "architecture": "linux-any,all",
+            "type": "src",
+            "unsat-dependency": "apache2-dev:powerpcspe"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "source": "apparmor",
+    "version": "4.1.0-1",
+    "field": "Build-Depends",
+    "relation": "dh-apache2 <!stage1>",
+    "profiles": "cross,nocheck",
+    "reasons": [
+      {
+        "missing": {
+          "pkg": {
+            "package": "probe-apparmor-build-depends-9",
+            "version": "1",
+            "architecture": "linux-any,all",
+            "type": "src",
+            "unsat-dependency": "dh-apache2:powerpcspe | dh-apache2:powerpcspe"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "source": "bluez",
+    "version": "5.82-1.1",
+    "field": "Build-Depends",
+    "relation": "libebook1.2-dev [!i386 !alpha !m68k !ppc64 !sh4 !x32]",
+    "profiles": "cross,nocheck",
+    "reasons": [
+      {
+        "missing": {
+          "pkg": {
+            "package": "probe-bluez-build-depends-4",
+            "version": "1",
+            "architecture": "linux-any,all",
+            "type": "src",
+            "unsat-dependency": "libebook1.2-dev:powerpcspe"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "source": "bluez",
+    "version": "5.82-1.1",
+    "field": "Build-Depends",
+    "relation": "libical-dev",
+    "profiles": "cross,nocheck",
+    "reasons": [
+      {
+        "missing": {
+          "pkg": {
+            "package": "probe-bluez-build-depends-9",
+            "version": "1",
+            "architecture": "linux-any,all",
+            "type": "src",
+            "unsat-dependency": "libical-dev:powerpcspe"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "source": "python3-defaults",
+    "version": "3.13.5-1",
+    "field": "Build-Depends",
+    "relation": "python3-sphinx <!nodoc>",
+    "profiles": "cross,nocheck",
+    "reasons": [
+      {
+        "missing": {
+          "pkg": {
+            "package": "probe-python3-defaults-build-depends-5",
+            "version": "1",
+            "architecture": "any,all",
+            "type": "src",
+            "unsat-dependency": "python3-sphinx:powerpcspe"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "source": "python3-defaults",
+    "version": "3.13.5-1",
+    "field": "Build-Depends",
+    "relation": "html2text (>= 2) <!nodoc>",
+    "profiles": "cross,nocheck",
+    "reasons": [
+      {
+        "missing": {
+          "pkg": {
+            "package": "probe-python3-defaults-build-depends-6",
+            "version": "1",
+            "architecture": "any,all",
+            "type": "src",
+            "unsat-dependency": "html2text:powerpcspe (>= 2)"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "source": "linux-atm",
+    "version": "1:2.5.1-7",
+    "field": "Build-Depends",
+    "relation": "perl",
+    "profiles": "cross,nocheck",
+    "reasons": [
+      {
+        "conflict": {
+          "pkg1": {
+            "package": "perl-base",
+            "version": "5.40.1-6+deb13u1",
+            "architecture": "powerpcspe",
+            "essential": "true",
+            "unsat-conflict": "perl-base"
+          },
+          "pkg2": {
+            "package": "perl-base",
+            "version": "5.40.1-6+deb13u1",
+            "architecture": "amd64",
+            "essential": "true"
+          },
+          "depchain1": [
+            {
+              "depchain": [
+                {
+                  "package": "probe-linux-atm-build-depends-8",
+                  "version": "1",
+                  "architecture": "linux-any",
+                  "type": "src",
+                  "depends": "perl:powerpcspe"
+                },
+                {
+                  "package": "perl",
+                  "version": "5.40.1-6+deb13u1",
+                  "architecture": "powerpcspe",
+                  "depends": "perl-base:powerpcspe (= 5.40.1-6+deb13u1)"
+                }
+              ]
+            }
+          ],
+          "depchain2": [
+            {
+              "depchain": [
+                {
+                  "package": "probe-linux-atm-build-depends-8",
+                  "version": "1",
+                  "architecture": "linux-any",
+                  "type": "src",
+                  "depends": "perl:powerpcspe"
+                },
+                {
+                  "package": "perl",
+                  "version": "5.40.1-6+deb13u1",
+                  "architecture": "powerpcspe",
+                  "depends": "perl-modules-5.40:powerpcspe (>= 5.40.1-6+deb13u1)"
+                },
+                {
+                  "package": "perl-modules-5.40",
+                  "version": "5.40.1-6+deb13u1",
+                  "architecture": "all",
+                  "depends": "perl-base:amd64 (>= 5.40.1-1)"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "source": "tpm2-tss",
+    "version": "4.1.3-1.2",
+    "field": "Build-Depends",
+    "relation": "libftdi1-dev",
+    "profiles": "cross,nocheck",
+    "reasons": [
+      {
+        "missing": {
+          "pkg": {
+            "package": "probe-tpm2-tss-build-depends-10",
+            "version": "1",
+            "architecture": "any,all",
+            "type": "src",
+            "unsat-dependency": "libftdi1-dev:powerpcspe"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "source": "tpm2-tss",
+    "version": "4.1.3-1.2",
+    "field": "Build-Depends",
+    "relation": "libini-config-dev",
+    "profiles": "cross,nocheck",
+    "reasons": [
+      {
+        "missing": {
+          "pkg": {
+            "package": "probe-tpm2-tss-build-depends-11",
+            "version": "1",
+            "architecture": "any,all",
+            "type": "src",
+            "unsat-dependency": "libini-config-dev:powerpcspe"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "source": "corosync",
+    "version": "3.1.9-2+deb13u1",
+    "field": "Build-Depends",
+    "relation": "libknet-dev",
+    "profiles": "cross,nocheck",
+    "reasons": [
+      {
+        "missing": {
+          "pkg": {
+            "package": "probe-corosync-build-depends-5",
+            "version": "1",
+            "architecture": "any,all",
+            "type": "src",
+            "unsat-dependency": "libknet-dev:powerpcspe"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "source": "corosync",
+    "version": "3.1.9-2+deb13u1",
+    "field": "Build-Depends",
+    "relation": "libnozzle-dev",
+    "profiles": "cross,nocheck",
+    "reasons": [
+      {
+        "missing": {
+          "pkg": {
+            "package": "probe-corosync-build-depends-6",
+            "version": "1",
+            "architecture": "any,all",
+            "type": "src",
+            "unsat-dependency": "libnozzle-dev:powerpcspe"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "source": "corosync",
+    "version": "3.1.9-2+deb13u1",
+    "field": "Build-Depends",
+    "relation": "libqb-dev (>= 1.0.3)",
+    "profiles": "cross,nocheck",
+    "reasons": [
+      {
+        "missing": {
+          "pkg": {
+            "package": "probe-corosync-build-depends-7",
+            "version": "1",
+            "architecture": "any,all",
+            "type": "src",
+            "unsat-dependency": "libqb-dev:powerpcspe (>= 1.0.3)"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "source": "corosync",
+    "version": "3.1.9-2+deb13u1",
+    "field": "Build-Depends",
+    "relation": "libsnmp-dev",
+    "profiles": "cross,nocheck",
+    "reasons": [
+      {
+        "missing": {
+          "pkg": {
+            "package": "probe-corosync-build-depends-9",
+            "version": "1",
+            "architecture": "any,all",
+            "type": "src",
+            "unsat-dependency": "libsnmp-dev:powerpcspe"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "source": "dlm",
+    "version": "4.3.0-3",
+    "field": "Build-Depends",
+    "relation": "libcfg-dev (>= 1.99)",
+    "profiles": "cross,nocheck",
+    "reasons": [
+      {
+        "missing": {
+          "pkg": {
+            "package": "probe-dlm-build-depends-1",
+            "version": "1",
+            "architecture": "linux-any",
+            "type": "src",
+            "unsat-dependency": "libcfg-dev:powerpcspe (>= 1.99)"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "source": "dlm",
+    "version": "4.3.0-3",
+    "field": "Build-Depends",
+    "relation": "libcmap-dev (>= 1.99)",
+    "profiles": "cross,nocheck",
+    "reasons": [
+      {
+        "missing": {
+          "pkg": {
+            "package": "probe-dlm-build-depends-2",
+            "version": "1",
+            "architecture": "linux-any",
+            "type": "src",
+            "unsat-dependency": "libcmap-dev:powerpcspe (>= 1.99)"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "source": "dlm",
+    "version": "4.3.0-3",
+    "field": "Build-Depends",
+    "relation": "libcpg-dev (>= 1.99)",
+    "profiles": "cross,nocheck",
+    "reasons": [
+      {
+        "missing": {
+          "pkg": {
+            "package": "probe-dlm-build-depends-3",
+            "version": "1",
+            "architecture": "linux-any",
+            "type": "src",
+            "unsat-dependency": "libcpg-dev:powerpcspe (>= 1.99)"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "source": "dlm",
+    "version": "4.3.0-3",
+    "field": "Build-Depends",
+    "relation": "libquorum-dev (>= 1.99)",
+    "profiles": "cross,nocheck",
+    "reasons": [
+      {
+        "missing": {
+          "pkg": {
+            "package": "probe-dlm-build-depends-4",
+            "version": "1",
+            "architecture": "linux-any",
+            "type": "src",
+            "unsat-dependency": "libquorum-dev:powerpcspe (>= 1.99)"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "source": "dlm",
+    "version": "4.3.0-3",
+    "field": "Build-Depends",
+    "relation": "pacemaker-dev",
+    "profiles": "cross,nocheck",
+    "reasons": [
+      {
+        "missing": {
+          "pkg": {
+            "package": "probe-dlm-build-depends-7",
+            "version": "1",
+            "architecture": "linux-any",
+            "type": "src",
+            "unsat-dependency": "pacemaker-dev:powerpcspe"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "source": "libgd2",
+    "version": "2.3.3-14~deb13u1",
+    "field": "Build-Depends",
+    "relation": "libavif-dev | base-files (<< 11.1~)",
+    "profiles": "cross,nocheck",
+    "reasons": [
+      {
+        "missing": {
+          "pkg": {
+            "package": "probe-libgd2-build-depends-1",
+            "version": "1",
+            "architecture": "any",
+            "type": "src",
+            "unsat-dependency": "libavif-dev:powerpcspe"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "source": "libgd2",
+    "version": "2.3.3-14~deb13u1",
+    "field": "Build-Depends",
+    "relation": "libheif-dev <!pkg.libgd2.noheif> | base-files (<< 11.1~) <!pkg.libgd2.noheif>",
+    "profiles": "cross,nocheck",
+    "reasons": [
+      {
+        "missing": {
+          "pkg": {
+            "package": "probe-libgd2-build-depends-4",
+            "version": "1",
+            "architecture": "any",
+            "type": "src",
+            "unsat-dependency": "libheif-dev:powerpcspe"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "source": "libgd2",
+    "version": "2.3.3-14~deb13u1",
+    "field": "Build-Depends",
+    "relation": "libimagequant-dev",
+    "profiles": "cross,nocheck",
+    "reasons": [
+      {
+        "missing": {
+          "pkg": {
+            "package": "probe-libgd2-build-depends-5",
+            "version": "1",
+            "architecture": "any",
+            "type": "src",
+            "unsat-dependency": "libimagequant-dev:powerpcspe"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "source": "libgd2",
+    "version": "2.3.3-14~deb13u1",
+    "field": "Build-Depends",
+    "relation": "libtiff-dev",
+    "profiles": "cross,nocheck",
+    "reasons": [
+      {
+        "missing": {
+          "pkg": {
+            "package": "probe-libgd2-build-depends-8",
+            "version": "1",
+            "architecture": "any",
+            "type": "src",
+            "unsat-dependency": "libtiff-dev:powerpcspe"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "source": "libgd2",
+    "version": "2.3.3-14~deb13u1",
+    "field": "Build-Depends",
+    "relation": "libwebp-dev",
+    "profiles": "cross,nocheck",
+    "reasons": [
+      {
+        "missing": {
+          "pkg": {
+            "package": "probe-libgd2-build-depends-9",
+            "version": "1",
+            "architecture": "any",
+            "type": "src",
+            "unsat-dependency": "libwebp-dev:powerpcspe"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "source": "systemd",
+    "version": "257.13-1~deb13u1",
+    "field": "Build-Depends",
+    "relation": "libpolkit-gobject-1-dev <!stage1>",
+    "profiles": "cross,nocheck,noinsttest",
+    "reasons": [
+      {
+        "missing": {
+          "pkg": {
+            "package": "probe-systemd-build-depends-46",
+            "version": "1",
+            "architecture": "linux-any,all",
+            "type": "src",
+            "unsat-dependency": "libpolkit-gobject-1-dev:powerpcspe"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "source": "systemd",
+    "version": "257.13-1~deb13u1",
+    "field": "Build-Depends",
+    "relation": "libtss2-dev <!stage1>",
+    "profiles": "cross,nocheck,noinsttest",
+    "reasons": [
+      {
+        "missing": {
+          "pkg": {
+            "package": "probe-systemd-build-depends-48",
+            "version": "1",
+            "architecture": "linux-any,all",
+            "type": "src",
+            "unsat-dependency": "libtss2-dev:powerpcspe"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "source": "systemd",
+    "version": "257.13-1~deb13u1",
+    "field": "Build-Depends",
+    "relation": "libqrencode-dev <!stage1>",
+    "profiles": "cross,nocheck,noinsttest",
+    "reasons": [
+      {
+        "missing": {
+          "pkg": {
+            "package": "probe-systemd-build-depends-52",
+            "version": "1",
+            "architecture": "linux-any,all",
+            "type": "src",
+            "unsat-dependency": "libqrencode-dev:powerpcspe"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "source": "python3.13",
+    "version": "3.13.5-2+deb13u5",
+    "field": "Build-Depends",
+    "relation": "libbluetooth-dev [linux-any] <!pkg.python3.13.nobluetooth>",
+    "profiles": "cross,nocheck,nodoc",
+    "reasons": [
+      {
+        "missing": {
+          "pkg": {
+            "package": "probe-python3.13-build-depends-17",
+            "version": "1",
+            "architecture": "any,all",
+            "type": "src",
+            "unsat-dependency": "libbluetooth-dev:powerpcspe"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "source": "lvm2",
+    "version": "2.03.31-2",
+    "field": "Build-Depends-Arch",
+    "relation": "libcmap-dev",
+    "profiles": "cross,nocheck,pkg.lvm2.nocluster",
+    "reasons": [
+      {
+        "missing": {
+          "pkg": {
+            "package": "probe-lvm2-build-depends-arch-0",
+            "version": "1",
+            "architecture": "linux-any,all",
+            "type": "src",
+            "unsat-dependency": "libcmap-dev:powerpcspe"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "source": "lvm2",
+    "version": "2.03.31-2",
+    "field": "Build-Depends-Arch",
+    "relation": "libcorosync-common-dev",
+    "profiles": "cross,nocheck,pkg.lvm2.nocluster",
+    "reasons": [
+      {
+        "missing": {
+          "pkg": {
+            "package": "probe-lvm2-build-depends-arch-1",
+            "version": "1",
+            "architecture": "linux-any,all",
+            "type": "src",
+            "unsat-dependency": "libcorosync-common-dev:powerpcspe"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "source": "lvm2",
+    "version": "2.03.31-2",
+    "field": "Build-Depends-Arch",
+    "relation": "libcpg-dev",
+    "profiles": "cross,nocheck,pkg.lvm2.nocluster",
+    "reasons": [
+      {
+        "missing": {
+          "pkg": {
+            "package": "probe-lvm2-build-depends-arch-2",
+            "version": "1",
+            "architecture": "linux-any,all",
+            "type": "src",
+            "unsat-dependency": "libcpg-dev:powerpcspe"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "source": "lvm2",
+    "version": "2.03.31-2",
+    "field": "Build-Depends-Arch",
+    "relation": "libdlm-dev (>> 2)",
+    "profiles": "cross,nocheck,pkg.lvm2.nocluster",
+    "reasons": [
+      {
+        "missing": {
+          "pkg": {
+            "package": "probe-lvm2-build-depends-arch-3",
+            "version": "1",
+            "architecture": "linux-any,all",
+            "type": "src",
+            "unsat-dependency": "libdlm-dev:powerpcspe (> 2)"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "source": "lvm2",
+    "version": "2.03.31-2",
+    "field": "Build-Depends-Arch",
+    "relation": "libdlmcontrol-dev",
+    "profiles": "cross,nocheck,pkg.lvm2.nocluster",
+    "reasons": [
+      {
+        "missing": {
+          "pkg": {
+            "package": "probe-lvm2-build-depends-arch-4",
+            "version": "1",
+            "architecture": "linux-any,all",
+            "type": "src",
+            "unsat-dependency": "libdlmcontrol-dev:powerpcspe"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "source": "lvm2",
+    "version": "2.03.31-2",
+    "field": "Build-Depends-Arch",
+    "relation": "libquorum-dev",
+    "profiles": "cross,nocheck,pkg.lvm2.nocluster",
+    "reasons": [
+      {
+        "missing": {
+          "pkg": {
+            "package": "probe-lvm2-build-depends-arch-6",
+            "version": "1",
+            "architecture": "linux-any,all",
+            "type": "src",
+            "unsat-dependency": "libquorum-dev:powerpcspe"
+          }
+        }
+      }
+    ]
+  }
+]

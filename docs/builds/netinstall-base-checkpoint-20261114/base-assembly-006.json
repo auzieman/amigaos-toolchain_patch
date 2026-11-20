@@ -1,0 +1,18 @@
+{
+  "status": "assembly-failed",
+  "archive": "/srv/data1/tabor-build/linux-live-001/archive/snapshots/base-20261114-004",
+  "archive_receipt_sha256": "2c6176eb8c7db3506581a56ba603c90f0fef75df5b511b6f7b6c289d3b60820b",
+  "command": [
+    "/srv/data1/tabor-build/linux-live-001/work/base-boot-probe-20261114-001/mmdebstrap-spe",
+    "--mode=root",
+    "--architectures=powerpcspe",
+    "--variant=minbase",
+    "--include=apt,bash,coreutils,dpkg,base-passwd,passwd,login,debconf,perl-base,libpam-runtime,libpam-modules,libpam-modules-bin,systemd-sysv,udev,util-linux,mount,e2fsprogs,kmod,initramfs-tools,ifupdown,iproute2,dhcpcd-base,openssh-server,gpgv,ca-certificates,locales,less,nano",
+    "tabor-trixie",
+    "/srv/data1/tabor-build/linux-live-001/work/base-assembly-20261114-006/root",
+    "deb [signed-by=/srv/data1/tabor-build/linux-live-001/archive/snapshots/base-20261114-004/keyrings/tabor-archive.gpg] file:/srv/data1/tabor-build/linux-live-001/archive/snapshots/base-20261114-004 tabor-trixie main"
+  ],
+  "QEMU_CPU": "e500v2",
+  "target_booted": false,
+  "exit": 25
+}

@@ -1,0 +1,64 @@
+I: powerpcspe cannot be executed natively, but transparently using qemu-user binfmt emulation
+I: automatically chosen format: directory
+W: Download is performed unsandboxed as root as file /srv/data1/tabor-build/linux-live-001/work/base-boot-probe-20261114-001/installed-root/var/lib/apt/lists/partial couldn't be accessed by user _apt
+I: running apt-get update...
+I: downloading packages with apt...
+Reading package lists...
+Building dependency tree...
+Solving dependencies...
+Some packages could not be installed. This may mean that you have
+requested an impossible situation or if you are using the unstable
+distribution that some required packages have not yet been created
+or been moved out of Incoming.
+The following information may help to resolve the situation:
+
+The following packages have unmet dependencies:
+ base-passwd : Depends: libc6 (>= 2.41) but it is not installable
+               Depends: libdebconfclient0 (>= 0.145) but it is not going to be installed
+               Depends: libselinux1 (>= 3.1~) but it is not going to be installed
+ bash : PreDepends: libc6 (>= 2.41) but it is not installable
+        PreDepends: libtinfo6 (>= 6) but it is not going to be installed
+ coreutils : PreDepends: libacl1 (>= 2.2.23) but it is not going to be installed
+             PreDepends: libattr1 (>= 1:2.4.48) but it is not going to be installed
+             PreDepends: libc6 (>= 2.41) but it is not installable
+             PreDepends: libcap2 (>= 1:2.10) but it is not going to be installed
+             PreDepends: libgmp10 (>= 2:6.3.0+dfsg) but it is not going to be installed
+             PreDepends: libselinux1 (>= 3.1~) but it is not going to be installed
+             PreDepends: libssl3t64 (>= 3.0.0) but it is not going to be installed
+             PreDepends: libsystemd0 (>= 254) but it is not installable
+ dash : PreDepends: libc6 (>= 2.41) but it is not installable
+ debianutils : PreDepends: libc6 (>= 2.41) but it is not installable
+ diffutils : PreDepends: libc6 (>= 2.41) but it is not installable
+ dpkg : PreDepends: libbz2-1.0 but it is not going to be installed
+        PreDepends: libc6 (>= 2.41) but it is not installable
+        PreDepends: liblzma5 (>= 5.4.0) but it is not going to be installed
+        PreDepends: libmd0 (>= 0.0.0) but it is not going to be installed
+        PreDepends: libselinux1 (>= 3.1~) but it is not going to be installed
+        PreDepends: libzstd1 (>= 1.5.5) but it is not going to be installed
+        PreDepends: zlib1g (>= 1:1.1.4) but it is not going to be installed
+ findutils : PreDepends: libc6 (>= 2.41) but it is not installable
+             PreDepends: libselinux1 (>= 3.1~) but it is not going to be installed
+ grep : PreDepends: libc6 (>= 2.41) but it is not installable
+        PreDepends: libpcre2-8-0 (>= 10.32) but it is not going to be installed
+ gzip : PreDepends: libc6 (>= 2.41) but it is not installable
+ mawk : Depends: libc6 (>= 2.41) but it is not installable
+ ncurses-bin : PreDepends: libc6 (>= 2.41) but it is not installable
+               PreDepends: libtinfo6 (>= 6.4+20230603) but it is not going to be installed
+ sed : PreDepends: libacl1 (>= 2.2.23) but it is not going to be installed
+       PreDepends: libc6 (>= 2.41) but it is not installable
+       PreDepends: libselinux1 (>= 3.1~) but it is not going to be installed
+ tar : PreDepends: libacl1 (>= 2.2.23) but it is not going to be installed
+       PreDepends: libc6 (>= 2.41) but it is not installable
+       PreDepends: libselinux1 (>= 3.1~) but it is not going to be installed
+E: Unable to correct problems, you have held broken packages.
+E: The following information from --solver 3.0 may provide additional context:
+   Unable to satisfy dependencies. Reached two conflicting decisions:
+   1. dpkg:powerpcspe=1.22.22 is selected for install
+   2. dpkg:powerpcspe PreDepends libc6 (>= 2.41)
+      but none of the choices are installable:
+      [no choices]
+E: apt download failed: E: apt-get --yes -oDebug::pkgDpkgPm=1 -oDir::Log=/dev/null -oAPT::Keep-Fds::=7 -oDPkg::Tools::options::'cat >&7'::InfoFD=7 -oDpkg::Pre-Install-Pkgs::=cat >&7 -oDebug::NoLocking=1 -oDpkg::Use-Pty=0 -oDPkg::Chroot-Directory= install ?narrow(?or(?archive(^tabor-trixie$),?codename(^tabor-trixie$)),?architecture(powerpcspe),?essential) -oAPT::Status-Fd=<$fd> -oDpkg::Use-Pty=false failed: process exited with 100 and error in console output
+W: hooklistener errored out: E: received eof on socket
+
+I: main() received signal PIPE: waiting for setup...
+E: mmdebstrap failed to run

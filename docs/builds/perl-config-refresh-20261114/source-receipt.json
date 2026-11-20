@@ -1,0 +1,96 @@
+{
+  "status": "debian-source-prepared-not-built",
+  "spec_sha256": "7c5aa865c546a6d33cd81b3c76f87b9bcd14b59f6068d6c6ffba82d2fd42ab29",
+  "recipe_sha256": "9b9a6ca739829c7b238522e9ea2d441fb90bc2a23b2ac8b1227108434ff26b3b",
+  "method": "Debian mmdebstrap buildd root and sbuild unshare apt resolver",
+  "build_architecture": "amd64",
+  "host_architecture": "powerpcspe",
+  "build_profiles": "cross,nocheck",
+  "bootstrap": false,
+  "required_full_rebuild": false,
+  "target_execution": false,
+  "target_installation": false,
+  "boot_image_ready": false,
+  "build_root_only": false,
+  "bootstrap_assembly": false,
+  "binary_nmu": 0,
+  "source_inputs": [
+    {
+      "filename": "perl_5.40.1-6+deb13u1.dsc",
+      "url": "https://snapshot.debian.org/archive/debian/20261102T220000Z/pool/main/p/perl/perl_5.40.1-6+deb13u1.dsc",
+      "size": 2404,
+      "sha256": "92d1cfb32167d77fada7284f1c291de72f93eb896f5cfd58247d020182b403a8"
+    },
+    {
+      "filename": "perl_5.40.1.orig-regen-configure.tar.xz",
+      "url": "https://snapshot.debian.org/archive/debian/20261102T220000Z/pool/main/p/perl/perl_5.40.1.orig-regen-configure.tar.xz",
+      "size": 421056,
+      "sha256": "4ea023d08101443f6ed9dc3bdd9bb5f5e08087678dc9e443d195df22da36209a"
+    },
+    {
+      "filename": "perl_5.40.1.orig.tar.xz",
+      "url": "https://snapshot.debian.org/archive/debian/20261102T220000Z/pool/main/p/perl/perl_5.40.1.orig.tar.xz",
+      "size": 13930924,
+      "sha256": "dfa20c2eef2b4af133525610bbb65dd13777ecf998c9c5b1ccf0d308e732ee3f"
+    },
+    {
+      "filename": "perl_5.40.1-6+deb13u1.debian.tar.xz",
+      "url": "https://snapshot.debian.org/archive/debian/20261102T220000Z/pool/main/p/perl/perl_5.40.1-6+deb13u1.debian.tar.xz",
+      "size": 186360,
+      "sha256": "5ee76db601d6f4638433ab9b0f5bd5cfb15b102a79d902ff282e762becb7e724"
+    }
+  ],
+  "extra_package_inputs": [
+    {
+      "file": "tabor-spe-toolchain_14.2.0+spe5_amd64.deb",
+      "sha256": "26ffb70b80ed99a56a5a8f091efb40162d61786ed00a0e138dea90228c746f3f",
+      "role": "shared read-only installed compiler",
+      "receipt_sha256": "3b84e9688f961b1b30ceb1225fc41c51a1268d7cb80949d31ed70d8aa64c26e1"
+    }
+  ],
+  "commands": [
+    [
+      "dpkg-source",
+      "--no-check",
+      "-x",
+      "/srv/data1/tabor-build/linux-live-001/work/perl-source-prepare-20261114-002/sources/perl_5.40.1-6+deb13u1.dsc",
+      "/srv/data1/tabor-build/linux-live-001/work/perl-source-prepare-20261114-002/sources/patched-source"
+    ],
+    [
+      "git",
+      "-C",
+      "/srv/data1/tabor-build/linux-live-001/work/perl-source-prepare-20261114-002/sources/patched-source",
+      "apply",
+      "--check",
+      "/srv/data1/tabor-build/linux-live-001/submissions/port-perl-base-20261114-002/project/patches/perl/0001-refresh-spe-config-for-perl-5.40.patch"
+    ],
+    [
+      "git",
+      "-C",
+      "/srv/data1/tabor-build/linux-live-001/work/perl-source-prepare-20261114-002/sources/patched-source",
+      "apply",
+      "/srv/data1/tabor-build/linux-live-001/submissions/port-perl-base-20261114-002/project/patches/perl/0001-refresh-spe-config-for-perl-5.40.patch"
+    ],
+    [
+      "dpkg-source",
+      "-b",
+      "/srv/data1/tabor-build/linux-live-001/work/perl-source-prepare-20261114-002/sources/patched-source"
+    ]
+  ],
+  "package": "perl",
+  "source_version": "5.40.1-6+deb13u1",
+  "native_root_receipt_sha256": "8ee155e6af0c7b3ad8fa668ef282f938aaa75384d2e9abe2c1ee3bcb7bde1d05",
+  "native_root_sha256": "7edc91f1ee209a7d4a8d2ed73cf2a804039678eb143dd220e05b6271b17bef22",
+  "upstream_debian_source_version": "5.40.1-6+deb13u1",
+  "patched_source": {
+    "dsc": "sources/debian-patched-output/perl_5.40.1-6+deb13u1.dsc",
+    "sha256": "fad4d45b2ea817b0ad0a7d4649196cc38e897248b0dae4fb7879a57eb4cc6fa2",
+    "patch_sha256": "ef1120e3a1706db41cb1e465051802d46af49d01bdd02755e3a139b3ad75413f",
+    "version": "5.40.1-6+deb13u1",
+    "preserve_debian_version": true
+  },
+  "prepared_source": {
+    "path": "sources/debian-patched-output/perl_5.40.1-6+deb13u1.dsc",
+    "sha256": "fad4d45b2ea817b0ad0a7d4649196cc38e897248b0dae4fb7879a57eb4cc6fa2"
+  }
+}

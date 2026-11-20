@@ -1,0 +1,913 @@
+--- a/src/amd/common/ac_debug.c
++++ b/src/amd/common/ac_debug.c
+@@ -117,7 +117,8 @@
+       return false;
+ 
+    while (fgets(line, sizeof(line), p)) {
+-      char *msg, len;
++      char *msg;
++      size_t len;
+ 
+       if (!line[0] || line[0] == '\n')
+          continue;
+@@ -188,7 +189,11 @@
+                   fault = true;
+             }
+          }
+-         progress = 0;
++         /* Kernel process attribution or other metadata can appear between
++          * the fault header and its address. Keep waiting for the address.
++          */
++         if (fault)
++            progress = 0;
+          break;
+       default:
+          progress = 0;
+--- a/src/amd/common/ac_formats.c
++++ b/src/amd/common/ac_formats.c
+@@ -642,16 +642,19 @@
+       case V_028C70_COLOR_8:
+          return V_028C70_ENDIAN_NONE;
+ 
++      /* Byte arrays use the endian-aware Mesa/pipe layout, as in r600. */
++      case V_028C70_COLOR_8_8:
++      case V_028C70_COLOR_8_8_8_8:
++         return V_028C70_ENDIAN_NONE;
++
+       /* 16-bit buffers. */
+       case V_028C70_COLOR_5_6_5:
+       case V_028C70_COLOR_1_5_5_5:
+       case V_028C70_COLOR_4_4_4_4:
+       case V_028C70_COLOR_16:
+-      case V_028C70_COLOR_8_8:
+          return V_028C70_ENDIAN_8IN16;
+ 
+       /* 32-bit buffers. */
+-      case V_028C70_COLOR_8_8_8_8:
+       case V_028C70_COLOR_2_10_10_10:
+       case V_028C70_COLOR_10_10_10_2:
+       case V_028C70_COLOR_8_24:
+--- a/src/amd/common/nir/ac_nir_create_gs_copy_shader.c
++++ b/src/amd/common/nir/ac_nir_create_gs_copy_shader.c
+@@ -106,7 +106,7 @@
+       }
+ 
+       if (stream_id)
+-         ac_nir_emit_legacy_streamout(&b, stream, info, &out);
++         ac_nir_emit_legacy_streamout(&b, stream, info, &out, gfx_level);
+ 
+       /* This should be after streamout and before exports. */
+       ac_nir_clamp_vertex_color_outputs(&b, &out);
+--- a/src/amd/common/nir/ac_nir_helpers.h
++++ b/src/amd/common/nir/ac_nir_helpers.h
+@@ -167,7 +167,8 @@
+ ac_get_global_ids(nir_builder *b, unsigned num_components, unsigned bit_size);
+ 
+ void
+-ac_nir_emit_legacy_streamout(nir_builder *b, unsigned stream, nir_xfb_info *info, ac_nir_prerast_out *out);
++ac_nir_emit_legacy_streamout(nir_builder *b, unsigned stream, nir_xfb_info *info, ac_nir_prerast_out *out,
++                             enum amd_gfx_level gfx_level);
+ 
+ bool
+ ac_nir_gs_shader_query(nir_builder *b,
+--- a/src/amd/common/nir/ac_nir_lower_legacy_vs.c
++++ b/src/amd/common/nir/ac_nir_lower_legacy_vs.c
+@@ -65,7 +65,7 @@
+    }
+ 
+    if (!disable_streamout && nir->xfb_info)
+-      ac_nir_emit_legacy_streamout(&b, 0, ac_nir_get_sorted_xfb_info(nir), &out);
++      ac_nir_emit_legacy_streamout(&b, 0, ac_nir_get_sorted_xfb_info(nir), &out, gfx_level);
+ 
+    /* This should be after streamout and before exports. */
+    ac_nir_clamp_vertex_color_outputs(&b, &out);
+--- /dev/null
++++ b/src/amd/common/nir/ac_nir_native_vertex.h
+@@ -0,0 +1,40 @@
++/* SPDX-License-Identifier: MIT
++ * Diagnostic GFX8 native CPU vertex/legacy-XFB payload contract.
++ * Internal GPU descriptors, constants and command words have separate contracts.
++ */
++#ifndef AC_NIR_NATIVE_VERTEX_H
++#define AC_NIR_NATIVE_VERTEX_H
++#include "nir_builder.h"
++#include "amd_family.h"
++#include "util/u_debug.h"
++#include "util/u_endian.h"
++
++static inline bool
++ac_nir_native_vertex_enabled(enum amd_gfx_level gfx_level)
++{
++#if UTIL_ARCH_BIG_ENDIAN
++   return gfx_level == GFX8 && debug_get_bool_option("TABOR_NATIVE_VERTEX_DATA", false);
++#else
++   return false;
++#endif
++}
++
++/* Operate on a scalar representation before numeric/format conversion.
++ * Byte-sized channels are identity; larger scalars reverse their own bytes.
++ */
++static inline nir_def *
++ac_nir_native_vertex_scalar(nir_builder *b, nir_def *value)
++{
++   unsigned bits = value->bit_size;
++   assert(value->num_components == 1);
++   assert(bits == 8 || bits == 16 || bits == 32 || bits == 64);
++   if (bits == 8)
++      return value;
++   nir_def *result = nir_imm_intN_t(b, 0, bits);
++   for (unsigned byte = 0; byte < bits / 8; byte++) {
++      nir_def *part = nir_iand_imm(b, nir_ushr_imm(b, value, byte * 8), 0xff);
++      result = nir_ior(b, result, nir_ishl_imm(b, part, bits - 8 - byte * 8));
++   }
++   return result;
++}
++#endif
+--- a/src/amd/common/nir/ac_nir_prerast_utils.c
++++ b/src/amd/common/nir/ac_nir_prerast_utils.c
+@@ -5,6 +5,7 @@
+  */
+ 
+ #include "ac_nir.h"
++#include "ac_nir_native_vertex.h"
+ #include "ac_nir_helpers.h"
+ #include "sid.h"
+ 
+@@ -604,7 +605,8 @@
+ }
+ 
+ void
+-ac_nir_emit_legacy_streamout(nir_builder *b, unsigned stream, nir_xfb_info *info, ac_nir_prerast_out *out)
++ac_nir_emit_legacy_streamout(nir_builder *b, unsigned stream, nir_xfb_info *info, ac_nir_prerast_out *out,
++                             enum amd_gfx_level gfx_level)
+ {
+    nir_def *so_vtx_count = nir_ubfe_imm(b, nir_load_streamout_config_amd(b), 16, 7);
+    nir_def *tid = nir_load_subgroup_invocation(b);
+@@ -650,6 +652,9 @@
+             nir_alu_type base_type = nir_alu_type_get_base_type(output_type[out_comp]);
+             data = nir_convert_to_bit_size(b, data, base_type, 32);
+          }
++
++         if (ac_nir_native_vertex_enabled(gfx_level))
++            data = ac_nir_native_vertex_scalar(b, data);
+ 
+          assert(out_comp >= output->component_offset);
+          const unsigned store_comp = out_comp - output->component_offset;
+--- a/src/amd/compiler/aco_interface.cpp
++++ b/src/amd/compiler/aco_interface.cpp
+@@ -7,6 +7,8 @@
+ #include "aco_interface.h"
+ 
+ #include "aco_ir.h"
++#include "nir_builder.h"
++#include "util/u_endian.h"
+ 
+ #include "util/memstream.h"
+ 
+@@ -18,6 +20,55 @@
+ using namespace aco;
+ 
+ namespace {
++
++#if UTIL_ARCH_BIG_ENDIAN
++/* NIR large-constant storage is host-native. Unlike executable words, it
++ * remains a byte section through ACO assembly and upload. Decode each loaded
++ * scalar at its declared width; a whole-blob dword swap would corrupt mixed
++ * 8/16/32/64-bit layouts.
++ */
++static nir_def*
++reverse_constant_dword(nir_builder* b, nir_def* value)
++{
++   nir_def* lo = nir_ior(b, nir_ishl_imm(b, value, 24),
++                       nir_ishl_imm(b, nir_iand_imm(b, value, 0xff00), 8));
++   nir_def* hi = nir_ior(b, nir_ushr_imm(b, value, 24),
++                       nir_ushr_imm(b, nir_iand_imm(b, value, 0xff0000), 8));
++   return nir_ior(b, lo, hi);
++}
++
++static bool
++decode_native_constant(nir_builder* b, nir_instr* instr, void*)
++{
++   if (instr->type != nir_instr_type_intrinsic)
++      return false;
++   nir_intrinsic_instr* load = nir_instr_as_intrinsic(instr);
++   if (load->intrinsic != nir_intrinsic_load_constant || load->def.bit_size <= 8)
++      return false;
++
++   b->cursor = nir_after_instr(instr);
++   nir_def* decoded[NIR_MAX_VEC_COMPONENTS];
++   for (unsigned i = 0; i < load->def.num_components; i++) {
++      nir_def* value = nir_channel(b, &load->def, i);
++      if (load->def.bit_size == 64) {
++         nir_def* lo = nir_unpack_64_2x32_split_x(b, value);
++         nir_def* hi = nir_unpack_64_2x32_split_y(b, value);
++         decoded[i] = nir_pack_64_2x32_split(b, reverse_constant_dword(b, hi),
++                                           reverse_constant_dword(b, lo));
++      } else if (load->def.bit_size == 16) {
++         value = nir_u2u32(b, value);
++         decoded[i] = nir_u2u16(b, nir_ior(b, nir_ishl_imm(b, value, 8),
++                                           nir_ushr_imm(b, value, 8)));
++      } else {
++         assert(load->def.bit_size == 32);
++         decoded[i] = reverse_constant_dword(b, value);
++      }
++   }
++   nir_def* result = nir_vec(b, decoded, load->def.num_components);
++   nir_def_rewrite_uses_after(&load->def, result, result->parent_instr);
++   return true;
++}
++#endif
+ 
+ static const std::array<aco_compiler_statistic_info, aco_num_statistics> statistic_infos = []()
+ {
+@@ -267,8 +318,26 @@
+    program->debug.func = options->debug.func;
+    program->debug.private_data = options->debug.private_data;
+ 
++   /* Do not mutate shared/cached NIR or apply a decode twice on variants. */
++#if UTIL_ARCH_BIG_ENDIAN
++   void* native_constant_ctx = ralloc_context(NULL);
++   std::vector<nir_shader*> decoded_shaders;
++   if (options->is_opengl) {
++      for (unsigned i = 0; i < shader_count; i++) {
++         nir_shader* nir = nir_shader_clone(native_constant_ctx, shaders[i]);
++         if (nir_shader_instructions_pass(nir, decode_native_constant,
++                                          nir_metadata_control_flow, NULL))
++            nir_divergence_analysis(nir);
++         decoded_shaders.push_back(nir);
++      }
++      shaders = decoded_shaders.data();
++   }
++#endif
+    /* Instruction Selection */
+    select_program(program.get(), shader_count, shaders, &config, options, info, args);
++#if UTIL_ARCH_BIG_ENDIAN
++   /* Cloned NIR remains alive until the binary has been constructed. */
++#endif
+ 
+    std::string llvm_ir = aco_postprocess_shader(options, program);
+ 
+@@ -296,6 +365,9 @@
+                    program->statistics, stats_size, exec_size, code.data(), code.size(),
+                    symbols.data(), symbols.size(), program->debug_info.data(),
+                    program->debug_info.size());
++#if UTIL_ARCH_BIG_ENDIAN
++   ralloc_free(native_constant_ctx);
++#endif
+ }
+ 
+ void
+--- a/src/amd/compiler/aco_ir.h
++++ b/src/amd/compiler/aco_ir.h
+@@ -141,14 +141,26 @@
+    /* matches encoding of the MODE register */
+    union {
+       struct {
++#if UTIL_ARCH_BIG_ENDIAN
++         unsigned denorm16_64 : 2;
++         unsigned denorm32 : 2;
++         fp_round round16_64 : 2;
++         fp_round round32 : 2;
++#else
+          fp_round round32 : 2;
+          fp_round round16_64 : 2;
+          unsigned denorm32 : 2;
+          unsigned denorm16_64 : 2;
++#endif
+       };
+       struct {
++#if UTIL_ARCH_BIG_ENDIAN
++         uint8_t denorm : 4;
++         uint8_t round : 4;
++#else
+          uint8_t round : 4;
+          uint8_t denorm : 4;
++#endif
+       };
+       uint8_t val = 0;
+    };
+--- a/src/amd/drm-shim/amdgpu_noop_drm_shim.c
++++ b/src/amd/drm-shim/amdgpu_noop_drm_shim.c
+@@ -12,9 +12,49 @@
+ #include "drm-uapi/amdgpu_drm.h"
+ #include "util/log.h"
+ 
++#include <stdio.h>
++#include <unistd.h>
++#include "util/u_atomic.h"
++
+ static const struct amdgpu_device *amdgpu_dev;
+ 
+ bool drm_shim_driver_prefers_first_render_node = true;
++
++/* Offline no-op backend only. Record raw CPU-visible storage at submit;
++ * no GPU emulation or interpretation. Prefixes are explicitly bounded.
++ */
++static int
++amdgpu_capture_cs(int fd, unsigned long request, void *arg)
++{
++   const char *dir = getenv("TABOR_BO_CAPTURE_DIR");
++   if (!dir)
++      return 0;
++   static unsigned serial;
++   unsigned id = p_atomic_inc_return(&serial);
++   struct shim_fd *shim_fd = drm_shim_fd_lookup(fd);
++   mtx_lock(&shim_fd->handle_lock);
++   hash_table_foreach(shim_fd->handles, entry) {
++      struct shim_bo *bo = entry->data;
++      unsigned handle = (uintptr_t)entry->key;
++      unsigned count = MIN2(bo->size, 65536);
++      unsigned char *data = calloc(1, count);
++      if (!data)
++         continue;
++      ssize_t got = pread(shim_device.mem_fd, data, count, bo->mem_addr);
++      if (got >= 0) {
++         char path[1024];
++         snprintf(path, sizeof(path), "%s/cs-%u-bo-%u-size-%u.bin", dir, id, handle, bo->size);
++         FILE *f = fopen(path, "wb");
++         if (f) {
++            fwrite(data, 1, count, f);
++            fclose(f);
++         }
++      }
++      free(data);
++   }
++   mtx_unlock(&shim_fd->handle_lock);
++   return 0;
++}
+ 
+ static int
+ amdgpu_ioctl_noop(int fd, unsigned long request, void *arg)
+@@ -184,7 +224,7 @@
+    [DRM_AMDGPU_GEM_MMAP] = amdgpu_ioctl_gem_mmap,
+    [DRM_AMDGPU_CTX] = amdgpu_ioctl_noop,
+    [DRM_AMDGPU_BO_LIST] = amdgpu_ioctl_noop,
+-   [DRM_AMDGPU_CS] = amdgpu_ioctl_noop,
++   [DRM_AMDGPU_CS] = amdgpu_capture_cs,
+    [DRM_AMDGPU_INFO] = amdgpu_ioctl_info,
+    [DRM_AMDGPU_GEM_METADATA] = amdgpu_ioctl_noop,
+    [DRM_AMDGPU_GEM_WAIT_IDLE] = amdgpu_ioctl_noop,
+--- a/src/gallium/drivers/radeonsi/si_clear.c
++++ b/src/gallium/drivers/radeonsi/si_clear.c
+@@ -1109,11 +1109,17 @@
+    else if (!util_format_has_stencil(util_format_description(zsbuf->format)))
+       buffers &= ~PIPE_CLEAR_STENCIL;
+ 
++   if (getenv("TABOR_POLARIS11_LE_IB"))
++      fprintf(stderr, "TABOR_CLEAR_PATH before_fast=%x\n", buffers);
+    si_fast_clear(sctx, &buffers, color, depth, stencil);
++   if (getenv("TABOR_POLARIS11_LE_IB"))
++      fprintf(stderr, "TABOR_CLEAR_PATH after_fast=%x\n", buffers);
+    if (!buffers)
+       return; /* all buffers have been cleared */
+ 
+    si_fb_clear_via_compute(sctx, &buffers, color);
++   if (getenv("TABOR_POLARIS11_LE_IB"))
++      fprintf(stderr, "TABOR_CLEAR_PATH after_compute=%x\n", buffers);
+    if (!buffers)
+       return; /* all buffers have been cleared */
+ 
+--- a/src/gallium/drivers/radeonsi/si_debug.c
++++ b/src/gallium/drivers/radeonsi/si_debug.c
+@@ -12,6 +12,7 @@
+ #include "sid_tables.h"
+ #include "tgsi/tgsi_from_mesa.h"
+ #include "util/u_dump.h"
++#include "util/u_endian.h"
+ #include "util/u_log.h"
+ #include "util/u_memory.h"
+ #include "util/u_process.h"
+@@ -657,7 +658,17 @@
+       unsigned gpu_dw_offset = chunk->slot_remap(i) * chunk->element_dw_size;
+       const char *list_note = chunk->gpu_list ? "GPU list" : "CPU list";
+       uint32_t *cpu_list = chunk->list + cpu_dw_offset;
+-      uint32_t *gpu_list = chunk->gpu_list ? chunk->gpu_list + gpu_dw_offset : cpu_list;
++      /* GPU descriptors are serialized LE words; the CPU backup is native.
++       * Decode before register formatting and semantic comparison on BE hosts.
++       */
++      uint32_t decoded_gpu_list[16];
++      uint32_t *gpu_list = cpu_list;
++      assert(chunk->element_dw_size <= ARRAY_SIZE(decoded_gpu_list));
++      if (chunk->gpu_list) {
++         for (unsigned j = 0; j < chunk->element_dw_size; j++)
++            decoded_gpu_list[j] = util_le32_to_cpu(chunk->gpu_list[gpu_dw_offset + j]);
++         gpu_list = decoded_gpu_list;
++      }
+ 
+       fprintf(f, COLOR_GREEN "%s%s slot %u (%s):" COLOR_RESET "\n", chunk->shader_name,
+               chunk->elem_name, i, list_note);
+--- a/src/gallium/drivers/radeonsi/si_get.c
++++ b/src/gallium/drivers/radeonsi/si_get.c
+@@ -11,6 +11,7 @@
+ #include "radeon_vce.h"
+ #include "radeon_video.h"
+ #include "si_pipe.h"
++#include "ac_nir_native_vertex.h"
+ #include "util/u_cpu_detect.h"
+ #include "util/u_screen.h"
+ #include "util/u_video.h"
+@@ -1310,7 +1311,10 @@
+    caps->shader_atomic_int64 = true;
+    caps->frontend_noop = true;
+    caps->demote_to_helper_invocation = true;
+-   caps->prefer_real_buffer_in_constbuf0 = true;
++   /* Native BE constants must pass through si_upload_const_buffer, which
++    * serializes LE32. The state-tracker mapped-buffer shortcut copies native bytes.
++    */
++   caps->prefer_real_buffer_in_constbuf0 = !UTIL_ARCH_BIG_ENDIAN;
+    caps->compute_shader_derivatives = true;
+    caps->image_atomic_inc_wrap = true;
+    caps->image_store_formatted = true;
+@@ -1337,7 +1341,11 @@
+    caps->texture_transfer_modes =
+       PIPE_TEXTURE_TRANSFER_BLIT | PIPE_TEXTURE_TRANSFER_COMPUTE;
+ 
+-   caps->draw_vertex_state = !(sscreen->debug_flags & DBG(NO_FAST_DISPLAY_LIST));
++   /* The display-list fast path requires fix_fetch_always == 0. Keep
++    * native vertex decoding on the normal path, which carries its format key.
++    */
++   caps->draw_vertex_state = !(sscreen->debug_flags & DBG(NO_FAST_DISPLAY_LIST)) &&
++                             !ac_nir_native_vertex_enabled(sscreen->info.gfx_level);
+ 
+    caps->shader_samples_identical =
+       sscreen->info.gfx_level < GFX11 && !(sscreen->debug_flags & DBG(NO_FMASK));
+--- a/src/gallium/drivers/radeonsi/si_nir_lower_vs_inputs.c
++++ b/src/gallium/drivers/radeonsi/si_nir_lower_vs_inputs.c
+@@ -7,6 +7,7 @@
+ #include "nir_builder.h"
+ 
+ #include "ac_nir.h"
++#include "ac_nir_native_vertex.h"
+ #include "si_shader_internal.h"
+ #include "si_state.h"
+ #include "si_pipe.h"
+@@ -227,13 +228,23 @@
+       }
+    }
+ 
++   bool native_vertex = ac_nir_native_vertex_enabled(gfx_level);
++   if (native_vertex) {
++      /* Load scalar channels separately so byte arrays and packed formats keep
++       * their format-defined ordering. Doubles are two dwords in memory.
++       */
++      load_log_size = MIN2(log_size, 2);
++      load_num_channels = log_size == 3 ?
++         (format == AC_FETCH_FORMAT_FLOAT ? 2 * num_channels : 1) : num_channels;
++   }
++
+    int log_recombine = 0;
+-   if ((gfx_level == GFX6 || gfx_level >= GFX10) && !known_aligned) {
++   if (!native_vertex && (gfx_level == GFX6 || gfx_level >= GFX10) && !known_aligned) {
+       /* Avoid alignment restrictions by loading one byte at a time. */
+       load_num_channels <<= load_log_size;
+       log_recombine = load_log_size;
+       load_log_size = 0;
+-   } else if (load_num_channels == 2 || load_num_channels == 4) {
++   } else if (!native_vertex && (load_num_channels == 2 || load_num_channels == 4)) {
+       log_recombine = -util_logbase2(load_num_channels);
+       load_num_channels = 1;
+       load_log_size += -log_recombine;
+@@ -247,6 +258,18 @@
+       nir_def *zero = nir_imm_int(b, 0);
+ 
+       loads[i] = nir_load_buffer_amd(b, num_channels, bit_size, rsrc, zero, soffset, vindex);
++   }
++
++   if (native_vertex) {
++      for (unsigned i = 0; i < load_num_channels; i++)
++         loads[i] = ac_nir_native_vertex_scalar(b, loads[i]);
++      if (log_size == 3 && format == AC_FETCH_FORMAT_FLOAT) {
++         for (unsigned i = 0; i < load_num_channels; i += 2) {
++            nir_def *tmp = loads[i];
++            loads[i] = loads[i + 1];
++            loads[i + 1] = tmp;
++         }
++      }
+    }
+ 
+    if (log_recombine > 0) {
+@@ -449,6 +472,9 @@
+     */
+    bool opencode = key->ge.mono.vs_fetch_opencode & (1 << input_index);
+    union si_vs_fix_fetch fix_fetch = key->ge.mono.vs_fix_fetch[input_index];
++   /* The producer records native fetch conversion in the populated shader key.
++    * Provisional variants have no format metadata and must keep typed loads.
++    */
+    if (opencode ||
+        (fix_fetch.u.log_size == 3 && fix_fetch.u.format == AC_FETCH_FORMAT_FLOAT) ||
+        fix_fetch.u.log_size == 2) {
+--- a/src/gallium/drivers/radeonsi/si_perfcounter.c
++++ b/src/gallium/drivers/radeonsi/si_perfcounter.c
+@@ -375,7 +375,7 @@
+       struct si_query_counter *counter = &query->counters[i];
+ 
+       for (j = 0; j < counter->qwords; ++j) {
+-         uint32_t value = results[counter->base + j * counter->stride];
++         uint32_t value = util_le64_to_cpu(results[counter->base + j * counter->stride]);
+          result->batch[i].u64 += value;
+       }
+    }
+--- a/src/gallium/drivers/radeonsi/si_query.c
++++ b/src/gallium/drivers/radeonsi/si_query.c
+@@ -599,8 +599,8 @@
+       for (j = 0; j < num_results; j++) {
+          for (i = 0; i < max_rbs; i++) {
+             if (!(enabled_rb_mask & (1ull << i))) {
+-               results[(i * 4) + 1] = 0x80000000;
+-               results[(i * 4) + 3] = 0x80000000;
++               results[(i * 4) + 1] = util_cpu_to_le32(0x80000000);
++               results[(i * 4) + 3] = util_cpu_to_le32(0x80000000);
+             }
+          }
+          results += 4 * max_rbs;
+@@ -1351,8 +1351,10 @@
+    uint32_t *current_result = (uint32_t *)map;
+    uint64_t start, end;
+ 
+-   start = (uint64_t)current_result[start_index] | (uint64_t)current_result[start_index + 1] << 32;
+-   end = (uint64_t)current_result[end_index] | (uint64_t)current_result[end_index + 1] << 32;
++   start = (uint64_t)util_le32_to_cpu(current_result[start_index]) |
++           (uint64_t)util_le32_to_cpu(current_result[start_index + 1]) << 32;
++   end = (uint64_t)util_le32_to_cpu(current_result[end_index]) |
++         (uint64_t)util_le32_to_cpu(current_result[end_index + 1]) << 32;
+ 
+    if (!test_status_bit || ((start & 0x8000000000000000UL) && (end & 0x8000000000000000UL))) {
+       return end - start;
+@@ -1385,7 +1387,7 @@
+       result->u64 += si_query_read_result(buffer, 0, 2, false);
+       break;
+    case PIPE_QUERY_TIMESTAMP:
+-      result->u64 = *(uint64_t *)buffer;
++      result->u64 = util_le64_to_cpu(*(uint64_t *)buffer);
+       break;
+    case PIPE_QUERY_PRIMITIVES_EMITTED:
+       /* SAMPLE_STREAMOUTSTATS stores this structure:
+--- a/src/gallium/drivers/radeonsi/si_shader.c
++++ b/src/gallium/drivers/radeonsi/si_shader.c
+@@ -982,6 +982,34 @@
+                                struct pipe_resource *staging,
+                                unsigned staging_offset)
+ {
++   /* CPU-only offline qualification. The no-op DRM backend executes no GPU
++    * commands; retain exact publication bytes and native scalar metadata.
++    */
++   const char *capture_dir = getenv("TABOR_SHADER_CAPTURE_DIR");
++   if (capture_dir && shader->binary.type == SI_SHADER_BINARY_RAW) {
++      static unsigned capture_serial;
++      unsigned serial = p_atomic_inc_return(&capture_serial);
++      int stage = shader->selector ? shader->selector->stage : -1;
++      char path[1024];
++      snprintf(path, sizeof(path), "%s/upload-%u-stage-%d.bin", capture_dir, serial, stage);
++      FILE *capture = fopen(path, "wb");
++      if (capture) {
++         fwrite(code, 1, code_size, capture);
++         fclose(capture);
++         snprintf(path, sizeof(path), "%s/upload-%u-stage-%d.json", capture_dir, serial, stage);
++         capture = fopen(path, "w");
++         if (capture) {
++            fprintf(capture, "{\"stage\":%d,\"bytes\":%u,\"sgprs\":%u,\"vgprs\":%u,\"float_mode\":%u,\"lds_size\":%u,\"scratch_bytes_per_wave\":%u}\n",
++                    stage, code_size, shader->config.num_sgprs, shader->config.num_vgprs,
++                    shader->config.float_mode, shader->config.lds_size,
++                    shader->config.scratch_bytes_per_wave);
++            fclose(capture);
++         }
++      } else {
++         fprintf(stderr, "TABOR_SHADER_CAPTURE failed: %s\n", path);
++      }
++   }
++
+    if (sscreen->debug_flags & DBG(SQTT)) {
+       /* Remember the uploaded code */
+       shader->binary.uploaded_code_size = code_size;
+@@ -1001,17 +1029,42 @@
+       si_barrier_after_simple_buffer_op(upload_ctx, 0, &shader->bo->b.b, staging);
+       upload_ctx->barrier_flags |= SI_BARRIER_INV_ICACHE | SI_BARRIER_INV_L2;
+ 
+-#if 0 /* debug: validate whether the copy was successful */
+-      uint32_t *dst_binary = malloc(binary_size);
+-      uint32_t *src_binary = (uint32_t*)code;
+-      pipe_buffer_read(&upload_ctx->b, &shader->bo->b.b, 0, binary_size, dst_binary);
+-      puts("dst_binary == src_binary:");
+-      for (unsigned i = 0; i < binary_size / 4; i++) {
+-         printf("   %08x == %08x\n", dst_binary[i], src_binary[i]);
+-      }
+-      free(dst_binary);
+-      exit(0);
+-#endif
++      /* Opt-in byte-contract validation: compare the final GPU BO with the
++       * serialized staging bytes before any draw may consume this shader.
++       * This deliberately uses the normal readback/transfer path and is not
++       * a passive observation or a conversion of the returned raw bytes.
++       */
++      if (getenv("TABOR_VERIFY_SHADER_UPLOAD")) {
++         uint8_t *readback = malloc(binary_size);
++         if (!readback) {
++            fprintf(stderr, "TABOR_SHADER_READBACK allocation failed\n");
++            exit(EXIT_FAILURE);
++         }
++         pipe_buffer_read(&upload_ctx->b, &shader->bo->b.b, 0, binary_size, readback);
++         unsigned first = 0;
++         while (first < binary_size && readback[first] == ((uint8_t *)code)[first])
++            first++;
++         fprintf(stderr,
++                 "TABOR_SHADER_READBACK va=0x%llx bytes=%u match=%u first_mismatch=%u\n",
++                 (unsigned long long)shader->gpu_address, binary_size,
++                 first == binary_size, first);
++         const char *dir = getenv("TABOR_SHADER_CAPTURE_DIR");
++         if (dir) {
++            char path[1024];
++            snprintf(path, sizeof(path), "%s/readback-%llx.bin", dir,
++                     (unsigned long long)shader->gpu_address);
++            FILE *f = fopen(path, "wb");
++            if (!f || fwrite(readback, 1, binary_size, f) != binary_size) {
++               fprintf(stderr, "TABOR_SHADER_READBACK capture failed\n");
++               exit(EXIT_FAILURE);
++            }
++            fclose(f);
++         }
++         free(readback);
++         if (first != binary_size)
++            exit(EXIT_FAILURE);
++      }
++
+ 
+       si_put_aux_context_flush(&sscreen->aux_context.shader_upload);
+       pipe_resource_reference(&staging, NULL);
+@@ -1122,11 +1175,40 @@
+                                 scratch_va, const_offset);
+       }
+ 
++#if UTIL_ARCH_BIG_ENDIAN
++      /* ACO raw instructions and symbol fixups are CPU-native words.
++       * Serialize only executable words after relocation. Constant-data
++       * bytes and cached CPU-side binaries retain their own layouts.
++       */
++      assert(bin[i]->exec_size % 4 == 0);
++      uint32_t *exec = (uint32_t *)(rx_ptr + exec_offset);
++      for (unsigned j = 0; j < bin[i]->exec_size / 4; j++)
++         exec[j] = util_cpu_to_le32(exec[j]);
++#endif
++
+       exec_offset += bin[i]->exec_size;
+ 
+       unsigned data_size = bin[i]->code_size - bin[i]->exec_size;
+       if (data_size) {
+          memcpy(rx_ptr + data_offset, bin[i]->code_buffer + bin[i]->exec_size, data_size);
++#if UTIL_ARCH_BIG_ENDIAN
++         /* ACO puts five native s_code_end words after exec_size for full
++          * shaders with append_endpgm. They precede the raw constant bytes;
++          * the executable-prefix loop above does not cover them. Shader
++          * parts include their markers in exec_size and are already encoded.
++          */
++         struct si_shader *owner = bin[i] == &shader->binary ? shader : shader->previous_stage;
++         if (owner && bin[i] == &owner->binary &&
++             (owner->selector->stage != MESA_SHADER_FRAGMENT || owner->is_monolithic)) {
++            assert(data_size >= 5 * sizeof(uint32_t));
++            const uint32_t *native = (const uint32_t *)(bin[i]->code_buffer + bin[i]->exec_size);
++            uint32_t *gpu = (uint32_t *)(rx_ptr + data_offset);
++            for (unsigned j = 0; j < 5; j++) {
++               assert(native[j] == 0xbf9f0000u);
++               gpu[j] = util_cpu_to_le32(native[j]);
++            }
++         }
++#endif
+          data_offset += data_size;
+       }
+    }
+--- a/src/gallium/drivers/radeonsi/si_state.c
++++ b/src/gallium/drivers/radeonsi/si_state.c
+@@ -5,6 +5,7 @@
+  */
+ 
+ #include "si_build_pm4.h"
++#include "ac_nir_native_vertex.h"
+ #include "si_query.h"
+ #include "si_shader_internal.h"
+ #include "sid.h"
+@@ -4546,7 +4547,11 @@
+       bool check_alignment =
+             log_hw_load_size >= 1 &&
+             (sscreen->info.gfx_level == GFX6 || sscreen->info.gfx_level >= GFX10);
+-      bool opencode = sscreen->options.vs_fetch_always_opencode;
++      /* Native payload decoding also needs complete format metadata in the
++       * shader key, including formats that normally need no fetch fixup.
++       */
++      bool opencode = sscreen->options.vs_fetch_always_opencode ||
++                      ac_nir_native_vertex_enabled(sscreen->info.gfx_level);
+ 
+       if (check_alignment && ((elements[i].src_offset & ((1 << log_hw_load_size) - 1)) != 0 ||
+                               elements[i].src_stride & 3))
+@@ -4599,7 +4604,7 @@
+       }
+       void *map =
+          sscreen->ws->buffer_map(sscreen->ws, v->instance_divisor_factor_buffer->buf, NULL, PIPE_MAP_WRITE);
+-      memcpy(map, divisor_factors, num_divisors * sizeof(divisor_factors[0]));
++      util_memcpy_cpu_to_le32(map, divisor_factors, num_divisors * sizeof(divisor_factors[0]));
+    }
+    return v;
+ }
+--- a/src/gallium/drivers/radeonsi/si_state_draw.cpp
++++ b/src/gallium/drivers/radeonsi/si_state_draw.cpp
+@@ -1941,6 +1941,15 @@
+ 
+          sctx->vertex_buffers_dirty = false;
+       }
++      /* Inline descriptors remain native PM4 payload until CS publication.
++       * Only the separate shader-fetched descriptor table is GPU LE memory.
++       * Both normal draw and draw_vertex_state writers converge here.
++       */
++      if (alloc_size) {
++         unsigned num_dw = (count - count_in_user_sgprs) * 4;
++         for (unsigned dw = 0; dw < num_dw; dw++)
++            ptr[dw] = util_cpu_to_le32(ptr[dw]);
++      }
+    }
+ 
+    return true;
+--- a/src/gallium/winsys/amdgpu/drm/amdgpu_cs.cpp
++++ b/src/gallium/winsys/amdgpu/drm/amdgpu_cs.cpp
+@@ -10,6 +10,8 @@
+ #include "util/detect_os.h"
+ #include "amdgpu_winsys.h"
+ #include "util/os_time.h"
++#include "util/u_debug.h"
++#include "util/u_math.h"
+ #include <inttypes.h>
+ #include <stdio.h>
+ 
+@@ -24,6 +26,56 @@
+ #define ENODATA ECONNREFUSED
+ #endif
+ 
++/* Opt-in diagnostic paired with kernel polaris11_le_user_ib=1.
++ * Keep CPU construction and chain-size fixups native until publication.
++ * Applies to GFX and auxiliary COMPUTE IBs. Referenced payloads keep their own layouts.
++ */
++static bool tabor_explicit_le_gfx_ib(struct amdgpu_winsys *aws, enum amd_ip_type ip)
++{
++#if UTIL_ARCH_BIG_ENDIAN
++   return (ip == AMD_IP_GFX || ip == AMD_IP_COMPUTE) &&
++          aws->info.family == CHIP_POLARIS11 &&
++          debug_get_bool_option("TABOR_POLARIS11_LE_IB", false);
++#else
++   return false;
++#endif
++}
++
++static void tabor_serialize_gfx_ib(uint32_t *words, unsigned count)
++{
++   uint32_t first = count ? words[0] : 0;
++   for (unsigned i = 0; i < count; i++)
++      words[i] = util_cpu_to_le32(words[i]);
++   fprintf(stderr, "TABOR_IB_SERIALIZED dw=%u first_native=%08x stored_native=%08x\n",
++           count, first, count ? words[0] : 0);
++}
++
++/* Default-off CPU-only offline comparison. Canonical files encode final
++ * CPU-constructed numeric words as LE. Published files retain actual bytes.
++ * No GPU commands, addresses, or production allocation policy are changed.
++ */
++static void tabor_capture_ib(const char *dir, unsigned submit, unsigned chunk,
++                             const char *phase, const uint32_t *words,
++                             unsigned count, bool canonical)
++{
++   char path[1024];
++   snprintf(path, sizeof(path), "%s/ib-%u-chunk-%u-%s.bin", dir, submit, chunk, phase);
++   FILE *f = fopen(path, "wb");
++   if (!f) {
++      fprintf(stderr, "TABOR_IB_CAPTURE failed: %s\n", path);
++      return;
++   }
++   if (canonical) {
++      for (unsigned i = 0; i < count; i++) {
++         uint32_t word = util_cpu_to_le32(words[i]);
++         fwrite(&word, sizeof(word), 1, f);
++      }
++   } else {
++      fwrite(words, sizeof(*words), count, f);
++   }
++   fclose(f);
++}
++
+ /* FENCES */
+ 
+ void amdgpu_fence_destroy(struct amdgpu_fence *fence)
+@@ -195,7 +247,7 @@
+ 
+    user_fence_cpu = afence->user_fence_cpu_address;
+    if (user_fence_cpu) {
+-      if (*user_fence_cpu >= afence->seq_no) {
++      if (util_le64_to_cpu(*user_fence_cpu) >= afence->seq_no) {
+          afence->signalled = true;
+          return true;
+       }
+@@ -214,7 +266,7 @@
+ 
+    /* Check that guest-side syncobj agrees with the user fence. */
+    if (user_fence_cpu && afence->aws->info.is_virtio)
+-      assert(afence->seq_no <= *user_fence_cpu);
++      assert(afence->seq_no <= util_le64_to_cpu(*user_fence_cpu));
+ 
+    afence->signalled = true;
+    return true;
+@@ -412,6 +464,9 @@
+ 
+    noop_dw_size = ctx->aws->info.ip[AMD_IP_GFX].ib_pad_dw_mask + 1;
+    ((uint32_t*)cpu)[0] = PKT3(PKT3_NOP, noop_dw_size - 2, 0);
++
++   if (tabor_explicit_le_gfx_ib(ctx->aws, AMD_IP_GFX))
++      tabor_serialize_gfx_ib((uint32_t *)cpu, 1);
+ 
+    ac_drm_bo_cpu_unmap(ctx->aws->dev, bo);
+ 
+@@ -1038,6 +1093,8 @@
+ 
+    /* Pad the IB. */
+    amdgpu_pad_gfx_compute_ib(aws, cs->ip_type, map, &preamble_num_dw, 0);
++   if (tabor_explicit_le_gfx_ib(aws, cs->ip_type))
++      tabor_serialize_gfx_ib(map, preamble_num_dw);
+    amdgpu_bo_unmap(&aws->dummy_sws.base, preamble_bo);
+ 
+    for (unsigned i = 0; i < 2; i++) {
+@@ -1113,7 +1170,16 @@
+    amdgpu_pad_gfx_compute_ib(cs->aws, cs->ip_type, rcs->current.buf, &rcs->current.cdw, 4);
+ 
+    radeon_emit(rcs, PKT3(PKT3_INDIRECT_BUFFER, 2, 0));
+-   radeon_emit(rcs, va);
++   /* Chained fetch must use the same encoding as the completed stream.
++    * Kernel native-BE IB fetch sets endian=2; explicit-LE streams use0.
++    */
++   uint32_t ib_base_lo = va;
++#if UTIL_ARCH_BIG_ENDIAN
++   if ((cs->ip_type == AMD_IP_GFX || cs->ip_type == AMD_IP_COMPUTE) &&
++       !tabor_explicit_le_gfx_ib(cs->aws, cs->ip_type))
++      ib_base_lo |= 2;
++#endif
++   radeon_emit(rcs, ib_base_lo);
+    radeon_emit(rcs, va >> 32);
+    uint32_t *new_ptr_ib_size = &rcs->current.buf[rcs->current.cdw++];
+ 
+@@ -2156,6 +2222,37 @@
+          cur->chunk_ib[IB_MAIN].ib_bytes = noop_dw_size * 4;
+       }
+ 
++      /* Sizes, padding and optional noop replacement are now final. Serialize
++       * each completed chunk once, including links patched by set_ib_size.
++       * Kernel chunk metadata remains native; only GPU IB memory is LE.
++       */
++      const char *capture_dir = (cs->ip_type == AMD_IP_GFX || cs->ip_type == AMD_IP_COMPUTE) ? getenv("TABOR_IB_CAPTURE_DIR") : NULL;
++      static unsigned capture_serial;
++      unsigned capture_id = 0;
++      if (capture_dir) {
++         capture_id = p_atomic_inc_return(&capture_serial);
++         fprintf(stderr, "TABOR_IB_CAPTURE submit=%u ip=%u\n", capture_id, (unsigned)cs->ip_type);
++         for (unsigned i = 0; i < rcs->num_prev; i++)
++            tabor_capture_ib(capture_dir, capture_id, i, "canonical", rcs->prev[i].buf,
++                             rcs->prev[i].cdw, true);
++         tabor_capture_ib(capture_dir, capture_id, rcs->num_prev, "canonical",
++                          rcs->current.buf, rcs->current.cdw, true);
++      }
++
++      if (tabor_explicit_le_gfx_ib(aws, cs->ip_type)) {
++         for (unsigned i = 0; i < rcs->num_prev; i++)
++            tabor_serialize_gfx_ib(rcs->prev[i].buf, rcs->prev[i].cdw);
++         tabor_serialize_gfx_ib(rcs->current.buf, rcs->current.cdw);
++      }
++
++      if (capture_dir) {
++         for (unsigned i = 0; i < rcs->num_prev; i++)
++            tabor_capture_ib(capture_dir, capture_id, i, "published", rcs->prev[i].buf,
++                             rcs->prev[i].cdw, false);
++         tabor_capture_ib(capture_dir, capture_id, rcs->num_prev, "published",
++                          rcs->current.buf, rcs->current.cdw, false);
++      }
++
+       /* Swap command streams. "cst" is going to be submitted. */
+       rcs->csc = cs->csc = cs->cst;
+       cs->cst = cur;
+--- a/src/gbm/backends/dri/gbm_dri.c
++++ b/src/gbm/backends/dri/gbm_dri.c
+@@ -311,14 +311,14 @@
+    { GBM_FORMAT_GR1616, PIPE_FORMAT_R16G16_UNORM },
+    { GBM_FORMAT_ARGB1555, PIPE_FORMAT_B5G5R5A1_UNORM },
+    { GBM_FORMAT_RGB565, PIPE_FORMAT_B5G6R5_UNORM },
+-   { GBM_FORMAT_BGRX8888, PIPE_FORMAT_X8R8G8B8_UNORM },
+-   { GBM_FORMAT_BGRA8888, PIPE_FORMAT_A8R8G8B8_UNORM },
+-   { GBM_FORMAT_RGBX8888, PIPE_FORMAT_X8B8G8R8_UNORM },
+-   { GBM_FORMAT_RGBA8888, PIPE_FORMAT_A8B8G8R8_UNORM },
+-   { GBM_FORMAT_XRGB8888, PIPE_FORMAT_B8G8R8X8_UNORM },
+-   { GBM_FORMAT_ARGB8888, PIPE_FORMAT_B8G8R8A8_UNORM },
+-   { GBM_FORMAT_XBGR8888, PIPE_FORMAT_R8G8B8X8_UNORM },
+-   { GBM_FORMAT_ABGR8888, PIPE_FORMAT_R8G8B8A8_UNORM },
++   { GBM_FORMAT_BGRX8888, PIPE_FORMAT_XRGB8888_UNORM },
++   { GBM_FORMAT_BGRA8888, PIPE_FORMAT_ARGB8888_UNORM },
++   { GBM_FORMAT_RGBX8888, PIPE_FORMAT_XBGR8888_UNORM },
++   { GBM_FORMAT_RGBA8888, PIPE_FORMAT_ABGR8888_UNORM },
++   { GBM_FORMAT_XRGB8888, PIPE_FORMAT_BGRX8888_UNORM },
++   { GBM_FORMAT_ARGB8888, PIPE_FORMAT_BGRA8888_UNORM },
++   { GBM_FORMAT_XBGR8888, PIPE_FORMAT_RGBX8888_UNORM },
++   { GBM_FORMAT_ABGR8888, PIPE_FORMAT_RGBA8888_UNORM },
+    { GBM_FORMAT_XRGB2101010, PIPE_FORMAT_B10G10R10X2_UNORM },
+    { GBM_FORMAT_ARGB2101010, PIPE_FORMAT_B10G10R10A2_UNORM },
+    { GBM_FORMAT_XBGR2101010, PIPE_FORMAT_R10G10B10X2_UNORM },

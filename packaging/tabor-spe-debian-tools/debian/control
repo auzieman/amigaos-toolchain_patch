@@ -1,0 +1,27 @@
+Source: tabor-spe-debian-tools
+Section: devel
+Priority: optional
+Maintainer: Tabor SPE lab <root@localhost>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+
+Package: binutils-powerpc-linux-gnuspe
+Architecture: all
+Multi-Arch: allowed
+Depends: tabor-spe-toolchain:amd64 (= 14.2.0+spe5), binutils-powerpc-linux-gnu:amd64 (>= 2.38), ${misc:Depends}
+Description: Debian dependency entry point for qualified SPE binutils aliases
+ The qualified Tabor SDK owns the powerpc-linux-gnuspe binutils aliases and
+ depends on Debian's real PowerPC binutils. This dependency package exposes
+ their Debian architecture-qualified identity without duplicating those files.
+ This package is a native build-host tool, not a target runtime.
+
+Package: gcc-powerpc-linux-gnuspe
+Architecture: all
+Multi-Arch: foreign
+Depends: tabor-spe-toolchain:amd64 (= 14.2.0+spe5), binutils-powerpc-linux-gnuspe, ${misc:Depends}
+Description: Debian dependency entry point for qualified GCC14 SPE compiler
+ The qualified Tabor SDK owns the real powerpc-linux-gnuspe-gcc executable
+ and sysroot wrapper. This dependency package exposes its Debian cross-tool
+ identity without replacing the compiler or claiming a Fortran frontend.
+ This package is a native build-host tool, not a target runtime.

@@ -1,0 +1,56 @@
+--- a/src/gallium/drivers/radeonsi/si_shader.c
++++ b/src/gallium/drivers/radeonsi/si_shader.c
+@@ -1029,17 +1029,42 @@
+       si_barrier_after_simple_buffer_op(upload_ctx, 0, &shader->bo->b.b, staging);
+       upload_ctx->barrier_flags |= SI_BARRIER_INV_ICACHE | SI_BARRIER_INV_L2;
+ 
+-#if 0 /* debug: validate whether the copy was successful */
+-      uint32_t *dst_binary = malloc(binary_size);
+-      uint32_t *src_binary = (uint32_t*)code;
+-      pipe_buffer_read(&upload_ctx->b, &shader->bo->b.b, 0, binary_size, dst_binary);
+-      puts("dst_binary == src_binary:");
+-      for (unsigned i = 0; i < binary_size / 4; i++) {
+-         printf("   %08x == %08x\n", dst_binary[i], src_binary[i]);
+-      }
+-      free(dst_binary);
+-      exit(0);
+-#endif
++      /* Opt-in byte-contract validation: compare the final GPU BO with the
++       * serialized staging bytes before any draw may consume this shader.
++       * This deliberately uses the normal readback/transfer path and is not
++       * a passive observation or a conversion of the returned raw bytes.
++       */
++      if (getenv("TABOR_VERIFY_SHADER_UPLOAD")) {
++         uint8_t *readback = malloc(binary_size);
++         if (!readback) {
++            fprintf(stderr, "TABOR_SHADER_READBACK allocation failed\n");
++            exit(EXIT_FAILURE);
++         }
++         pipe_buffer_read(&upload_ctx->b, &shader->bo->b.b, 0, binary_size, readback);
++         unsigned first = 0;
++         while (first < binary_size && readback[first] == ((uint8_t *)code)[first])
++            first++;
++         fprintf(stderr,
++                 "TABOR_SHADER_READBACK va=0x%llx bytes=%u match=%u first_mismatch=%u\n",
++                 (unsigned long long)shader->gpu_address, binary_size,
++                 first == binary_size, first);
++         const char *dir = getenv("TABOR_SHADER_CAPTURE_DIR");
++         if (dir) {
++            char path[1024];
++            snprintf(path, sizeof(path), "%s/readback-%llx.bin", dir,
++                     (unsigned long long)shader->gpu_address);
++            FILE *f = fopen(path, "wb");
++            if (!f || fwrite(readback, 1, binary_size, f) != binary_size) {
++               fprintf(stderr, "TABOR_SHADER_READBACK capture failed\n");
++               exit(EXIT_FAILURE);
++            }
++            fclose(f);
++         }
++         free(readback);
++         if (first != binary_size)
++            exit(EXIT_FAILURE);
++      }
++
+ 
+       si_put_aux_context_flush(&sscreen->aux_context.shader_upload);
+       pipe_resource_reference(&staging, NULL);

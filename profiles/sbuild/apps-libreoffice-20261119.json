@@ -1,0 +1,15 @@
+{
+  "defaults": "profiles/sbuild/libx11.json",
+  "registry": "profiles/port-package-overrides.json",
+  "scope": "Single normal LibreOffice build after target g++ and remaining Build-Depends are dose-ready",
+  "packages": ["libreoffice"],
+  "bootstrap_packages": [],
+  "concurrency": 1,
+  "build_jobs": {"libreoffice": 2},
+  "configure_cache_sources": [],
+  "force_full_rebuild": ["libreoffice"],
+  "prefetch_frozen_native_archives": true,
+  "require_clean_predecessor": false,
+  "max_failed_attempts": 1,
+  "bootstrap": false
+}

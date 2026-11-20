@@ -5,14 +5,16 @@ The Debian solver supplies readiness and dependency explanations. This controlle
 only bounds concurrency, retains outcomes and rechecks after the artifact pool
 changes; it does not implement dependency resolution or execute target programs.
 """
-import argparse,collections,concurrent.futures,hashlib,json,re,subprocess
+import argparse,collections,hashlib,json,re,subprocess
 from pathlib import Path
 from build_failure_evidence import archive_failures
-from debian.deb822 import Packages
+from bounded_build_dispatch import completed_jobs
+from build_retry_policy import retry_decision, queue_views, dependency_progress_retries
+from debian.deb822 import Packages, PkgRelation
 p=argparse.ArgumentParser(description=__doc__)
 for n in ['project','base','plan','output']:p.add_argument('--'+n,type=Path,required=True)
 a=p.parse_args();plan=json.loads(a.plan.read_text());a.output.mkdir(exist_ok=False)
-assert 1<=plan['concurrency']<=4
+assert 1<=plan['concurrency']<=12
 indep=plan.get('build_mode','cross')=='indep'
 registry=json.loads((a.project/plan['registry']).read_text()).get('packages',{}) if plan.get('registry') else {}
 scope=json.loads((a.project/'profiles/port-build-scope.json').read_text()) if (a.project/'profiles/port-build-scope.json').exists() else {}
@@ -21,14 +23,18 @@ sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 r={'status':'running','plan_sha256':sha(a.plan),'items':[],'audits':[],
    'target_execution':False,'target_installation':False,'boot_image_ready':False,'qemu_launched':False}
 def save():
+ r['latest_items']=list({x['package']:x for x in r['items']}.values())
  (a.output/'receipt.json').write_text(json.dumps(r,indent=2)+'\n')
+ for name,entries in queue_views(r).items():
+  (a.output/(name+'-queue.json')).write_text(json.dumps(entries,indent=2)+'\n')
  view=a.base/'viewport-live-001/current.json'
  if view.parent.exists():
   done=sum(x['status']=='debian-packages-built-not-target-installed' for x in r['items'])
   failed=sum(x['status']=='failed-see-retained-log' for x in r['items'])
   running=[x['package'] for x in r['items'] if x['status']=='running']
+  queued=sum(x['status']=='queued' for x in r['items'])
   view.write_text(json.dumps({'iteration':', '.join(running) or r['status'],
-   'runtime':f'Debian dependency-ready queue: {done} built, {failed} failed, {len(r.get("blocked",[]))} dependency-blocked; max {plan["concurrency"]} jobs',
+   'runtime':f'Debian dependency-ready queue: {done} built, {failed} failed, {queued} ready/queued, {len(r.get("blocked",[]))} dependency-blocked; max {plan["concurrency"]} jobs',
    'viewer':'Package-managed new-image assembly and requested QEMU boot follow build/install acceptance'},indent=2)+'\n')
 def scoped(cmd,unit,cpus,memory,logpath):
  with logpath.open('w') as log:
@@ -52,6 +58,12 @@ try:
   assert sha(audit/'dependency-report.yaml')==pr['report_sha256']
   ready={x['package'] for x in report['report'] if x['status']=='ok'}
   architecture={x['package']:x['architecture'] for x in report['report']}
+  role_holds=[]
+  if pr.get('cross_role_preflight_sha256'):
+   role_file=audit/'cross-role-preflight.json';assert sha(role_file)==pr['cross_role_preflight_sha256']
+   role_holds=json.loads(role_file.read_text())['holds']
+  r['role_holds']=[x for x in role_holds if x['package'] in plan['packages'] and x['package'] not in attempted]
+  ready-={x['package'] for x in r['role_holds']}
   candidates=[n for n in plan['packages'] if n not in attempted and n in ready and (indep or architecture.get(n)!='all')]
   r['blocked']=[x for x in report['report'] if x['package'] in plan['packages'] and x['package'] not in attempted and x['status']=='broken']
   r['data_only_pending']=[] if indep else [n for n in plan['packages'] if n not in attempted and architecture.get(n)=='all']
@@ -62,23 +74,31 @@ try:
   if plan.get('prefetch_frozen_native_archives'):
    assert sha(audit/'NativePackages')==pr['native_packages_sha256']
    with (audit/'NativePackages').open() as stream:
-    native_keys={(x['Package'],x['Version'],x['Architecture']) for x in Packages.iter_paragraphs(stream) if x['Architecture'] in ['amd64','all']}
-  for name in candidates[:plan['concurrency']]:
+    native_keys={(x['Package'],x['Version'],x['Architecture']) for x in Packages.iter_paragraphs(stream) if x['Architecture'] in ['amd64','all'] and x.get('Filename','').startswith('pool/')}
+  for name in candidates:
+   attempt_number=1+sum(x['package']==name and bool(x.get('work')) for x in r['items'])
+   attempt_label=name if attempt_number==1 else name+'-attempt-'+str(attempt_number)
    attempted.add(name);spec=json.loads(json.dumps(defaults));spec['package']=name
    settings=profile.get('package_inputs',{}).get(name,{})
    for key in ['source_lock','source_cache']:
     spec[key]=settings.get(key,profile[key])
    override=registry.get(name,{})
+   if override.get('extra_build_depends'):
+    spec['extra_build_depends']=override['extra_build_depends']
+   # The target is e500v2; binfmt's generic PowerPC default cannot execute
+   # SPE helpers emitted during cross builds (for example GIR scanners).
+   if not indep:
+    spec['qemu_cpu']=override.get('qemu_cpu','e500v2')
    if override.get('spec'):
     reviewed=json.loads((a.project/override['spec']).read_text())
     assert reviewed['package']==name
-    for key in ['source_lock','source_cache','source_patch','quilt_patch_series']:
+    for key in ['source_lock','source_cache','source_patch','quilt_patch_series','omitted_binary_packages','build_input_checks']:
      if key in reviewed:spec[key]=reviewed[key]
    # dose establishes installability; apt owns its own dependency choices.
    # Expose the complete verified SPE archive, including alternative closures.
    solution=next(x for x in report['report'] if x['package']==name)
    spec['build_profiles']=solution.get('build_profiles','nocheck' if indep else 'cross,nocheck')
-   spec['bootstrap']='stage1' in spec['build_profiles'].split(',')
+   spec['bootstrap']=bool(plan.get('bootstrap')) or 'stage1' in spec['build_profiles'].split(',')
    spec['required_full_rebuild']=spec['bootstrap']
    needed={(x['package'],x['version'],x['architecture']) for x in solution['installationset'] if x.get('type')!='src'}
    native_requests.update((name,version) for name,version,arch in needed if (name,version,arch) in native_keys)
@@ -98,60 +118,89 @@ try:
    if name in plan.get('patch_series',{}):spec['quilt_patch_series']=plan['patch_series'][name]
    if name not in plan['configure_cache_sources']:spec.pop('configure_cache',None)
    spec['binary_nmu']=0 if indep else override.get('binary_nmu',0)
+   if plan.get('prepared_sources'):
+    prepared_inputs=json.loads((a.base/plan['prepared_sources']).read_text())
+    if name in prepared_inputs:spec['prepared_source_input']=prepared_inputs[name]
    spec['scope']='Debian dose-ready cross build; apt installs real native/SPE development dependencies before compilation'
+   default_jobs=min(8,max(2,32//plan['concurrency']))
+   jobs_count=int(plan.get('build_jobs',{}).get(name,default_jobs))
+   assert 1<=jobs_count<=8, 'Reviewed per-package build jobs must be between 1 and 8'
+   spec['build_jobs']=jobs_count
    fingerprint=hashlib.sha256((json.dumps(spec,sort_keys=True)+sha(a.project/'scripts/run-sbuild-package.py')).encode()).hexdigest()
-   if any(x.get('package')==name and x.get('input_fingerprint')==fingerprint for x in plan.get('prior_failures',[])):
-    r['items'].append({'package':name,'status':'deferred-unchanged-failure','input_fingerprint':fingerprint,'wave':wave,'exit':0})
+   hold=retry_decision(name,fingerprint,plan.get('prior_failures',[]),plan.get('max_failed_attempts',2))
+   if hold:
+    r['items'].append({'package':name,'status':'evaluation-required','retry_hold':hold,'input_fingerprint':fingerprint,'wave':wave,'exit':0})
     save();continue
-   specpath=a.output/(name+'-spec.json');specpath.write_text(json.dumps(spec,indent=2)+'\n')
-   work=a.base/'work'/(plan['run_prefix']+'-'+name)
-   item={'package':name,'work':str(work),'status':'running','wave':wave,'input_fingerprint':fingerprint};r['items'].append(item);save()
+   specpath=a.output/(attempt_label+'-spec.json');specpath.write_text(json.dumps(spec,indent=2)+'\n')
+   work=a.base/'work'/(plan['run_prefix']+'-'+attempt_label)
+   item={'package':name,'attempt':attempt_number,'log':str(a.output/(attempt_label+'.log')),'work':str(work),'status':'queued','wave':wave,'input_fingerprint':fingerprint};r['items'].append(item);save()
    cmd=['python3',a.project/'scripts/run-sbuild-package.py','--project',a.project,'--base',a.base,'--spec',specpath,'--output',work]
-   jobs.append((item,cmd,a.output/(name+'.log')))
+   jobs.append((item,cmd,a.output/(attempt_label+'.log')))
   if not jobs:continue
   if native_requests:
    cache_output=a.output/('native-cache-'+str(wave))
    cmd=['python3',a.project/'scripts/cache-frozen-native-archives.py','--audit',audit,
-    '--lock',a.project/defaults['base_lock'],'--cache',a.base.parent.parent/'tabor-apt-cache/pool',
+    '--lock',a.project/defaults.get('native_archive_lock',defaults['base_lock']),'--cache',a.base.parent.parent/'tabor-apt-cache/pool',
     '--output',cache_output,'--exact-file-cdn',*[name+'='+version for name,version in sorted(native_requests)]]
-   assert scoped(cmd,plan['unit_prefix']+'-cache-'+str(wave),1,'1G',a.output/('native-cache-'+str(wave)+'.log'))==0, 'Native cache integrity/provenance check failed'
+   assert scoped(cmd,plan['unit_prefix']+'-cache-'+str(wave),1,'4G',a.output/('native-cache-'+str(wave)+'.log'))==0, 'Native cache integrity/provenance check failed'
    proof=cache_output/'receipt.json';cache_record=json.loads(proof.read_text())
    assert cache_record['status'] in ['cached','partial-acquisition-failure']
    r.setdefault('native_archive_prefetch',[]).append({'receipt':str(proof),'sha256':sha(proof),'status':cache_record['status']})
    save()
-  with concurrent.futures.ThreadPoolExecutor(max_workers=plan['concurrency']) as workers:
-   futures={workers.submit(scoped,cmd,plan['unit_prefix']+'-'+item['package'],4,'6G',log):item for item,cmd,log in jobs}
-   for future in concurrent.futures.as_completed(futures):
-    item=futures[future];item['exit']=future.result()
-    if item['exit']==0:
-     receipt=Path(item['work'])/'receipt.json';record=json.loads(receipt.read_text())
-     assert record['status']=='debian-packages-built-not-target-installed' and record.get('payload_inspection_sha256')
-     item.update(status=record['status'],receipt_sha256=sha(receipt))
-    else:
-     item['status']='failed-see-retained-log'
-     source_log=Path(item['work'])/'sbuild.log'
-     with (source_log if source_log.exists() else a.output/(item['package']+'.log')).open(errors='replace') as f:
-      tail=list(collections.deque(f,maxlen=700))
-     errors=[s.strip()[:400] for s in tail if re.search(r'error:|FAILED:|undefined reference|cannot find|unsat-dependency:|Fail-Stage:|OOM|oom-kill|Permission denied|^E:|Depends:|trying to overwrite|dpkg: error|Not using sbuild-cross-resolver',s)]
-     item['diagnostics']=errors[-8:]
-     item['failure_stage']=next((s.split(':',1)[1].strip() for s in tail if s.startswith('Fail-Stage:')),'needs-review')
-     journal=(a.output/(item['package']+'.log')).read_text(errors='replace')[-12000:]
-     acquisition=archive_failures(source_log)
-     item['archive_diagnostics']=acquisition
-     text='\n'.join(errors+acquisition)+journal
-     if not source_log.exists():category='pre-sbuild-setup'
-     elif re.search(r'oom-kill|OOM killer|Error creating chroot|Permission denied',text):category='infrastructure'
-     elif re.search(r'Syntax error .*apt.conf|apt-utils.*not installed',text):category='build-root-configuration'
-     elif acquisition:category='archive-acquisition'
-     elif re.search(r'trying to overwrite|dpkg: error processing archive',text):category='package-coinstallation'
-     elif item['failure_stage'] in ['install-deps','apt-get-update']:category='dependency-installation'
-     elif re.search(r'dh_missing|dh_install:|dpkg-gencontrol:',text):category='packaging'
-     elif re.search(r'error:|undefined reference',text):category='source-build'
-     else:category='needs-review'
-     item['failure_category']=category
-    save()
-  assert not any(item.get('failure_category')=='pre-sbuild-setup' for item in r['items']), 'Wrapper failed before sbuild; stop the batch and repair shared setup before more consumers'
+  def start_job(job):
+   job[0]['status']='running';save()
+  def run_job(job):
+   item,cmd,log=job
+   jobs_count=int(plan.get('build_jobs',{}).get(item['package'],default_jobs))
+   return scoped(cmd,plan['unit_prefix']+'-'+item['package']+'-attempt-'+str(item['attempt']),jobs_count,str(max(6,2*jobs_count))+'G',log)
+  def shared_setup_failed():
+   return any(item.get('failure_category')=='pre-sbuild-setup' for item in r['items'])
+  new_binary_packages=set()
+  for (item,cmd,log),exit_code in completed_jobs(jobs,run_job,plan['concurrency'],start_job,shared_setup_failed):
+   item['exit']=exit_code
+   if item['exit']==0:
+    receipt=Path(item['work'])/'receipt.json';record=json.loads(receipt.read_text())
+    assert record['status']=='debian-packages-built-not-target-installed' and record.get('payload_inspection_sha256')
+    item.update(status=record['status'],receipt_sha256=sha(receipt))
+    new_binary_packages.update(record.get('package_set',{}).get('produced',[]))
+    for filename in record.get('packages',{}):
+     provides=subprocess.check_output(['dpkg-deb','-f',str(receipt.parent/filename),'Provides'],text=True).strip()
+     if provides:new_binary_packages.update(x['name'] for group in PkgRelation.parse_relations(provides) for x in group)
+   else:
+    item['status']='failed-see-retained-log'
+    source_log=Path(item['work'])/'sbuild.log'
+    with (source_log if source_log.exists() else Path(item['log'])).open(errors='replace') as f:
+     tail=list(collections.deque(f,maxlen=700))
+    errors=[s.strip()[:400] for s in tail if re.search(r'error:|FAILED:|undefined reference|cannot find|unsat-dependency:|Fail-Stage:|OOM|oom-kill|Permission denied|^E:|Depends:|trying to overwrite|dpkg: error|Not using sbuild-cross-resolver',s)]
+    item['diagnostics']=errors[-8:]
+    item['dependency_packages']=sorted(set(re.findall(r'(?:Depends|PreDepends):\s+([a-z0-9][a-z0-9+.-]*)', source_log.read_text(errors='replace') if source_log.exists() else ''.join(tail))))
+    item['failure_stage']=next((s.split(':',1)[1].strip() for s in tail if s.startswith('Fail-Stage:')),'needs-review')
+    journal=(Path(item['log'])).read_text(errors='replace')[-12000:]
+    acquisition=archive_failures(source_log)
+    item['archive_diagnostics']=acquisition
+    text='\n'.join(errors+acquisition)+journal
+    if not source_log.exists():category='pre-sbuild-setup'
+    elif re.search(r'oom-kill|OOM killer|Error creating chroot|Permission denied',text):category='infrastructure'
+    elif re.search(r'Syntax error .*apt.conf|apt-utils.*not installed',text):category='build-root-configuration'
+    elif acquisition:category='archive-acquisition'
+    elif re.search(r'trying to overwrite|dpkg: error processing archive',text):category='package-coinstallation'
+    elif item['failure_stage'] in ['install-deps','apt-get-update']:category='dependency-installation'
+    elif re.search(r'dh_missing|dh_install:|dpkg-gencontrol:',text):category='packaging'
+    elif re.search(r'error:|undefined reference',text):category='source-build'
+    else:category='needs-review'
+    item['failure_category']=category
+   save()
+  if shared_setup_failed():
+   for item in r['items']:
+    if item['status']=='queued':item['status']='not-dispatched-shared-setup-failure'
+   save()
+  assert not shared_setup_failed(), 'Wrapper failed before sbuild; stop the batch and repair shared setup before more consumers'
   # Recompute with Debian's solver after newly built artifacts become available.
+  retries=dependency_progress_retries(r['items'],new_binary_packages)
+  if retries:
+   attempted.difference_update(retries)
+   r.setdefault('dependency_progress_rechecks',[]).append({'wave':wave,'affected_consumers':retries,'new_binary_packages':sorted(new_binary_packages)})
+   save()
   pending=[name for name in plan['packages'] if name not in attempted]
   if not pending:
    r['blocked']=[]
@@ -166,6 +215,6 @@ try:
   assert scoped(cmd,plan['unit_prefix']+'-audit',1,'3G',a.output/('audit-'+str(wave)+'.log'))==0
   audit=next_audit;pr=json.loads((audit/'receipt.json').read_text())
   r['audits'].append({'path':str(audit),'receipt_sha256':sha(audit/'receipt.json')});save()
- r['status']='completed-with-deferred-items' if r.get('blocked') or r.get('data_only_pending') or any(x.get('exit') or x['status']=='deferred-unchanged-failure' for x in r['items']) else 'completed'
+ r['status']='completed-with-deferred-items' if r.get('blocked') or r.get('role_holds') or r.get('data_only_pending') or any(x.get('exit') or x['status'] in ['deferred-unchanged-failure','evaluation-required'] for x in r['latest_items']) else 'completed'
 except BaseException as error:r.update(status='interrupted-or-infrastructure-failed',error=str(error));raise
 finally:save()

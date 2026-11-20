@@ -1,0 +1,15 @@
+{
+  "defaults": "profiles/sbuild/libx11.json",
+  "registry": "profiles/port-package-overrides.json",
+  "scope": "Single normal GIMP build after GEGL and remaining Build-Depends are pinned and dose-ready",
+  "packages": ["gimp"],
+  "bootstrap_packages": [],
+  "concurrency": 1,
+  "build_jobs": {"gimp": 2},
+  "configure_cache_sources": [],
+  "force_full_rebuild": ["gimp"],
+  "prefetch_frozen_native_archives": true,
+  "require_clean_predecessor": false,
+  "max_failed_attempts": 1,
+  "bootstrap": false
+}

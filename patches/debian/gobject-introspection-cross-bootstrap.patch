@@ -1,0 +1,10 @@
+--- a/debian/rules
++++ b/debian/rules
+@@ -99,6 +99,7 @@
+ execute_before_dh_auto_configure: debian/meson-cross-for-build.ini
+ debian/meson-cross-for-build.ini: debian/meson-cross-g-i.ini.in debian/rules
+ 	sed \
++		$(if $(filter nogir,$(DEB_BUILD_PROFILES)),-e '/^exe_wrapper *=/d') \
+ 		-e 's|@DEB_HOST_GNU_TYPE@|$(DEB_HOST_GNU_TYPE)|' \
+ 		-e 's|@bindir@|/usr/bin|' \
+ 		< $< > $@.tmp
