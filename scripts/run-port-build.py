@@ -87,11 +87,12 @@ def already_built(name, bootstrap, indep=False):
     profiles = 'nocheck' if indep else options.get('build_profiles', 'cross,nocheck')
     if bootstrap:
         profiles = options.get('bootstrap_profiles', profiles)
-    patch = None
+    patch = quilt = None
     version = component['version']
     if options.get('spec'):
         spec = json.loads((a.project / options['spec']).read_text())
         patch = spec.get('source_patch')
+        quilt = spec.get('quilt_patch_series')
         if patch:
             version = patch['version']
     for path, record in receipt_index.get(name, []):
@@ -108,6 +109,9 @@ def already_built(name, bootstrap, indep=False):
         if set(record.get('build_profiles', 'cross,nocheck').split(',')) != set(profiles.split(',')):
             continue
         if patch and record.get('patched_source', {}).get('patch_sha256') != patch['sha256']:
+            continue
+        # Quilt series keep the Debian version, so only the recorded series tells patched from vanilla.
+        if quilt and (record.get('patched_source') or {}).get('quilt_series', {}).get('sha256') != quilt['sha256']:
             continue
         inspection = path.parent / 'payload-inspection.json'
         if not inspection.exists() or record.get('payload_inspection_sha256') != sha(inspection):

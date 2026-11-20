@@ -382,6 +382,14 @@
       "spec": "profiles/sbuild/openjdk21-powerpcspe-zero.json",
       "build_profiles": "cross,nocheck",
       "purpose": "Explicit Zero target port candidate; no HotSpot JIT support claim"
+    },
+    "fuse3": {
+      "spec": "profiles/sbuild/fuse3.json",
+      "purpose": "Link the memfs example with libatomic: 64-bit atomics on 32-bit PowerPC SPE are out of line"
+    },
+    "openssl": {
+      "spec": "profiles/sbuild/openssl-quilt.json",
+      "purpose": "Detect unsupported register-clearing mitigation with the actual bootstrap target compiler; record limitation"
     }
   }
 }
