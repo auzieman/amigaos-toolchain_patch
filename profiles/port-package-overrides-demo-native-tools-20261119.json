@@ -394,6 +394,14 @@
     "uchardet": {
       "binary_nmu": 2,
       "binary_nmu_reason": "Frozen native libuchardet0 is 0.0.8-1+b2; groff's build root needs same-version Multi-Arch:same coinstallation (dose, recondition-20261120-001). Standard binary rebuild only, no source/ABI change."
+    },
+    "harfbuzz": {
+      "spec": "profiles/sbuild/harfbuzz.json",
+      "purpose": "Build hb-view without chafa (as Debian's udeb build already does): libchafa-dev pulls librsvg and the Rust crate tail ahead of pango/GTK. Libraries are unchanged; Debian version kept so Multi-Arch:same libharfbuzz0b stays coinstallable with native."
+    },
+    "libwebp": {
+      "build_profiles": "cross,nocheck,pkg.libwebp.notiff",
+      "purpose": "Debian's own cycle breaker for libwebp <-> tiff: only cwebp loses TIFF input; libraries identical."
     }
   }
 }
