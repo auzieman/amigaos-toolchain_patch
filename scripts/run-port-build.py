@@ -10,8 +10,12 @@ import json
 import subprocess
 import time
 from pathlib import Path
+from patch_series_preflight import validate_patch_series
+from compiler_input_preflight import validate_compiler_inputs
 from build_failure_evidence import archive_failures
 from compiler_provenance import matches_qualified_compiler
+from distribution_artifacts import check_receipt
+from build_workspace import started
 from shared_sdk_mount import ensure_read_only, require_read_only
 
 p = argparse.ArgumentParser(description=__doc__)
@@ -22,6 +26,7 @@ a = p.parse_args()
 assert a.output.resolve().is_relative_to((a.base / 'work').resolve())
 a.output.mkdir(exist_ok=False)
 plan = json.loads(a.plan.read_text())
+validate_patch_series(a.project, plan)
 registry = json.loads((a.project / plan['registry']).read_text())['packages']
 scope = json.loads((a.project / 'profiles/port-build-scope.json').read_text())
 profile = json.loads((a.project / 'profiles/images/debian-package-builder.json').read_text())
@@ -29,6 +34,9 @@ for name, settings in profile.get('package_inputs', {}).items():
     if settings.get('binary_nmu'):
         assert registry.get(name, {}).get('binary_nmu') == settings['binary_nmu'], 'Unreconciled binary revision request in image profile versus standard registry: ' + name
 defaults = json.loads((a.project / plan['defaults']).read_text())
+validate_compiler_inputs(a.project, defaults, json.loads((a.project / 'profiles/compiler-policy.json').read_text()))
+
+from prepared_source_reuse import verify_prepared
 
 def sha(path):
     h = hashlib.sha256()
@@ -57,13 +65,25 @@ native_receipt=json.loads((a.native_audit/'receipt.json').read_text())
 assert sha(a.native_audit/'NativePackages')==native_receipt['native_packages_sha256']
 # Binary revisions are explicit reviewed sbuild requests, never inferred policy.
 
-def already_built(name, bootstrap):
+receipt_index = None
+
+def already_built(name, bootstrap, indep=False):
+    global receipt_index
+    if receipt_index is None:
+        receipt_index = {}
+        for path in sorted(a.base.glob("work/*/receipt.json"), key=lambda p: p.stat().st_mtime, reverse=True):
+            try:
+                record = json.loads(path.read_text())
+            except (OSError, ValueError):
+                continue
+            if record.get("status") == "debian-packages-built-not-target-installed":
+                receipt_index.setdefault(record.get("package"), []).append((path, record))
     options = registry.get(name, {})
     if not bootstrap and name in plan.get('force_full_rebuild', []):
         return False
     settings = {**profile, **profile.get('package_inputs', {}).get(name, {})}
     component = json.loads((a.project / settings['source_lock']).read_text())['components'][name]
-    profiles = options.get('build_profiles', 'cross,nocheck')
+    profiles = 'nocheck' if indep else options.get('build_profiles', 'cross,nocheck')
     if bootstrap:
         profiles = options.get('bootstrap_profiles', profiles)
     patch = None
@@ -73,19 +93,15 @@ def already_built(name, bootstrap):
         patch = spec.get('source_patch')
         if patch:
             version = patch['version']
-    for path in a.base.glob('work/*/receipt.json'):
-        try:
-            record = json.loads(path.read_text())
-        except (OSError, ValueError):
-            continue
+    for path, record in receipt_index.get(name, []):
         if record.get('status') != 'debian-packages-built-not-target-installed' or record.get('package') != name:
             continue
         policy = json.loads((a.project / 'profiles/compiler-policy.json').read_text())
-        if not matches_qualified_compiler(record, policy):
+        if not indep and not matches_qualified_compiler(record, policy):
             continue
         if record.get('binary_nmu', 0) != options.get('binary_nmu', 0):
             continue
-        if record.get('source_version') != version or record.get('host_architecture') != 'powerpcspe':
+        if record.get('source_version') != version or record.get('host_architecture') != ('amd64' if indep else 'powerpcspe'):
             continue
         if set(record.get('build_profiles', 'cross,nocheck').split(',')) != set(profiles.split(',')):
             continue
@@ -94,6 +110,17 @@ def already_built(name, bootstrap):
         inspection = path.parent / 'payload-inspection.json'
         if not inspection.exists() or record.get('payload_inspection_sha256') != sha(inspection):
             continue
+        # Reuse only what the archive would admit; older build patterns are reconditioned.
+        if not bootstrap:
+            try:
+                if indep:
+                    if record.get('package_set', {}).get('complete') is not True:
+                        raise ValueError('incomplete declared binary set')
+                else:
+                    check_receipt(record, policy)
+            except ValueError as error:
+                r.setdefault('reuse_rejections', []).append({'package': name, 'receipt': str(path), 'reason': str(error)})
+                continue
         r['reused'].append({'package': name, 'receipt': str(path), 'bootstrap_phase': bootstrap})
         return True
     return False
@@ -112,6 +139,7 @@ try:
         if plan.get('require_clean_predecessor'):
             assert previous['status']=='selected-build-stages-completed' and not previous.get('fallout'), 'Foundation qualification did not pass cleanly; broad build stays held'
         r['status']='running'
+    started(a.base, a.output)
     # Prepare shared infrastructure once, before any source/worker is dispatched.
     root_receipt=json.loads((a.base/defaults['native_root_receipt']).read_text())
     assert sha(a.base/defaults['native_root_receipt'])==defaults['native_root_receipt_sha256']
@@ -123,10 +151,15 @@ try:
     r['foundation_preflight']='passed';save()
     historical_failures = []
     r['prior_failure_receipts'] = []
-    for receipt in sorted((a.base / 'work').glob('port-*/receipt.json')):
+    # Completed factory rounds have several prefixes. Restricting history to
+    # port-* silently lost failures from app and desktop factory runs.
+    for receipt in sorted((a.base / 'work').glob('*/receipt.json')):
         if receipt == a.output / 'receipt.json':
             continue
-        record = json.loads(receipt.read_text())
+        try:
+            record = json.loads(receipt.read_text())
+        except (OSError, ValueError):
+            continue
         if record.get('status') not in ['selected-build-stages-completed', 'completed-with-fallout']:
             continue
         failures = []
@@ -144,7 +177,13 @@ try:
     save()
     prepared = {}
     excluded = set(scope['deferred_candidates'])
+    for name in sorted(excluded & (set(plan['packages']) | set(plan.get('bootstrap_packages', [])))):
+        r['fallout'].append({'package': name, 'stage': 'scope-review',
+            'kind': 'scope-excluded', 'reason': scope['deferred_candidates'][name]})
+    save()
     for name in plan.get('require_patched_sources', []):
+        if name not in set(plan['packages']) | set(plan.get('bootstrap_packages', [])):
+            continue
         if not registry.get(name, {}).get('spec'):
             excluded.add(name)
             r['fallout'].append({'package': name, 'stage': 'source-configuration',
@@ -153,15 +192,43 @@ try:
     # Prepare reviewed changes before checking dependencies: the solver sees
     # the actual resulting DSC, including changed Debian Build-Depends.
     selected_sources=set(plan['packages']) | set(plan.get('bootstrap_packages', []))
+    retained_preparations={}
+    for prior_path in a.base.glob('work/*/receipt.json'):
+        try:
+            prior_record=json.loads(prior_path.read_text())
+        except (ValueError,OSError):
+            continue
+        if prior_record.get('status')=='debian-source-prepared-not-built':
+            retained_preparations.setdefault((prior_record.get('package'),prior_record.get('spec_sha256')),[]).append(prior_path)
     for name, options in registry.items():
         if name not in selected_sources or not options.get('spec') or name in excluded:
             continue
-        spec = json.loads((a.project / options['spec']).read_text())
+        # Source-specific recipes can be sparse overrides. Keep the same
+        # foundation defaults used by normal workers during preparation.
+        spec = {**defaults, **profile.get('package_inputs', {}).get(name, {}),
+                **json.loads((a.project / options['spec']).read_text())}
         spec.update(prepare_only=True, extra_receipts=[], native_toolchain_inputs=[],
-            native_root_receipt='work/frozen-buildd-root-002/receipt.json',
-            native_root_receipt_sha256='e8fd69ee8fbf57c3c7a37dc8d4864aecfac0131e65577902ff6efa2598877f16')
+            native_root_receipt=defaults['native_root_receipt'],
+            native_root_receipt_sha256=defaults['native_root_receipt_sha256'],
+            base_lock=defaults['base_lock'])
         path = a.output / ('prepare-' + name + '.json')
         path.write_text(json.dumps(spec, indent=2) + '\n')
+        spec_digest=sha(path)
+        settings={**profile,**profile.get('package_inputs',{}).get(name,{})}
+        component=json.loads((a.project/settings['source_lock']).read_text())['components'][name]
+        reused_preparation=False
+        for previous in retained_preparations.get((name,spec_digest),[]):
+            entry={'receipt':str(previous.relative_to(a.base)),'receipt_sha256':sha(previous)}
+            try:
+                verify_prepared(a.base,entry,component,spec)
+            except (ValueError, OSError, KeyError) as error:
+                r.setdefault('source_reuse_rejections', []).append({'package': name, 'receipt': str(previous), 'reason': str(error)})
+                save()
+                continue
+            prepared[name]=entry
+            r['source_preparation'][name]={'work':str(previous.parent),'status':'reused-verified'}
+            save();reused_preparation=True;break
+        if reused_preparation:continue
         work = a.base / 'work' / (prefix + '-source-' + name)
         code = job(['python3', a.project / 'scripts/run-sbuild-package.py',
             '--project', a.project, '--base', a.base, '--spec', path, '--output', work], 'prepare-' + name)
@@ -183,9 +250,13 @@ try:
     for name in dict.fromkeys(plan.get('bootstrap_packages', []) + plan['packages']):
         if registry.get(name,{}).get('binary_nmu',0):
             binary_rebuilds.append(name)
-    for stage, bootstrap in [('binary-rebuilds', False), ('base-libraries', True), ('desktop-services', False)]:
+    for stage, bootstrap in [('binary-rebuilds', False), ('base-libraries', True), ('data-packages', False), ('desktop-services', False)]:
+        receipt_index = None  # Refresh once per stage, including newly completed builds.
         names = binary_rebuilds if stage=='binary-rebuilds' else (plan.get('bootstrap_packages', []) if bootstrap else plan['packages'])
-        names = [n for n in names if n not in excluded and not already_built(n, bootstrap)]
+        indep = stage == 'data-packages'
+        if indep: names = plan.get('indep_packages', [])
+        elif stage == 'desktop-services': names = [n for n in names if n not in plan.get('indep_packages', [])]
+        names = [n for n in names if n not in excluded and not already_built(n, bootstrap, indep)]
         if not names:
             r['stages'].append({'stage':stage,'status':'reused-no-pending-sources'})
             save()
@@ -198,23 +269,28 @@ try:
             '--prepared-sources', prepared_path, '--sources', *names]
         if bootstrap:
             cmd.append('--bootstrap')
+        if indep:
+            cmd.append('--indep-only')
         assert job(cmd, stage + '-audit') == 0, 'Debian dependency audit failed'
         batch = dict(plan, packages=names, initial_audit=str(audit.relative_to(a.base)),
             initial_audit_sha256=sha(audit / 'receipt.json'), bootstrap=bootstrap,
             prepared_sources=str(prepared_path.relative_to(a.base)),
             run_prefix=prefix + '-' + stage, unit_prefix=prefix + '-' + stage + '-build')
+        batch['build_mode'] = 'indep' if indep else 'cross'
         batch['prior_failures']=historical_failures + [x for x in r['fallout'] if x.get('input_fingerprint') and x.get('failure_category')!='archive-acquisition']
         batch_path = a.output / (stage + '-plan.json')
         batch_path.write_text(json.dumps(batch, indent=2) + '\n')
         work = a.base / 'work' / (prefix + '-' + stage)
         code = job(['python3', a.project / 'scripts/run-ready-sbuild-batch.py',
-            '--project', a.project, '--base', a.base, '--plan', batch_path, '--output', work], stage + '-batch', '1G')
+            '--project', a.project, '--base', a.base, '--plan', batch_path, '--output', work], stage + '-batch', '4G')
         assert code == 0, 'Batch controller infrastructure failed'
         result = json.loads((work / 'receipt.json').read_text())
         r['stages'].append({'stage': stage, 'work': str(work), 'status': result['status']})
-        for item in result['items']:
+        for item in result.get('latest_items', result['items']):
             if item['status'] != 'debian-packages-built-not-target-installed':
                 r['fallout'].append({'stage': stage, **item})
+        for item in result.get('role_holds', []):
+            r['fallout'].append({'stage':stage,'package':item['package'],'kind':'cross-role-preflight','issues':item['issues']})
         for item in result.get('blocked', []):
             r['fallout'].append({'stage': stage, 'package': item['package'], 'kind': 'debian-dependency-blocked', 'reasons': item.get('reasons')})
         if result.get('audits'):
