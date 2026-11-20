@@ -115,6 +115,8 @@ try:
     spec['native_archive_recovery']={'audit':str(audit.relative_to(a.base)),'receipt_sha256':sha(audit/'receipt.json')}
    if indep:
     spec.update(indep_only=True,host_architecture='amd64',native_toolchain_inputs=[])
+   elif plan.get('arch_only'):
+    spec['arch_only']=True
    if name in plan.get('patch_series',{}):spec['quilt_patch_series']=plan['patch_series'][name]
    if name not in plan['configure_cache_sources']:spec.pop('configure_cache',None)
    spec['binary_nmu']=0 if indep else override.get('binary_nmu',0)

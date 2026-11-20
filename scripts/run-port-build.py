@@ -9,6 +9,7 @@ import hashlib
 import json
 import subprocess
 import time
+from debian.deb822 import Dsc
 from pathlib import Path
 from patch_series_preflight import validate_patch_series
 from compiler_input_preflight import validate_compiler_inputs
@@ -99,7 +100,8 @@ def already_built(name, bootstrap, indep=False):
         policy = json.loads((a.project / 'profiles/compiler-policy.json').read_text())
         if not indep and not matches_qualified_compiler(record, policy):
             continue
-        if record.get('binary_nmu', 0) != options.get('binary_nmu', 0):
+        # A binNMU (+bN) of the same source satisfies a plain or lower-revision request.
+        if record.get('binary_nmu', 0) < options.get('binary_nmu', 0):
             continue
         if record.get('source_version') != version or record.get('host_architecture') != ('amd64' if indep else 'powerpcspe'):
             continue
@@ -250,11 +252,25 @@ try:
     for name in dict.fromkeys(plan.get('bootstrap_packages', []) + plan['packages']):
         if registry.get(name,{}).get('binary_nmu',0):
             binary_rebuilds.append(name)
+    # Cross builds produce the arch-dependent half only; Build-Depends-Indep then never
+    # has to resolve for the target. Unpatched sources take Debian's own Architecture: all
+    # packages at admission; patched ones (version +speN) build that half natively here.
+    def split_indep_source(name):
+        if name not in prepared:
+            return False
+        if not (name in plan.get('patch_series', {}) or registry.get(name, {}).get('spec')):
+            return False
+        receipt = a.base / prepared[name]['receipt']
+        record = json.loads(receipt.read_text())
+        with (receipt.parent / record['prepared_source']['path']).open() as stream:
+            return 'arch=all' in str(Dsc(stream).get('Package-List', ''))
+    split_indep = [n for n in plan['packages'] if n not in plan.get('indep_packages', []) and split_indep_source(n)]
+    r['split_indep_sources'] = split_indep
     for stage, bootstrap in [('binary-rebuilds', False), ('base-libraries', True), ('data-packages', False), ('desktop-services', False)]:
         receipt_index = None  # Refresh once per stage, including newly completed builds.
         names = binary_rebuilds if stage=='binary-rebuilds' else (plan.get('bootstrap_packages', []) if bootstrap else plan['packages'])
         indep = stage == 'data-packages'
-        if indep: names = plan.get('indep_packages', [])
+        if indep: names = list(dict.fromkeys(plan.get('indep_packages', []) + split_indep))
         elif stage == 'desktop-services': names = [n for n in names if n not in plan.get('indep_packages', [])]
         names = [n for n in names if n not in excluded and not already_built(n, bootstrap, indep)]
         if not names:
@@ -271,7 +287,7 @@ try:
             cmd.append('--bootstrap')
         if indep:
             cmd.append('--indep-only')
-        if stage == 'binary-rebuilds':
+        if stage in ('binary-rebuilds', 'desktop-services'):
             cmd.append('--arch-only')
         assert job(cmd, stage + '-audit') == 0, 'Debian dependency audit failed'
         batch = dict(plan, packages=names, initial_audit=str(audit.relative_to(a.base)),
@@ -279,7 +295,7 @@ try:
             prepared_sources=str(prepared_path.relative_to(a.base)),
             run_prefix=prefix + '-' + stage, unit_prefix=prefix + '-' + stage + '-build')
         batch['build_mode'] = 'indep' if indep else 'cross'
-        batch['arch_only'] = stage == 'binary-rebuilds'
+        batch['arch_only'] = stage in ('binary-rebuilds', 'desktop-services')
         batch['prior_failures']=historical_failures + [x for x in r['fallout'] if x.get('input_fingerprint') and x.get('failure_category')!='archive-acquisition']
         batch_path = a.output / (stage + '-plan.json')
         batch_path.write_text(json.dumps(batch, indent=2) + '\n')

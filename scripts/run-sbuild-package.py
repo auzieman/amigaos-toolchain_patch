@@ -271,7 +271,7 @@ try:
  # Keep signed snapshot indexes and ordinary dependency/setup semantics.
  cmd[-1:-1]=["--chroot-setup-commands=echo 'Acquire::Retries \"5\";' > /etc/apt/apt.conf.d/80tabor-download-retries"]
  if spec.get('indep_only'):cmd[-1:-1]=['--arch-all','--no-arch-any']
- elif spec.get('binary_nmu'):cmd[-1:-1]=['--no-arch-all']
+ elif spec.get('binary_nmu') or spec.get('arch_only'):cmd[-1:-1]=['--no-arch-all']
  else:cmd[-1:-1]=['--arch-all','--arch-any']
  if local_repository:cmd[-1:-1]=['--extra-repository=deb [trusted=yes] file:/srv/tabor-extra-packages ./']
  if shared_sdk:cmd[-1:-1]=['--extra-repository=deb [trusted=yes] file:/srv/tabor-sdk-packages ./']
@@ -317,8 +317,11 @@ try:
  produced=[subprocess.check_output(['dpkg-deb','-f',str(f),'Package'],text=True).strip() for pattern in ('*.deb','*.udeb') for f in a.output.glob(pattern)]
  def arch_matches(host,pattern):
   return subprocess.run(['dpkg-architecture','-a'+host,'-i'+pattern],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL).returncode==0
- r['package_set']=package_set(declared,produced,spec.get('host_architecture','powerpcspe'),arch_matches)
- r['binary_output_mode']='indep-only' if spec.get('indep_only') else 'arch-only-binnmu' if spec.get('binary_nmu') else 'arch-and-indep'
+ # Split builds account for their own half; admission pairs the Architecture: all half.
+ scope='indep' if spec.get('indep_only') else 'arch' if spec.get('binary_nmu') or spec.get('arch_only') else 'full'
+ r['package_set']=package_set(declared,produced,spec.get('host_architecture','powerpcspe'),arch_matches,scope)
+ r['binary_output_mode']=('indep-only' if spec.get('indep_only') else 'arch-only-binnmu' if spec.get('binary_nmu')
+                          else 'arch-only-split' if spec.get('arch_only') else 'arch-and-indep')
  r['omitted_binary_packages']=spec.get('omitted_binary_packages',[])
  r['build_metadata']={f.name:sha(f) for pattern in ['*.buildinfo','*.changes'] for f in a.output.glob(pattern)}
  save()

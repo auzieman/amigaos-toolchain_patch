@@ -28,6 +28,14 @@ class BinarySetTests(unittest.TestCase):
                         lambda host, pattern: pattern in ('any', host))
         self.assertTrue(r['complete'])
         self.assertEqual(r['installer_udebs_missing'], ['libexample-udeb'])
+    def test_split_build_halves(self):
+        match = lambda host, pattern: pattern in ('any', host)
+        arch = package_set(self.declared, ['libexample', 'libexample-dev'], 'powerpcspe', match, 'arch')
+        self.assertTrue(arch['complete'])
+        self.assertEqual(arch['arch_all_declared'], ['example-data'])
+        indep = package_set(self.declared, ['example-data'], 'powerpcspe', match, 'indep')
+        self.assertTrue(indep['complete'])
+        self.assertFalse(package_set(self.declared, ['libexample'], 'powerpcspe', match, 'arch')['complete'])
     def test_empty_metadata_cannot_claim_completion(self):
         self.assertFalse(package_set('', ['example'], 'powerpcspe', lambda *_: True)['complete'])
 

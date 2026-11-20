@@ -12,7 +12,9 @@ def check_receipt(record, policy):
         raise ValueError('Staged runtime outputs are not final distribution inputs')
     if record.get('package_set', {}).get('complete') is not True:
         raise ValueError('Distribution input lacks a complete declared binary set, including development and data packages')
-    if not matches_qualified_compiler(record, policy):
+    # The Architecture: all half of a split build is built natively and holds no target code.
+    indep_half = record.get('binary_output_mode') == 'indep-only' and record.get('host_architecture') == 'amd64'
+    if not indep_half and not matches_qualified_compiler(record, policy):
         raise ValueError('Distribution input lacks qualified GCC14 provenance')
 
 

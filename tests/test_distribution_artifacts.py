@@ -27,6 +27,12 @@ class DistributionAdmission(unittest.TestCase):
             with self.subTest(compiler=compiler), self.assertRaises(ValueError):
                 check_receipt(dict(self.record, compiler=compiler), self.policy)
 
+    def test_native_indep_half_needs_no_target_compiler(self):
+        indep = dict(self.record, compiler={}, binary_output_mode='indep-only', host_architecture='amd64')
+        check_receipt(indep, self.policy)
+        with self.assertRaises(ValueError):
+            check_receipt(dict(indep, host_architecture='powerpcspe'), self.policy)
+
     def test_incomplete_runtime(self):
         for extra in (dict(build_root_only=True), dict(required_full_rebuild=True),
                       dict(bootstrap=True), dict(bootstrap_assembly=True),
