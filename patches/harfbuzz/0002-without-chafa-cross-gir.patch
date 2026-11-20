@@ -1,0 +1,33 @@
+--- a/debian/control
++++ b/debian/control
+@@ -12,7 +12,6 @@
+  meson (>= 0.55),
+  libglib2.0-dev,
+  libcairo2-dev,
+- libchafa-dev,
+  libfreetype-dev,
+  libicu-dev,
+  libgraphite2-dev,
+--- a/debian/rules
++++ b/debian/rules
+@@ -7,12 +7,18 @@
+ export DEB_LDFLAGS_MAINT_APPEND = -Wl,-O1 -Wl,-z,defs
+ export DPKG_GENSYMBOLS_CHECK_LEVEL = 4
+ 
++# Cross builds run g-ir-compiler/g-ir-scanner through gobject-introspection's
++# QEMU-backed wrappers, as Debian does for other cross-built GIR packages.
++ifneq ($(DEB_BUILD_GNU_TYPE),$(DEB_HOST_GNU_TYPE))
++GIR_CROSS_FILE = --cross-file=$(DEB_HOST_GNU_TYPE)-gobject-introspection.ini
++endif
++
+ %:
+ 	dh $@ --buildsystem=meson --without autoreconf
+ 
+ override_dh_auto_configure:
+-	dh_auto_configure --builddir build-main -- -Dauto_features=enabled -Dgraphite2=enabled
+-	dh_auto_configure --builddir build-udeb -- -Dauto_features=enabled -Dgraphite2=disabled -Dchafa=disabled
++	dh_auto_configure --builddir build-main -- -Dauto_features=enabled -Dgraphite2=enabled -Dchafa=disabled $(GIR_CROSS_FILE)
++	dh_auto_configure --builddir build-udeb -- -Dauto_features=enabled -Dgraphite2=disabled -Dchafa=disabled $(GIR_CROSS_FILE)
+ 
+ override_dh_auto_clean:
+ 	dh_auto_clean --builddir build-main
