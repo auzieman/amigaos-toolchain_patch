@@ -196,7 +196,7 @@ try:
  assert any(subprocess.check_output(['dpkg-deb','-f',str(package),'Version'],text=True).strip()==core_version for package in core_packages), 'Pinned cross-build core package missing from verified inputs'
  config.write_text("$crossbuild_core_depends = { powerpcspe => ['crossbuild-essential-powerpcspe:native (= "+core_version+")'] };\n1;\n")
  jobs_count=int(spec.get('build_jobs',8))
- assert 1<=jobs_count<=8
+ assert 1<=jobs_count<=12, 'Reviewed per-package build jobs must be between 1 and 12'
  with config.open('a') as f:
   f.write("$build_environment = { 'OMP_NUM_THREADS' => '"+str(jobs_count)+"' };\n1;\n")
  if spec.get('qemu_cpu'):
