@@ -1265,7 +1265,31 @@
   "mako": 4,
   "openjdk-21": 4
  },
- "configure_cache_sources": [],
+ "configure_cache_sources": [
+  "libice",
+  "libsm",
+  "libx11",
+  "libxaw",
+  "libxcomposite",
+  "libxcursor",
+  "libxdamage",
+  "libxext",
+  "libxfixes",
+  "libxfont",
+  "libxi",
+  "libxinerama",
+  "libxkbcommon",
+  "libxkbfile",
+  "libxrandr",
+  "libxrender",
+  "libxres",
+  "libxss",
+  "libxt",
+  "libxtst",
+  "libxv",
+  "libxxf86vm",
+  "xorg-server"
+ ],
  "patch_series": {},
  "require_patched_sources": [],
  "force_full_rebuild": [],
@@ -1316,5 +1340,6 @@
  ],
  "externally_scheduled_sources": {
   "z3": "z3-native-tools-qualification-20261119-001; audit passed, bounded build running separately; do not duplicate"
- }
+ },
+ "configure_cache_sources_reason": "2026-11-20: restore the X.org malloc(0) cross cache (profiles/x11-configure-cache.json, probe evidence) lost when this plan was copied; recondition-20261120-001 binNMUs of libxext/libxinerama/libxrandr/libxss/libxt failed configure without it"
 }

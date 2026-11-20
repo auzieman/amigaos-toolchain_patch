@@ -14,6 +14,7 @@ p=argparse.ArgumentParser(description=__doc__)
 for n in ['project','base','output']:p.add_argument('--'+n,type=Path,required=True)
 p.add_argument('--reuse-native-audit',type=Path)
 p.add_argument('--indep-only',action='store_true',help='Native Arch:all/data build dependency audit')
+p.add_argument('--arch-only',action='store_true',help='Binary-NMU audit: binNMUs rebuild only arch-dependent packages (sbuild --no-arch-all), so Build-Depends-Indep does not apply')
 p.add_argument('--prepared-sources',type=Path)
 p.add_argument('--registry',type=Path)
 p.add_argument('--bootstrap',action='store_true')
@@ -200,7 +201,7 @@ try:
  report={'report':[]};commands=[];exits=[]
  for i,(profiles,stanzas) in enumerate(source_groups.items()):
   group=a.output/('Sources-'+str(i));group.write_text(''.join(stanzas))
-  cmd=['dose-builddebcheck','--deb-native-arch=amd64','--deb-host-arch='+('amd64' if a.indep_only else 'powerpcspe'),'--deb-profiles='+profiles,*(['--deb-drop-b-d-arch'] if a.indep_only else []),'--deb-emulate-sbuild','--failures','--successes','--explain',str(native),str(binaries),str(group)]
+  cmd=['dose-builddebcheck','--deb-native-arch=amd64','--deb-host-arch='+('amd64' if a.indep_only else 'powerpcspe'),'--deb-profiles='+profiles,*(['--deb-drop-b-d-arch'] if a.indep_only else []),*(['--deb-drop-b-d-indep'] if a.arch_only else []),'--deb-emulate-sbuild','--failures','--successes','--explain',str(native),str(binaries),str(group)]
   with (a.output/('dependency-group-'+str(i)+'.yaml')).open('w') as out,(a.output/('dose-'+str(i)+'.log')).open('w') as err:
    result=subprocess.run(cmd,stdout=out,stderr=err)
   assert result.returncode in [0,1], 'dose tool error; inspect group log'

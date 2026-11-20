@@ -271,12 +271,15 @@ try:
             cmd.append('--bootstrap')
         if indep:
             cmd.append('--indep-only')
+        if stage == 'binary-rebuilds':
+            cmd.append('--arch-only')
         assert job(cmd, stage + '-audit') == 0, 'Debian dependency audit failed'
         batch = dict(plan, packages=names, initial_audit=str(audit.relative_to(a.base)),
             initial_audit_sha256=sha(audit / 'receipt.json'), bootstrap=bootstrap,
             prepared_sources=str(prepared_path.relative_to(a.base)),
             run_prefix=prefix + '-' + stage, unit_prefix=prefix + '-' + stage + '-build')
         batch['build_mode'] = 'indep' if indep else 'cross'
+        batch['arch_only'] = stage == 'binary-rebuilds'
         batch['prior_failures']=historical_failures + [x for x in r['fallout'] if x.get('input_fingerprint') and x.get('failure_category')!='archive-acquisition']
         batch_path = a.output / (stage + '-plan.json')
         batch_path.write_text(json.dumps(batch, indent=2) + '\n')

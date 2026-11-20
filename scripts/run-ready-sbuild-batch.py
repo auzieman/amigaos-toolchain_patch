@@ -209,6 +209,7 @@ try:
   next_audit=a.base/'work'/(plan['run_prefix']+'-dependencies-'+str(wave))
   cmd=['python3',a.project/'scripts/audit-sbuild-dependencies.py','--project',a.project,'--base',a.base,'--reuse-native-audit',audit,'--output',next_audit,'--sources',*pending]
   if indep:cmd.append('--indep-only')
+  if plan.get('arch_only'):cmd.append('--arch-only')
   for key,flag in [('registry','--registry'),('prepared_sources','--prepared-sources')]:
    if plan.get(key):cmd.extend([flag,str(a.project/plan[key]) if key=='registry' else str(a.base/plan[key])])
   if plan.get('bootstrap'):cmd.append('--bootstrap')
