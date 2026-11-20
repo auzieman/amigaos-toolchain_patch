@@ -126,7 +126,7 @@ try:
    spec['scope']='Debian dose-ready cross build; apt installs real native/SPE development dependencies before compilation'
    default_jobs=min(8,max(2,32//plan['concurrency']))
    jobs_count=int(plan.get('build_jobs',{}).get(name,default_jobs))
-   assert 1<=jobs_count<=8, 'Reviewed per-package build jobs must be between 1 and 8'
+   assert 1<=jobs_count<=12, 'Reviewed per-package build jobs must be between 1 and 12'
    spec['build_jobs']=jobs_count
    fingerprint=hashlib.sha256((json.dumps(spec,sort_keys=True)+sha(a.project/'scripts/run-sbuild-package.py')).encode()).hexdigest()
    hold=retry_decision(name,fingerprint,plan.get('prior_failures',[]),plan.get('max_failed_attempts',2))
