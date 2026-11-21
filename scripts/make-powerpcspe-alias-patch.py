@@ -13,7 +13,11 @@ dependency becomes unsatisfiable. The same reasoning applies to e500v2, so:
 Positive lists ([amd64 ... powerpc]) are left alone: they enable optional
 features whose dependencies e500v2 does not have.
 
-  make-powerpcspe-alias-patch.py --tree SRC --output PATCH [--rules-line REGEX ...]
+--like ARCH (default powerpc) names the Debian architecture whose exclusion
+powerpcspe should share, e.g. ppc64 where a list names the architectures that
+lack a dependency (bluez: evolution-data-server).
+
+  make-powerpcspe-alias-patch.py --tree SRC --output PATCH [--like ARCH] [--rules-line REGEX ...]
 """
 import argparse
 import difflib
@@ -24,14 +28,15 @@ p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDes
 p.add_argument('--tree', type=Path, required=True)
 p.add_argument('--output', type=Path, required=True)
 p.add_argument('--rules-line', action='append', default=[], help='regex selecting a reviewed debian/rules line')
+p.add_argument('--like', default='powerpc', help='Debian architecture whose exclusions powerpcspe shares')
 a = p.parse_args()
 
 
 def control(text):
     def fix(match):
         archs = match.group(1).split()
-        if '!powerpc' in archs and '!powerpcspe' not in archs:
-            archs.insert(archs.index('!powerpc') + 1, '!powerpcspe')
+        if '!' + a.like in archs and '!powerpcspe' not in archs:
+            archs.insert(archs.index('!' + a.like) + 1, '!powerpcspe')
         return '[' + ' '.join(archs) + ']'
     return re.sub(r'\[([^\]\n]*)\]', fix, text)
 
@@ -40,8 +45,8 @@ def rules(text):
     out = []
     for line in text.splitlines(keepends=True):
         if any(re.search(x, line) for x in a.rules_line):
-            fixed = re.sub(r'(?<![\w-])powerpc(?![\w-])', 'powerpc powerpcspe', line)
-            assert fixed != line, 'Reviewed rules line has no powerpc word: ' + line
+            fixed = re.sub(r'(?<![\w-])' + re.escape(a.like) + r'(?![\w-])', a.like + ' powerpcspe', line, count=1)
+            assert fixed != line, 'Reviewed rules line has no ' + a.like + ' word: ' + line
             line = fixed
         out.append(line)
     return ''.join(out)
@@ -53,5 +58,5 @@ for name, transform in [('debian/control', control), ('debian/rules', rules)]:
     new = transform(old)
     patch += difflib.unified_diff(old.splitlines(keepends=True), new.splitlines(keepends=True),
                                   'a/' + name, 'b/' + name)
-assert patch, 'No powerpc exclusion to extend'
+assert patch, 'No ' + a.like + ' exclusion to extend'
 a.output.write_text(''.join(patch))

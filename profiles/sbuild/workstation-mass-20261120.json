@@ -1873,6 +1873,7 @@
  "configure_cache_sources_reason": "2026-11-20: restore the X.org malloc(0) cross cache (profiles/x11-configure-cache.json, probe evidence) lost when this plan was copied; recondition-20261120-001 binNMUs of libxext/libxinerama/libxrandr/libxss/libxt failed configure without it",
  "build_jobs_reason": "R730 has 40 cores and 125 GB; heavy long-pole sources get 12 jobs (2 GB per job cap), the rest the default share. 2026-11-20 workstation mass build: large new C++/JS sources (firefox-esr, mozjs128, Qt tools, imagemagick, gnumeric) get 12; small new sources use the default share so more of them run at once.",
  "reviewed_retries": {
-  "at-spi2-core": "2026-11-21: Atk-1.0.gir used the amd64 g-ir-scanner (GLib-2.0.gir not found); every cross meson build now gets gobject-introspection cross tools via scripts/meson_gi_cross.py"
+  "at-spi2-core": "2026-11-21: Atk-1.0.gir used the amd64 g-ir-scanner (GLib-2.0.gir not found); every cross meson build now gets gobject-introspection cross tools via scripts/meson_gi_cross.py",
+  "libwebm": "2026-11-21: python3 -> python3:native (patches/libwebm); the earlier failures were the target python3.13-minimal postinst running on the build host"
  }
 }

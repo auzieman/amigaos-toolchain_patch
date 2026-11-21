@@ -1,0 +1,92 @@
+--- a/debian/control
++++ b/debian/control
+@@ -6,8 +6,6 @@
+ Priority: optional
+ Build-Depends: chrpath,
+                debhelper-compat (= 13),
+-               gfortran,
+-               mpi-default-dev,
+                texinfo
+ Build-Depends-Indep: ghostscript
+ Standards-Version: 4.6.1
+@@ -91,23 +89,6 @@
+  .
+  This package contains the wisdom management tools.
+ 
+-Package: libfftw3-mpi3
+-Architecture: any
+-Multi-Arch: same
+-Depends: ${misc:Depends},
+-         ${shlibs:Depends}
+-Suggests: libfftw3-mpi-dev
+-Pre-Depends: ${misc:Pre-Depends}
+-Description: MPI Library for computing Fast Fourier Transforms
+- The FFTW library computes Fast Fourier Transforms (FFT) in one or more
+- dimensions. It is extremely fast. This package contains the shared library
+- versions of the fftw libraries in single, double and long double precisions.
+- Note that on some architectures double is the same as long double in which
+- case there is no long double library.
+- .
+- To get the static library and the header files, you need to install
+- libfftw3-mpi-dev. For documentation, see libfftw3-doc.
+-
+ Package: libfftw3-dev
+ Architecture: any
+ Multi-Arch: same
+@@ -127,21 +108,6 @@
+  This package contains the header files and static libraries.
+  For documentation, see libfftw3-doc.
+ 
+-Package: libfftw3-mpi-dev
+-Architecture: any
+-Multi-Arch: same
+-Section: libdevel
+-Depends: libfftw3-mpi3 (=${binary:Version}),
+-         ${misc:Depends}
+-Suggests: libfftw3-doc
+-Description: MPI Library for computing Fast Fourier Transforms - development
+- The FFTW library computes Fast Fourier Transforms (FFT) in one or more
+- dimensions. It is extremely fast. This package contains the statically linked
+- library, header files and test programs.
+- .
+- This package contains the header files and static libraries for the
+- mpi libraries. For documentation, see libfftw3-doc.
+-
+ Package: libfftw3-doc
+ Architecture: all
+ Multi-Arch: foreign
+--- a/debian/rules
++++ b/debian/rules
+@@ -53,14 +53,11 @@
+ endif
+ endif
+ 
+-ifneq (,$(findstring nog77,$(DEB_BUILD_OPTIONS)))
+-	archconfflags := $(archconfflags) F77="gfortran"
+-else
+-	archconfflags := $(archconfflags) F77="gfortran -ff2c"
+-endif
++# Tabor: no Fortran compiler for powerpcspe yet; the C library and headers are unchanged.
++archconfflags := $(archconfflags) --disable-fortran
+ 
+ # common configure options
+-archconfflags := $(archconfflags) --prefix=/usr --enable-shared --enable-threads --enable-openmp --enable-mpi --libdir=\$${prefix}/lib/$(DEB_HOST_MULTIARCH) MPILIBS="$(shell mpicc --showme:link)"
++archconfflags := $(archconfflags) --prefix=/usr --enable-shared --enable-threads --enable-openmp --disable-mpi --libdir=\$${prefix}/lib/$(DEB_HOST_MULTIARCH)
+ 
+ %:
+ 	dh $@
+@@ -137,14 +134,6 @@
+ 	  dh_install -plibfftw3-bin --sourcedir=debian/tmp-$$s; \
+ 	  dh_install -plibfftw3-$${s}3 --sourcedir=debian/tmp-$$s; \
+ 	  dh_install -plibfftw3-dev --sourcedir=debian/tmp-$$s; \
+-	  if [ $$s != "quad" ]; then \
+-	    dh_install -plibfftw3-mpi3 --sourcedir=debian/tmp-$$s; \
+-	    dh_install -plibfftw3-mpi-dev --sourcedir=debian/tmp-$$s; \
+-	    rm debian/libfftw3-$${s}3/usr/lib/$(DEB_HOST_MULTIARCH)/libfftw3*mpi*; \
+-	  fi; \
+ 	done
+-	rm debian/libfftw3-dev/usr/lib/$(DEB_HOST_MULTIARCH)/libfftw3*mpi* \
+-	   debian/libfftw3-dev/usr/include/*mpi*
+-	chrpath --delete debian/libfftw3-mpi3/usr/lib/$(DEB_HOST_MULTIARCH)/libfftw3*mpi*so*
+ 
+ 	find $(CURDIR)/debian/libfftw3-dev -type d -empty -delete

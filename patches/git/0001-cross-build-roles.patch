@@ -1,0 +1,38 @@
+--- a/debian/control
++++ b/debian/control
+@@ -6,19 +6,18 @@
+ Build-Depends: libz-dev, gettext,
+  libpcre2-dev | libpcre3-dev,
+  libcurl4-gnutls-dev, libexpat1-dev,
+- subversion, libsvn-perl, libyaml-perl,
+- tcl, python3,
++ subversion <!nocheck>, libsvn-perl <!nocheck>, libyaml-perl,
++ tcl:native, python3:native,
+  libhttp-date-perl | libtime-parsedate-perl,
+  libcgi-pm-perl,
+  liberror-perl,
+  libmailtools-perl,
+- cvs, cvsps, libdbd-sqlite3-perl,
+- unzip, libio-pty-perl,
++ cvs <!nocheck>, cvsps <!nocheck>, libdbd-sqlite3-perl <!nocheck>,
++ unzip <!nocheck>, libio-pty-perl <!nocheck>,
+  debhelper-compat (= 10),
+  dh-exec (>= 0.7),
+- dh-apache2,
+  dpkg-dev (>= 1.16.2~)
+-Build-Depends-Indep: asciidoc (>= 8.6.10), xmlto, docbook-xsl
++Build-Depends-Indep: asciidoc (>= 8.6.10), xmlto, docbook-xsl, dh-apache2
+ Standards-Version: 4.3.0.1
+ Homepage: https://git-scm.com/
+ Vcs-Git: https://repo.or.cz/r/git/debian.git/
+--- a/debian/rules
++++ b/debian/rules
+@@ -53,7 +53,7 @@
+ GIT = $(CURDIR)/debian/git
+ 
+ %:
+-	dh $@ --with apache2 --without autoreconf
++	dh $@ $(if $(wildcard /usr/share/perl5/Debian/Debhelper/Sequence/apache2.pm),--with apache2) --without autoreconf
+ 
+ override_dh_auto_configure:
+ 

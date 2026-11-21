@@ -1,0 +1,21 @@
+--- a/debian/control
++++ b/debian/control
+@@ -8,7 +8,6 @@
+ Build-Depends:
+  debhelper-compat (= 13),
+  libncurses5-dev,
+- libsndfile1-dev,
+  nasm [i386],
+  pkg-config
+ Standards-Version: 4.6.1
+--- a/debian/rules
++++ b/debian/rules
+@@ -11,7 +11,7 @@
+ 		--disable-rpath \
+ 		--enable-dynamic-frontends \
+ 		--enable-nasm \
+-		--with-fileio=sndfile
++		--with-fileio=lame
+ 
+ override_dh_auto_install:
+ 	dh_auto_install
