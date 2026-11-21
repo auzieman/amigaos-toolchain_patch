@@ -1,0 +1,31 @@
+--- a/debian/rules
++++ b/debian/rules
+@@ -16,6 +16,10 @@
+ binname = ${jam}
+ endif
+ 
++# Cross builds: jam0 runs on the build machine; the jam it builds runs on the host.
++include /usr/share/dpkg/buildtools.mk
++JAM_TOOLS = -sCC="$(CC)" -sLINK="$(CC)" -sAR="$(AR) ru" -sRANLIB="$(RANLIB)"
++
+ %:
+ 	dh $@
+ 
+@@ -28,7 +32,7 @@
+ 	${MAKE} CFLAGS="$(CPPFLAGS) $(CFLAGS)" LINKLIBS="$(LDFLAGS)" ./jam0
+   # force update of generated files
+ 	rm -f $(GENERATED)
+-	./jam0 -d x -s CCFLAGS="$(CPPFLAGS) $(CFLAGS)" -s LINKFLAGS="$(LDFLAGS)"
++	./jam0 -d x $(JAM_TOOLS) -s CCFLAGS="$(CPPFLAGS) $(CFLAGS)" -s LINKFLAGS="$(LDFLAGS)"
+ 
+ %.1: %.man.sgml
+ 	/usr/bin/docbook-to-man $< > $@
+@@ -42,7 +46,7 @@
+ 	fi
+ 
+ override_dh_auto_install:
+-	./jam0  -sBINDIR=$(CURDIR)/debian/${jam}/usr/bin \
++	./jam0  -sBINDIR=$(CURDIR)/debian/${jam}/usr/bin $(JAM_TOOLS) \
+ 		-sCCFLAGS=-g -sOPTIM=-O2 \
+ 		install
+ 	cd debian/${jam}/usr/bin && mv jam ${binname}

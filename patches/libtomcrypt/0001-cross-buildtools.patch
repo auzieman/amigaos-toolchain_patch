@@ -1,0 +1,24 @@
+--- a/debian/rules
++++ b/debian/rules
+@@ -4,6 +4,8 @@
+ export DEB_BUILD_MAINT_OPTIONS := hardening=+all
+ DPKG_EXPORT_BUILDFLAGS = 1
+ -include /usr/share/dpkg/buildflags.mk
++# Cross builds: CC/AR/RANLIB for DEB_HOST_GNU_TYPE (make defaults to cc).
++include /usr/share/dpkg/buildtools.mk
+ 
+ export CFLAGS += -DGMP_DESC -DLTM_DESC -DUSE_LTM
+ 
+@@ -20,10 +22,10 @@
+ 
+ override_dh_auto_build:
+ 	$(MAKE) V=1 docs
+-	$(MAKE) -f makefile.shared EXTRALIBS="-lgmp -ltommath" -j$(NUMJOBS)
++	$(MAKE) -f makefile.shared CC="$(CC)" AR="$(AR)" RANLIB="$(RANLIB)" EXTRALIBS="-lgmp -ltommath" -j$(NUMJOBS)
+ 
+ override_dh_auto_install:
+-	$(MAKE) DESTDIR=$(CURDIR)/debian/tmp INSTALL_GROUP=root LIBPATH=/usr/lib/$(DEB_HOST_MULTIARCH) PREFIX=/usr install -f makefile.shared
++	$(MAKE) DESTDIR=$(CURDIR)/debian/tmp INSTALL_GROUP=root LIBPATH=/usr/lib/$(DEB_HOST_MULTIARCH) PREFIX=/usr CC="$(CC)" AR="$(AR)" RANLIB="$(RANLIB)" install -f makefile.shared
+ 
+ override_dh_auto_clean:
+ 	rm -f doc/crypt.pdf

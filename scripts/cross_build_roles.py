@@ -95,10 +95,12 @@ def reduce_dependencies(deps, profiles, host='powerpcspe', build='amd64'):
 def indep_cross_installable(reduced, native_records, build='amd64'):
     """Whether reduced Build-Depends-Indep can be installed in a cross build root.
 
-    A build tool qualifies when it is Multi-Arch: foreign, explicitly native, or an
-    Architecture: all package whose own dependencies all qualify one level down
-    (python3-sphinx fails: its python3 would resolve for the target). Returns the
-    clauses that do not qualify; empty means one cross build can produce both halves.
+    A build tool qualifies when it is Multi-Arch: foreign or explicitly native. apt
+    treats Architecture: all as the build architecture, so without Multi-Arch: foreign
+    it cannot satisfy a dependency of the host-architecture build-dependency package
+    (libgpg-error: mingw-w64:powerpcspe not installable, workstation-mass-20261120-006;
+    python3-sphinx likewise). Returns the clauses that do not qualify; empty means one
+    cross build can produce both halves.
     """
     native = {}
     for record in native_records:
@@ -118,13 +120,4 @@ def indep_cross_installable(reduced, native_records, build='amd64'):
         multi_arch = (record or {}).get('Multi-Arch')
         return multi_arch == 'foreign' or (qualifier == 'any' and multi_arch == 'allowed')
 
-    def qualifies(name):
-        record = native.get(name.partition(':')[0])
-        if foreign(name):
-            return True
-        if record is None or record.get('Architecture') != 'all':
-            return False
-        return all(any(foreign(alt) or native.get(alt.partition(':')[0], {}).get('Architecture') == 'all'
-                       for alt in alts) for _, alts in names(record.get('Depends', '')))
-
-    return [clause for clause, alts in names(reduced) if not any(qualifies(alt) for alt in alts)]
+    return [clause for clause, alts in names(reduced) if not any(foreign(alt) for alt in alts)]
