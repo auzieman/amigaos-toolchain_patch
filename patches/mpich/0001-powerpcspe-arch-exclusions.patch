@@ -1,0 +1,22 @@
+--- a/debian/control
++++ b/debian/control
+@@ -13,7 +13,7 @@
+ 	       librdmacm-dev [!hurd-any],
+ 	       libslurm-dev (>= 23.11) [!hurd-any],
+ 	       libibverbs-dev (>= 1.1.7) [!hurd-any],
+-	       libfabric-dev [!hurd-any !powerpc !sh4],
++	       libfabric-dev [!hurd-any !powerpc !powerpcspe !sh4],
+ 	       libnuma-dev [!hurd-any],
+ 	       libucx-dev [amd64 arm64 ppc64el riscv64 loong64],
+                libpmix-dev [amd64 arm64 mips64el ppc64el riscv64 s390x loong64 alpha ppc64 sparc64],
+--- a/debian/rules
++++ b/debian/rules
+@@ -29,7 +29,7 @@
+ NO_ROMIO_ARCH:= hurd-amd64 hurd-i386
+ NO_VERBS_ARCH:= hurd-amd64 hurd-i386
+ NO_SLURM_ARCH:= hurd-amd64 hurd-i386
+-NO_FABRIC_ARCH:= hurd-amd64 hurd-i386 powerpc sh4
++NO_FABRIC_ARCH:= hurd-amd64 hurd-i386 powerpc powerpcspe sh4
+ NO_REAL128_ARCH:= armel armhf mipsel hppa m68k sh4
+ # Pick one as default, unlisted ones get CH3
+ CH4_UCX_ARCH:= $(shell sed -n -r '/^Build/,/^$$/s/.*libucx-dev *\[([^]]*)\].*/\1/p' debian/control)

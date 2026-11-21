@@ -133,8 +133,10 @@ try:
    jobs_count=int(plan.get('build_jobs',{}).get(name,default_jobs))
    assert 1<=jobs_count<=12, 'Reviewed per-package build jobs must be between 1 and 12'
    spec['build_jobs']=jobs_count
-   fingerprint=hashlib.sha256((json.dumps(spec,sort_keys=True)+sha(a.project/'scripts/run-sbuild-package.py')).encode()).hexdigest()
+   fingerprint=hashlib.sha256((json.dumps(spec,sort_keys=True)+sha(a.project/'scripts/run-sbuild-package.py')+sha(a.project/'scripts/meson_gi_cross.py')).encode()).hexdigest()
    hold=retry_decision(name,fingerprint,plan.get('prior_failures',[]),plan.get('max_failed_attempts',2))
+   # A reviewed fix for a package at its failure limit earns one more attempt with changed inputs.
+   if hold=='failure-limit' and plan.get('reviewed_retries',{}).get(name):hold=None
    if hold:
     r['items'].append({'package':name,'status':'evaluation-required','retry_hold':hold,'input_fingerprint':fingerprint,'wave':wave,'exit':0})
     save();continue

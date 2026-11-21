@@ -1,0 +1,20 @@
+--- a/debian/control
++++ b/debian/control
+@@ -13,7 +13,7 @@
+                libxi-dev,
+                zlib1g-dev,
+                libdeflate-dev,
+-               liblerc-dev [!s390x !hppa !powerpc !ppc64 !sparc64],
++               liblerc-dev [!s390x !hppa !powerpc !powerpcspe !ppc64 !sparc64],
+                sphinx <!nodoc>
+ Standards-Version: 4.6.2
+ Homepage: https://libtiff.gitlab.io/libtiff/
+@@ -57,7 +57,7 @@
+          libtiffxx6 (= ${binary:Version}),
+          zlib1g-dev,
+          libdeflate-dev,
+-         liblerc-dev [!s390x !hppa !powerpc !ppc64 !sparc64],
++         liblerc-dev [!s390x !hppa !powerpc !powerpcspe !ppc64 !sparc64],
+          ${misc:Depends}
+ Replaces: libtiff4-dev (<< 4.0.3-6~),
+           libtiff5-alt-dev (<< 4.0.3-6~),

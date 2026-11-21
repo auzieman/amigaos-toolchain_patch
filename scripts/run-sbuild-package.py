@@ -10,6 +10,7 @@ from debian.deb822 import Packages, Dsc
 from binary_package_completeness import package_set
 from prepared_source_reuse import verify_prepared
 from build_input_gate import starting_build_hook
+from meson_gi_cross import chroot_setup_command as meson_gi_cross_command
 from apt_archive_cache import prepare as prepare_apt_cache, retain as retain_apt_cache, refresh as refresh_apt_cache, mapped_root_ids
 from native_archive_recovery import requests_for_failure
 from sbuild_local_repository import prepare as prepare_local_repository
@@ -274,6 +275,10 @@ try:
  # Standard apt acquisition policy inside this disposable sbuild root.
  # Keep signed snapshot indexes and ordinary dependency/setup semantics.
  cmd[-1:-1]=["--chroot-setup-commands=echo 'Acquire::Retries \"5\";' > /etc/apt/apt.conf.d/80tabor-download-retries"]
+ # Cross meson builds see gobject-introspection's QEMU-backed GIR tools (meson_gi_cross.py).
+ if not spec.get('indep_only') and spec.get('host_architecture','powerpcspe')=='powerpcspe':
+  cmd[-1:-1]=['--chroot-setup-commands='+meson_gi_cross_command()]
+  r['meson_gi_cross_sha256']=sha(a.project/'scripts/meson_gi_cross.py')
  if spec.get('indep_only'):cmd[-1:-1]=['--arch-all','--no-arch-any']
  elif spec.get('binary_nmu') or spec.get('arch_only'):cmd[-1:-1]=['--no-arch-all']
  else:cmd[-1:-1]=['--arch-all','--arch-any']
