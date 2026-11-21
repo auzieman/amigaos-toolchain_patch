@@ -474,7 +474,7 @@
     },
     "git": {
       "spec": "profiles/sbuild/git.json",
-      "purpose": "subversion/libsvn-perl/cvs/cvsps/sqlite/pty/unzip are test-only (<!nocheck>); tcl and python3 only fix shebangs (:native); dh-apache2 serves gitweb (Architecture: all) so it moves to Build-Depends-Indep and the apache2 dh sequence runs only when installed. Debian version kept so Debian's arch-all git packages match."
+      "purpose": "subversion/libsvn-perl/cvs/cvsps/sqlite/pty/unzip are test-only (<!nocheck>); tcl and python3 only fix shebangs (python3:native; tcl is Multi-Arch: foreign, so dpkg rejects tcl:native and the plain name already resolves natively); dh-apache2 serves gitweb (Architecture: all) so it moves to Build-Depends-Indep and the apache2 dh sequence runs only when installed. Debian version kept so Debian's arch-all git packages match."
     },
     "bluez": {
       "spec": "profiles/sbuild/bluez.json",

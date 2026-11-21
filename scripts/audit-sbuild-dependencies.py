@@ -9,7 +9,7 @@ from pathlib import Path
 from debian.deb822 import Dsc, Release, Packages
 import yaml
 from compiler_provenance import matches_qualified_compiler
-from cross_build_roles import source_role_issues, multiarch_index_risks
+from cross_build_roles import source_role_issues, multiarch_index_risks, invalid_qualifiers, reduce_dependencies
 p=argparse.ArgumentParser(description=__doc__)
 for n in ['project','base','output']:p.add_argument('--'+n,type=Path,required=True)
 p.add_argument('--reuse-native-audit',type=Path)
@@ -154,6 +154,7 @@ try:
  version_file=a.output/'multiarch-version-preflight.json'
  version_file.write_text(json.dumps({'scope':'Candidate version pair risks, not a replacement for Debian coinstallation decisions','risks':multiarch_index_risks(native,binaries)},indent=2)+'\n')
  r['multiarch_version_preflight_sha256']=sha(version_file)
+ with native.open() as index:native_records=[{k:x[k] for k in ('Package','Version','Architecture','Multi-Arch') if k in x} for x in Packages.iter_paragraphs(index)]
  requested=list(dict.fromkeys(a.sources if a.sources is not None else profile['packages']))
  assert set(requested)<=set(profile['packages']), 'Audit source request outside registered inventory'
  r['requested_sources']=requested
@@ -185,6 +186,10 @@ try:
    additions=settings.get('extra_build_depends',[])
    if additions:source['Build-Depends']=source.get('Build-Depends','')+(', ' if source.get('Build-Depends') else '')+', '.join(additions)
    issues=source_role_issues(source,profiles,host='amd64' if a.indep_only else 'powerpcspe',exceptions=settings.get('cross_role_exceptions'))
+   # dpkg-checkbuilddeps validates qualifiers in native arch:all builds too.
+   fields=('Build-Depends','Build-Depends-Indep') if a.indep_only else ('Build-Depends','Build-Depends-Arch') if a.arch_only else ('Build-Depends','Build-Depends-Arch','Build-Depends-Indep')
+   deps=', '.join(source[k] for k in fields if source.get(k))
+   issues+=invalid_qualifiers(reduce_dependencies(deps,profiles,host='amd64' if a.indep_only else 'powerpcspe'),native_records)
    if issues:role_holds.append({'package':name,'issues':issues})
    probe_dir=a.output/'apt-probe-sources';probe_dir.mkdir(exist_ok=True)
    probe_source=Dsc(str(source).splitlines());probe_source['Source']=probe_source.pop('Package')
@@ -195,7 +200,7 @@ try:
    requests_file.write_text(json.dumps(requests,indent=2)+'\n')
    text=str(source)+'\n';out.write(text);source_groups.setdefault(profiles,[]).append(text);count+=1
  role_file=a.output/'cross-role-preflight.json'
- role_file.write_text(json.dumps({'scope':'Active cross dependencies reduced by Dpkg; explicit mixed Python development wrappers require review before dispatch','holds':role_holds},indent=2)+'\n')
+ role_file.write_text(json.dumps({'scope':'Active cross dependencies reduced by Dpkg; explicit mixed Python development wrappers and architecture qualifiers dpkg rejects require review before dispatch','holds':role_holds},indent=2)+'\n')
  r['cross_role_preflight_sha256']=sha(role_file)
  r['cross_role_recipe_sha256']=sha(Path(__file__).with_name('cross_build_roles.py'))
  report={'report':[]};commands=[];exits=[]

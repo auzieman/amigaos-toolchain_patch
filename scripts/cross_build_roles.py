@@ -5,6 +5,7 @@ import subprocess
 
 PYTHON_DEV = re.compile(r'(?:^|[,|])\s*(python3(?:\.\d+)?(?:-all)?-dev)(?::([a-z0-9-]+))?\b')
 REDUCE = '''use Dpkg::Deps qw(deps_parse); use JSON::PP; local $/; my $r=decode_json(<STDIN>); my $d=deps_parse($r->{deps},build_dep=>1,reduce_arch=>1,host_arch=>$r->{host},build_arch=>$r->{build},reduce_profiles=>1,build_profiles=>$r->{profiles}); die "dependency parse failed" unless defined $d; print $d->output;'''
+QUALIFIERS = '''use Dpkg::Deps qw(deps_parse); use Dpkg::Deps::KnownFacts; use JSON::PP; local $/; my $r=decode_json(<STDIN>); my $f=Dpkg::Deps::KnownFacts->new(); my %known; for my $p (@{$r->{records}}) {$f->add_installed_package($p->{package},$p->{version},$p->{arch},$p->{multiarch}); $known{$p->{package}}=1} my $d=deps_parse($r->{deps},build_dep=>1,build_arch=>$r->{build}); die "dependency parse failed" unless defined $d; my %bad; for my $c ($d->get_deps) {my @alts=$c->isa("Dpkg::Deps::OR")?$c->get_deps:($c); my @q=grep {my $q=$_->{archqual}//""; ($q eq "native" or $q eq "any") and $known{$_->{package}} and !deps_parse($_->{package}.":".$q,build_dep=>1,build_arch=>$r->{build})->get_evaluation($f)} @alts; next unless @q; next if grep {$_->get_evaluation($f)} @alts; $bad{$_->{package}.":".$_->{archqual}}=1 for @q} print encode_json([sort keys %bad]);'''
 
 
 def mixed_python_dependencies(reduced, build='amd64', exceptions=None):
@@ -58,6 +59,31 @@ def multiarch_index_risks(native_path, target_path):
     from debian.deb822 import Packages
     with open(native_path) as native, open(target_path) as target:
         return multiarch_version_risks(Packages.iter_paragraphs(native), Packages.iter_paragraphs(target))
+
+
+def invalid_qualifiers(reduced, native_records, build='amd64'):
+    """Architecture-qualified build dependencies that dpkg-checkbuilddeps rejects.
+
+    apt and dose accept tcl:native although tcl is Multi-Arch: foreign; dpkg does not
+    (git, workstation-mass-20261120-006). Dpkg::Deps::KnownFacts makes the decision, as
+    in dpkg-checkbuilddeps, against the native index. An alternative group passes when
+    any alternative is satisfiable as written (samba: libparse-yapp-perl:native |
+    libparse-yapp-perl). Qualified names absent from the index are left to the
+    dependency audit.
+    """
+    if not re.search(r':(?:native|any)\b', reduced):
+        return []
+    named = set(re.findall(r'(?:^|[,|])\s*([a-z0-9][a-z0-9+.-]*)', reduced))
+    records = [{'package': r['Package'], 'version': r['Version'], 'arch': r['Architecture'],
+                'multiarch': r.get('Multi-Arch', 'no')}
+               for r in native_records if r['Package'] in named and r.get('Architecture') in (build, 'all')]
+    rejected = json.loads(subprocess.check_output(['perl', '-e', QUALIFIERS], text=True,
+        input=json.dumps({'deps': reduced, 'build': build, 'records': records})))
+    multi_arch = {r['package']: r['multiarch'] for r in records}
+    return [{'dependency': dep, 'multi_arch': multi_arch.get(dep.partition(':')[0]),
+             'reason': 'dpkg-checkbuilddeps cannot satisfy this architecture qualifier from the native index',
+             'action': 'Multi-Arch: foreign tools resolve for the build architecture unqualified; :any needs Multi-Arch: allowed'}
+            for dep in rejected]
 
 
 def reduce_dependencies(deps, profiles, host='powerpcspe', build='amd64'):
