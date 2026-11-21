@@ -20,6 +20,10 @@ p.add_argument('--base',type=Path,required=True)
 p.add_argument('--spec',type=Path,required=True)
 p.add_argument('--output',type=Path,required=True)
 a=p.parse_args();spec=json.loads(a.spec.read_text())
+def link_input(src,dst):
+ # Verified inputs are immutable; a hard link on the same filesystem costs no space.
+ try:os.link(src,dst)
+ except OSError:shutil.copyfile(src,dst)
 if not spec.get('prepare_only') and spec.get('host_architecture','powerpcspe') == 'powerpcspe':
  policy=json.loads((a.project/'profiles/compiler-policy.json').read_text())
  assert policy['required_gcc_major']==14 and policy['qualification_status']=='passed' and policy.get('qualified_sdk_receipt'), 'SPE compilation blocked pending qualified GCC14 SDK; GCC8 is not permitted'
@@ -57,7 +61,7 @@ try:
  for entry in component['files']:
   assert Path(entry['filename']).name==entry['filename']
   src=a.base/spec['source_cache']/entry['filename'];assert sha(src)==entry['sha256']
-  shutil.copyfile(src,sources/src.name);r['source_inputs'].append(entry)
+  link_input(src,sources/src.name);r['source_inputs'].append(entry)
  extras=a.output/'extra-packages';extras.mkdir()
  for item in spec['extra_receipts']:
   receipt=a.base/item['receipt'];assert receipt.resolve().is_relative_to(a.base.resolve())
@@ -77,7 +81,7 @@ try:
    assert subprocess.check_output(['dpkg-deb','-f',str(src),'Package'],text=True).strip()==package
    arch=subprocess.check_output(['dpkg-deb','-f',str(src),'Architecture'],text=True).strip()
    assert arch=='powerpcspe' or (arch=='all' and item.get('allow_arch_all')) or (arch=='amd64' and item.get('native_dependency_provider'))
-   assert not (extras/name).exists();shutil.copyfile(src,extras/name)
+   assert not (extras/name).exists();link_input(src,extras/name)
    found.add(package)
    r['extra_package_inputs'].append({'file':name,'sha256':entry['sha256'],'receipt_sha256':sha(receipt)})
   assert set(item['packages'])==found, 'Requested packages absent from the pinned receipt'
@@ -92,7 +96,7 @@ try:
   assert subprocess.check_output(['dpkg-deb','-f',str(src),'Architecture'],text=True).strip()=='amd64'
   if shared_sdk:
    assert sha(src)==shared_sdk['package_sha256'] and sha(receipt)==shared_sdk['sdk_receipt_sha256']
-  else:shutil.copyfile(src,extras/src.name)
+  else:link_input(src,extras/src.name)
   r['extra_package_inputs'].append({'file':src.name,'sha256':sha(src),'role':'shared read-only installed compiler' if shared_sdk else 'native SPE cross compiler','receipt_sha256':sha(receipt)})
  if not spec.get('prepare_only') and spec.get('host_architecture','powerpcspe')=='powerpcspe':
   r['compiler']={'gcc_major':14,'sdk_receipt_sha256':policy['qualified_sdk_receipt_sha256']}
