@@ -14,7 +14,7 @@ from cross_build_roles import indep_cross_installable, reduce_dependencies
 from pathlib import Path
 from patch_series_preflight import validate_patch_series
 from compiler_input_preflight import validate_compiler_inputs
-from build_failure_evidence import archive_failures
+from build_failure_evidence import archive_failures, disk_full
 from compiler_provenance import matches_qualified_compiler
 from distribution_artifacts import check_receipt
 from build_workspace import started
@@ -176,6 +176,9 @@ try:
             # Older summaries could hide apt fetch errors outside the700-line
             # tail. Preserve receipts but do not freeze a transport failure.
             if x.get('failure_stage') in ['install-deps','apt-get-update','apt-get-dist-upgrade'] and x.get('work') and archive_failures(Path(x['work'])/'sbuild.log'):
+                continue
+            # Disk exhaustion is the build server's failure, not the package's.
+            if x.get('work') and disk_full(Path(x['work'])/'sbuild.log'):
                 continue
             failures.append(x)
         if failures:

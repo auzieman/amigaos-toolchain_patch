@@ -5,9 +5,9 @@ The Debian solver supplies readiness and dependency explanations. This controlle
 only bounds concurrency, retains outcomes and rechecks after the artifact pool
 changes; it does not implement dependency resolution or execute target programs.
 """
-import argparse,collections,hashlib,json,re,subprocess
+import argparse,collections,hashlib,json,re,shutil,subprocess,threading,time
 from pathlib import Path
-from build_failure_evidence import archive_failures
+from build_failure_evidence import archive_failures, disk_full
 from bounded_build_dispatch import completed_jobs
 from build_retry_policy import retry_decision, queue_views, dependency_progress_retries
 from debian.deb822 import Packages, PkgRelation
@@ -22,20 +22,25 @@ assert not (set(plan['packages']) & set(scope.get('deferred_candidates',{}))), '
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 r={'status':'running','plan_sha256':sha(a.plan),'items':[],'audits':[],
    'target_execution':False,'target_installation':False,'boot_image_ready':False,'qemu_launched':False}
+MIN_FREE_DISK=60*2**30
+save_lock=threading.Lock()
+
+
 def save():
- r['latest_items']=list({x['package']:x for x in r['items']}.values())
- (a.output/'receipt.json').write_text(json.dumps(r,indent=2)+'\n')
- for name,entries in queue_views(r).items():
-  (a.output/(name+'-queue.json')).write_text(json.dumps(entries,indent=2)+'\n')
- view=a.base/'viewport-live-001/current.json'
- if view.parent.exists():
-  done=sum(x['status']=='debian-packages-built-not-target-installed' for x in r['items'])
-  failed=sum(x['status']=='failed-see-retained-log' for x in r['items'])
-  running=[x['package'] for x in r['items'] if x['status']=='running']
-  queued=sum(x['status']=='queued' for x in r['items'])
-  view.write_text(json.dumps({'iteration':', '.join(running) or r['status'],
-   'runtime':f'Debian dependency-ready queue: {done} built, {failed} failed, {queued} ready/queued, {len(r.get("blocked",[]))} dependency-blocked; max {plan["concurrency"]} jobs',
-   'viewer':'Package-managed new-image assembly and requested QEMU boot follow build/install acceptance'},indent=2)+'\n')
+ with save_lock:
+  r['latest_items']=list({x['package']:x for x in r['items']}.values())
+  (a.output/'receipt.json').write_text(json.dumps(r,indent=2)+'\n')
+  for name,entries in queue_views(r).items():
+   (a.output/(name+'-queue.json')).write_text(json.dumps(entries,indent=2)+'\n')
+  view=a.base/'viewport-live-001/current.json'
+  if view.parent.exists():
+   done=sum(x['status']=='debian-packages-built-not-target-installed' for x in r['items'])
+   failed=sum(x['status']=='failed-see-retained-log' for x in r['items'])
+   running=[x['package'] for x in r['items'] if x['status']=='running']
+   queued=sum(x['status']=='queued' for x in r['items'])
+   view.write_text(json.dumps({'iteration':', '.join(running) or r['status'],
+    'runtime':f'Debian dependency-ready queue: {done} built, {failed} failed, {queued} ready/queued, {len(r.get("blocked",[]))} dependency-blocked; max {plan["concurrency"]} jobs',
+    'viewer':'Package-managed new-image assembly and requested QEMU boot follow build/install acceptance'},indent=2)+'\n')
 def scoped(cmd,unit,cpus,memory,logpath):
  with logpath.open('w') as log:
   result=subprocess.run(['systemd-run','--quiet','--wait','--pipe','--collect','--unit='+unit,
@@ -153,6 +158,11 @@ try:
    job[0]['status']='running';save()
   def run_job(job):
    item,cmd,log=job
+   # A full build disk fails every build after it; hold the slot until space returns.
+   while shutil.disk_usage(a.base).free<MIN_FREE_DISK:
+    if item['status']!='waiting-for-disk':item['status']='waiting-for-disk';save()
+    time.sleep(60)
+   if item['status']=='waiting-for-disk':item['status']='running';save()
    jobs_count=int(plan.get('build_jobs',{}).get(item['package'],default_jobs))
    return scoped(cmd,plan['unit_prefix']+'-'+item['package']+'-attempt-'+str(item['attempt']),jobs_count,str(max(6,2*jobs_count))+'G',log)
   def shared_setup_failed():
@@ -182,7 +192,7 @@ try:
     item['archive_diagnostics']=acquisition
     text='\n'.join(errors+acquisition)+journal
     if not source_log.exists():category='pre-sbuild-setup'
-    elif re.search(r'oom-kill|OOM killer|Error creating chroot|Permission denied',text):category='infrastructure'
+    elif re.search(r'oom-kill|OOM killer|Error creating chroot|Permission denied|No space left on device',text) or disk_full(source_log):category='infrastructure'
     elif re.search(r'Syntax error .*apt.conf|apt-utils.*not installed',text):category='build-root-configuration'
     elif acquisition:category='archive-acquisition'
     elif re.search(r'trying to overwrite|dpkg: error processing archive',text):category='package-coinstallation'

@@ -14,6 +14,8 @@ class RetryPolicyTests(unittest.TestCase):
   self.assertEqual(m.retry_decision('cairo','c',[self.failure('a'),self.failure('b')]),'failure-limit')
  def test_dependency_failure_does_not_exhaust_compile_budget(self):
   self.assertIsNone(m.retry_decision('cairo','a',[self.failure('a','dependency-installation')]))
+ def test_infrastructure_failure_does_not_freeze_inputs(self):
+  self.assertIsNone(m.retry_decision('cairo','a',[self.failure('a','infrastructure')]))
  def test_waiting_preserves_dependency_alternatives(self):
   refs='foo:powerpcspe (>= 2) | bar:powerpcspe'
   views=m.queue_views({'blocked':[{'package':'cairo','reasons':[{'missing':{'pkg':{'unsat-dependency':refs}}}]}]})

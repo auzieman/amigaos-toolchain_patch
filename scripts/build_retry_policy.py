@@ -4,7 +4,7 @@ def retry_decision(package, fingerprint, history, max_failures=2):
     if max_failures < 1:
         raise ValueError('max_failures must be positive')
     failed = [x for x in history if x.get('package') == package
-              and x.get('exit') and x.get('failure_category') != 'dependency-installation']
+              and x.get('exit') and x.get('failure_category') not in ('dependency-installation', 'infrastructure')]
     if any(x.get('input_fingerprint') == fingerprint for x in failed):
         return 'unchanged-inputs'
     if len(failed) >= max_failures:
