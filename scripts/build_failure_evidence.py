@@ -18,5 +18,11 @@ def archive_failures(path):
 def disk_full(path):
     """A build that ran out of disk says nothing about its sources."""
     if not path.exists():return False
-    with path.open(errors='replace') as stream:
-        return any('No space left on device' in line for line in stream)
+    needle=b'No space left on device'
+    # Fixed-size chunks: some sbuild logs hold progress output with no newlines.
+    with path.open('rb') as stream:
+        tail=b''
+        for chunk in iter(lambda:stream.read(1<<20),b''):
+            if needle in tail+chunk:return True
+            tail=chunk[-len(needle):]
+    return False

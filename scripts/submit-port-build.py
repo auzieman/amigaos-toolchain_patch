@@ -78,7 +78,7 @@ with tarfile.open(fileobj=payload, mode='w') as tar:
 assert payload.tell() < 32 * 1024 * 1024, 'Unexpectedly large submission; review inputs'
 remote(['tar', '-xf', '-', '-C', snapshot], input=payload.getvalue())
 command=['systemd-run', '--unit='+submission_unit, '--collect',
-    '--property=CPUQuota=100%', '--property=MemoryMax=1G', '--property=TasksMax=128',
+    '--property=CPUQuota=100%', '--property=MemoryMax=4G', '--property=TasksMax=128',
     'python3', snapshot + '/scripts/run-port-build.py', '--project', snapshot,
     '--base', base, '--plan', snapshot + '/' + a.plan,
     '--native-audit', base + '/' + a.native_audit,
