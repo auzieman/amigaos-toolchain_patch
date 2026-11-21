@@ -1,0 +1,11 @@
+{
+  "source": "Debian guile-3.0 3.0.10+really3.0.10-4 after its supplied patches",
+  "version": "3.0.10+really3.0.10-4",
+  "scope": "Cross build: build-host gen-scmconfig compiled with -iquote. instead of -I., so <string.h>'s <strings.h> is the system header, not libguile/strings.h. Upstream file, so a quilt patch (3.0 (quilt) rejects direct upstream changes).",
+  "patches": [
+    {
+      "path": "patches/guile-3.0/0001-gen-scmconfig-iquote.patch",
+      "sha256": "0c2fb39219a18be91ef71d47f343432e72fec0f972b7054f9339193a27e0380f"
+    }
+  ]
+}
