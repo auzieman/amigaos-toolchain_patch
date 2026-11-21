@@ -7,9 +7,10 @@
   "source_patch": {
     "path": "patches/efl/0002-debian-full-cross-tools.patch",
     "sha256": "3a4798cbf621dc34dc18332a3b495b43f1d160f06ed57ec3844c34552cabe991",
-    "version": "1.28.1-1+spe7",
-    "changelog_entry": "Preserve Debian features and dependencies; allow matching native generators and Python for cross builds."
+    "version": "1.28.1-1",
+    "preserve_debian_version": true
   },
+  "prior_versions_not_indexed": "2026-11-21: EFL libraries are Multi-Arch: same and its tools Multi-Arch: foreign, so apt may satisfy a consumer's libeet-bin/libecore-bin with Debian's amd64 1.28.1-1, which then requires every amd64/powerpcspe library pair at 1.28.1-1. Target +spe4..+spe6 builds sort higher and cannot coinstall (ejamz/terminology given back in every run since 2026-11-19). Keep Debian's version and stop indexing the earlier +speN builds; their receipts stay recorded.",
   "source_lock": "profiles/expanded-sources.lock.json",
   "source_cache": "desktop-source-cache",
   "uapi_version": "6.12.115-2+spe1"

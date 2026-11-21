@@ -82,10 +82,11 @@ try:
     settings={**profile,**profile.get('package_inputs',{}).get(source_name,{})}
     component=json.loads((a.project/settings['source_lock']).read_text())['components'][source_name]
     expected_version=component['version']
-    override=registry.get(source_name,{})
+    override=registry.get(source_name,{});retired_reason=None
     if override.get('spec'):
      reviewed=json.loads((a.project/override['spec']).read_text())
      expected_version=reviewed.get('source_patch',{}).get('version',expected_version)
+     retired_reason=reviewed.get('prior_versions_not_indexed')
      required_patch=reviewed.get('source_patch',{}).get('sha256')
      if required_patch and record.get('patched_source',{}).get('patch_sha256')!=required_patch:
       # A new same-version source patch does not invalidate previously built
@@ -95,6 +96,11 @@ try:
     source_field=identity.get('Source',source_name)
     binary_source_version=source_field.split('(',1)[1].rstrip(')') if '(' in source_field else identity['Version']
     if binary_source_version!=expected_version:
+     # Reviewed specs may withdraw earlier versions that cannot coinstall with
+     # Debian's native Multi-Arch: same packages; receipts are kept, not indexed.
+     if retired_reason:
+      r['historical_variants_not_indexed'].append({'file':name,'receipt':str(path.relative_to(a.base)),'source_version':binary_source_version,'selected_source_version':expected_version,'reason':retired_reason})
+      continue
      inspection=path.parent/'payload-inspection.json'
      inspected=(inspection.is_file() and record.get('payload_inspection_sha256')==sha(inspection) and
                 json.loads(inspection.read_text()).get('status')=='package-hashes-and-elf32-big-endian-powerpc-payloads-verified')
