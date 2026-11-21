@@ -446,6 +446,19 @@
     "vala": {
       "build_profiles": "cross,nocheck,pkg.vala.nographviz",
       "purpose": "Debian build profile pkg.vala.nographviz drops valadoc and its graphviz tail (gtk2, librsvg/Rust, guile); valac, libvala and the vapi files are unchanged. valac:powerpcspe is the thin host package Debian cross builds install."
+    },
+    "libsdl2": {
+      "spec": "profiles/sbuild/libsdl2.json",
+      "purpose": "Games path (Quake II, dosbox, hatari): fcitx pulls Qt6 tools, ibus pulls GTK4, PulseAudio pulls bluez/evolution-data-server. ALSA, X11, Wayland, KMS/DRM, GL/GLES/Vulkan, libdecor and HIDAPI stay. +spe1 so a later full-audio build is +spe2.",
+      "build_profiles": "cross,nocheck,pkg.libsdl2.nopipewire,pkg.libsdl2.nosndio"
+    },
+    "hspell": {
+      "spec": "profiles/sbuild/hspell.json",
+      "purpose": "debian/rules builds only the hunspell target; aspell-he (used by the aspell/test targets) needs target aspell and is not used. Behind enchant-2 -> gspell -> mousepad."
+    },
+    "libvoikko": {
+      "spec": "profiles/sbuild/libvoikko.json",
+      "purpose": "Cross-role fix (docs/cross-build-roles.md): python3 only runs dh-python and installs the Architecture: all binding, so it is python3:native. Behind enchant-2 -> gspell -> mousepad."
     }
   }
 }

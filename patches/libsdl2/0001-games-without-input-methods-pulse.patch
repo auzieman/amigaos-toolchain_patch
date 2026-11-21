@@ -1,0 +1,47 @@
+--- a/debian/control
++++ b/debian/control
+@@ -9,7 +9,6 @@
+ Standards-Version: 4.7.2
+ Build-Depends:
+  debhelper-compat (= 13),
+- fcitx-libs-dev,
+  libasound2-dev [linux-any],
+  libdbus-1-dev,
+  libdecor-0-dev (>= 0.1.1-2~) [linux-any],
+@@ -18,9 +17,7 @@
+  libgbm-dev [linux-any],
+  libgl-dev,
+  libgles-dev [!hurd-any],
+- libibus-1.0-dev,
+  libpipewire-0.3-dev (>= 0.3.20) [linux-any] <!pkg.libsdl2.nopipewire>,
+- libpulse-dev,
+  libsamplerate0-dev,
+  libsndio-dev <!pkg.libsdl2.nosndio>,
+  libudev-dev [linux-any],
+@@ -83,8 +80,6 @@
+  libgbm-dev [linux-any],
+  libgl-dev,
+  libgles-dev [!hurd-any],
+- libibus-1.0-dev,
+- libpulse-dev,
+  libsamplerate0-dev,
+  libsdl2-2.0-0 (= ${binary:Version}),
+  libsndio-dev <!pkg.libsdl2.nosndio>,
+--- a/debian/rules
++++ b/debian/rules
+@@ -32,12 +32,12 @@
+ 	--disable-xinput \
+ 	--enable-alsa \
+ 	--enable-dbus \
+-	--enable-fcitx \
++	--disable-fcitx \
+ 	--enable-hidapi \
+ 	--enable-hidapi-joystick \
+-	--enable-ibus \
++	--disable-ibus \
+ 	--enable-libsamplerate \
+-	--enable-pulseaudio \
++	--disable-pulseaudio \
+ 	--enable-sdl2-config \
+ 	--enable-sndio \
+ 	--enable-vendor-info="${DEB_VENDOR} ${DEB_VERSION}" \
