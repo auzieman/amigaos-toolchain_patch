@@ -1,0 +1,21 @@
+--- a/debian/control
++++ b/debian/control
+@@ -7,7 +7,6 @@
+  debhelper-compat (= 13),
+  doxygen,
+  freeglut3-dev,
+- libimlib2-dev,
+  libncurses-dev,
+  libslang2-dev,
+  libx11-dev,
+--- a/debian/rules
++++ b/debian/rules
+@@ -11,7 +11,7 @@
+ 	--enable-slang \
+ 	--enable-x11 \
+ 	--enable-gl \
+-	--enable-imlib2 \
++	--disable-imlib2 \
+ 	--enable-plugins \
+ 	--enable-cxx \
+ 	--enable-doc \
