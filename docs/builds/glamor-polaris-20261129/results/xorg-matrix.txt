@@ -1,0 +1,76 @@
+polaris11_le_user_ib=Y 6.12.113-tabor-e2e-020
+=== case 1: Mesa 250, env: TABOR_POLARIS11_LE_IB=1 TABOR_NATIVE_VERTEX_DATA=1
+libgallium-25.0.7.so
+glamor X acceleration enabled
+/e8/opt/a1222-gl-spe3/lib/libgallium-25.0.7.so
+    red (fill)        pixel=00000000 want=00ff0000 bytes=00 00 00 00 MISMATCH
+    green (fill)      pixel=00000000 want=0000ff00 bytes=00 00 00 00 MISMATCH
+    blue (fill)       pixel=00000000 want=000000ff bytes=00 00 00 00 MISMATCH
+RESULT FAIL (18 mismatches)
+kernel: 0 fault/timeout/reset lines so far
+=== case 2: Mesa 251, env: (none)
+libgallium-25.0.7.so
+glamor X acceleration enabled
+/e8/opt/a1222-gl-spe3/lib/libgallium-25.0.7.so
+    red (fill)        pixel=00000000 want=00ff0000 bytes=00 00 00 00 MISMATCH
+    green (fill)      pixel=00000000 want=0000ff00 bytes=00 00 00 00 MISMATCH
+    blue (fill)       pixel=00000000 want=000000ff bytes=00 00 00 00 MISMATCH
+RESULT FAIL (18 mismatches)
+kernel: 0 fault/timeout/reset lines so far
+=== case 3: Mesa 251, env: TABOR_NATIVE_VERTEX_DATA=1
+libgallium-25.0.7.so
+glamor X acceleration enabled
+/e8/opt/a1222-gl-spe3/lib/libgallium-25.0.7.so
+    red (fill)        pixel=00000000 want=00ff0000 bytes=00 00 00 00 MISMATCH
+    green (fill)      pixel=00000000 want=0000ff00 bytes=00 00 00 00 MISMATCH
+    blue (fill)       pixel=00000000 want=000000ff bytes=00 00 00 00 MISMATCH
+RESULT FAIL (18 mismatches)
+kernel: 0 fault/timeout/reset lines so far
+=== case 4: Mesa 250, env: (none)
+libgallium-25.0.7.so
+glamor X acceleration enabled
+grep: 529/maps: No such file or directory
+Terminated
+kernel: 10 fault/timeout/reset lines so far
+=== kernel log (no PWR_TRACE)
+amdgpu: ATOM_CLOCK atomctrl_get_dfs_pll_dividers_vi clock=75000 request=000124f8
+amdgpu: ATOM_CLOCK atomctrl_get_dfs_pll_dividers_vi clock=81000 request=00013c68
+amdgpu: ATOM_CLOCK atomctrl_get_dfs_pll_dividers_vi clock=86000 request=00014ff0
+amdgpu: ATOM_CLOCK atomctrl_get_dfs_pll_dividers_vi clock=91000 request=00016378
+amdgpu: ATOM_CLOCK atomctrl_get_dfs_pll_dividers_vi clock=57000 request=0000dea8
+amdgpu: ATOM_CLOCK atomctrl_get_dfs_pll_dividers_vi clock=64000 request=0000fa00
+amdgpu: ATOM_CLOCK atomctrl_get_dfs_pll_dividers_vi clock=70000 request=00011170
+amdgpu: ATOM_CLOCK atomctrl_get_dfs_pll_dividers_vi clock=76000 request=000128e0
+amdgpu: ATOM_CLOCK atomctrl_get_dfs_pll_dividers_vi clock=81000 request=00013c68
+amdgpu: ATOM_CLOCK atomctrl_get_dfs_pll_dividers_vi clock=85000 request=00014c08
+amdgpu: ATOM_CLOCK atomctrl_get_dfs_pll_dividers_vi clock=75000 request=000124f8
+amdgpu: ATOM_CLOCK atomctrl_get_dfs_pll_dividers_vi clock=58000 request=0000e290
+amdgpu: ATOM_CLOCK atomctrl_get_dfs_pll_dividers_vi clock=80000 request=00013880
+amdgpu: ATOM_CLOCK atomctrl_get_dfs_pll_dividers_vi clock=63000 request=0000f618
+amdgpu: ATOM_CLOCK atomctrl_get_dfs_pll_dividers_vi clock=85000 request=00014c08
+amdgpu: ATOM_CLOCK atomctrl_get_dfs_pll_dividers_vi clock=68000 request=000109a0
+amdgpu: ATOM_CLOCK atomctrl_get_dfs_pll_dividers_vi clock=89000 request=00015ba8
+amdgpu: ATOM_CLOCK atomctrl_get_dfs_pll_dividers_vi clock=73000 request=00011d28
+amdgpu: ATOM_CLOCK atomctrl_get_dfs_pll_dividers_vi clock=92000 request=00016760
+amdgpu: ATOM_CLOCK atomctrl_get_dfs_pll_dividers_vi clock=77000 request=00012cc8
+amdgpu: ATOM_CLOCK atomctrl_get_dfs_pll_dividers_vi clock=95000 request=00017318
+amdgpu: ATOM_CLOCK atomctrl_get_dfs_pll_dividers_vi clock=80000 request=00013880
+amdgpu: ATOM_CLOCK atomctrl_get_dfs_pll_dividers_vi clock=2812 request=00000afc
+amdgpu: ATOM_CLOCK atomctrl_get_dfs_pll_dividers_vi clock=26100 request=000065f4
+amdgpu: ATOM_CLOCK atomctrl_get_dfs_pll_dividers_vi clock=26100 request=000065f4
+amdgpu 0001:01:00.0: amdgpu: INIT_TRACE ring=uvd type=3 enter
+amdgpu 0001:01:00.0: amdgpu: INIT_TRACE ring=uvd result=0
+amdgpu 0001:01:00.0: amdgpu: INIT_TRACE ring=uvd_enc0 type=5 enter
+amdgpu 0001:01:00.0: amdgpu: INIT_TRACE ring=uvd_enc0 result=0
+amdgpu 0001:01:00.0: amdgpu: INIT_TRACE ring=uvd_enc1 type=5 enter
+amdgpu 0001:01:00.0: amdgpu: INIT_TRACE ring=uvd_enc1 result=0
+[drm] UVD and UVD ENC initialized successfully.
+amdgpu 0001:01:00.0: amdgpu: INIT_TRACE ring=vce0 type=4 enter
+amdgpu 0001:01:00.0: amdgpu: INIT_TRACE ring=vce0 result=0
+amdgpu 0001:01:00.0: amdgpu: INIT_TRACE ring=vce1 type=4 enter
+amdgpu 0001:01:00.0: amdgpu: INIT_TRACE ring=vce1 result=0
+amdgpu 0001:01:00.0: amdgpu: INIT_TRACE ring=vce2 type=4 enter
+amdgpu 0001:01:00.0: amdgpu: INIT_TRACE ring=vce2 result=0
+[drm] VCE initialized successfully.
+amdgpu 0001:01:00.0: amdgpu: GPU reset(1) succeeded!
+taint=0

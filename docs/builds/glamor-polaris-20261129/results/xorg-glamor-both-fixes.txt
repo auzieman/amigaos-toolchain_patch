@@ -1,0 +1,37 @@
+Xorg environment: TABOR_NATIVE_VERTEX_DATA=1
+	(WW) warning, (EE) error, (NI) not implemented, (??) unknown.
+[   461.570] (==) No Layout section.  Using the first Screen section.
+[   461.570] (==) No screen section available. Using defaults.
+[   461.570] (**) |-->Screen "Default Screen Section" (0)
+[   461.571] (==) No device specified for screen "Default Screen Section".
+[   461.571] (==) No monitor specified for screen "Default Screen Section".
+[   461.577] (EE) Failed to load module "mouse" (module does not exist, 0)
+[   461.578] (EE) Failed to load module "kbd" (module does not exist, 0)
+[   461.746] (II) modeset(0): using /dev/dri/card0
+[   461.748] (II) modeset(0): Creating default Display subsection in Screen section
+	"Default Screen Section" for depth/fbbpp 24/32
+[   461.748] (**) modeset(0): Option "AccelMethod" "glamor"
+[   461.748] (II) Loading sub module "glamoregl"
+[   461.748] (II) LoadModule: "glamoregl"
+[   461.749] (II) Loading /usr/lib/xorg/modules/libglamoregl.so
+[   461.772] (II) Module glamoregl: vendor="X.Org Foundation"
+[   461.897] (II) modeset(0): glamor X acceleration enabled on AMD Radeon RX 550 Series (radeonsi, polaris11, ACO, DRM 3.61, 6.12.113-tabor-e2e-020)
+[   461.897] (II) modeset(0): glamor initialized
+[   461.925] (II) modeset(0): Output DP-1 has no monitor section
+[   462.021] (II) modeset(0): Output HDMI-1 has no monitor section
+/e8/opt/a1222-gl-spe3/lib/libgallium-25.0.7.so
+== Xorg start
+RESULT PASS (0 mismatches)
+== core drawing through glamor (x8-redirect)
+saved /tmp/g/shot-e.ppm 1920x2160
+WINDOW 0x600002 "" 482x290+0+23 depth 24: black 0.0% mean 31/31/31
+WINDOW 0x400002 "" 480x490+482+23 depth 24: black 0.0% mean 73/74/74
+saved /tmp/g/shot-clients.ppm 1920x2160
+== E, Terminology and elementary_test on glamor
+454
+	(WW) warning, (EE) error, (NI) not implemented, (??) unknown.
+[   461.577] (EE) Failed to load module "mouse" (module does not exist, 0)
+[   461.578] (EE) Failed to load module "kbd" (module does not exist, 0)
+[   463.236] (EE) Failed to load module "mouse" (module does not exist, 0)
+[   463.236] (EE) No input driver matching `mouse'
+taint=0

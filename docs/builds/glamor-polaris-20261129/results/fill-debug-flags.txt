@@ -1,0 +1,31 @@
+=== 251 TABOR_NATIVE_VERTEX_DATA=1 radeonsi_sync_compile=true
+const     000000ff BAD   000000ff BAD   000000ff BAD   glError 0000
+uniform   00000000 BAD   00000000 BAD   00000000 BAD   glError 0000
+inst      00000000 BAD   00000000 BAD   00000000 BAD   glError 0000
+RESULT FAIL (12 of 15 bad)
+=== 251 TABOR_NATIVE_VERTEX_DATA=1 MESA_SHADER_CACHE_DISABLE=true
+const     000000ff BAD   000000ff BAD   000000ff BAD   glError 0000
+uniform   00000000 BAD   00000000 BAD   00000000 BAD   glError 0000
+inst      00000000 BAD   00000000 BAD   00000000 BAD   glError 0000
+RESULT FAIL (12 of 15 bad)
+=== 251 TABOR_NATIVE_VERTEX_DATA=1 AMD_DEBUG=nodmashaders
+const     000000ff BAD   000000ff BAD   000000ff BAD   glError 0000
+uniform   00000000 BAD   00000000 BAD   00000000 BAD   glError 0000
+inst      00000000 BAD   00000000 BAD   00000000 BAD   glError 0000
+RESULT FAIL (12 of 15 bad)
+=== 251 TABOR_NATIVE_VERTEX_DATA=1 AMD_DEBUG=vs
+const     ff0000ff ok    00ff00ff ok    0000ffff ok    glError 0000
+uniform   ff0000ff ok    00ff00ff ok    0000ffff ok    glError 0000
+inst      ff0000ff ok    00ff00ff ok    0000ffff ok    glError 0000
+RESULT PASS (0 of 15 bad)
+=== 251 TABOR_NATIVE_VERTEX_DATA=1 AMD_DEBUG=ps
+const     ff0000ff ok    00ff00ff ok    0000ffff ok    glError 0000
+uniform   ff0000ff ok    00ff00ff ok    0000ffff ok    glError 0000
+inst      ff0000ff ok    00ff00ff ok    0000ffff ok    glError 0000
+RESULT PASS (0 of 15 bad)
+=== 251 TABOR_NATIVE_VERTEX_DATA=1 radeonsi_sync_compile=true MESA_SHADER_CACHE_DISABLE=true
+const     000000ff BAD   000000ff BAD   000000ff BAD   glError 0000
+uniform   00000000 BAD   00000000 BAD   00000000 BAD   glError 0000
+inst      00000000 BAD   00000000 BAD   00000000 BAD   glError 0000
+RESULT FAIL (12 of 15 bad)
+0

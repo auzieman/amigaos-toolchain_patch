@@ -1,0 +1,37 @@
+diff --git a/src/gallium/winsys/amdgpu/drm/amdgpu_cs.cpp b/src/gallium/winsys/amdgpu/drm/amdgpu_cs.cpp
+index d43ff53..901a0f7 100644
+--- a/src/gallium/winsys/amdgpu/drm/amdgpu_cs.cpp
++++ b/src/gallium/winsys/amdgpu/drm/amdgpu_cs.cpp
+@@ -30,12 +30,31 @@
+  * Keep CPU construction and chain-size fixups native until publication.
+  * Applies to GFX and auxiliary COMPUTE IBs. Referenced payloads keep their own layouts.
+  */
++#if UTIL_ARCH_BIG_ENDIAN
++/* The kernel fetches user IBs little-endian when amdgpu is loaded with
++ * polaris11_le_user_ib=1. Follow that by default, so a process that does not
++ * set TABOR_POLARIS11_LE_IB still publishes IBs in the order the kernel reads.
++ */
++static bool tabor_kernel_le_user_ib(void)
++{
++   static int cached = -1;
++   if (cached < 0) {
++      FILE *f = fopen("/sys/module/amdgpu/parameters/polaris11_le_user_ib", "r");
++      int c = f ? fgetc(f) : EOF;
++      if (f)
++         fclose(f);
++      cached = c == 'Y' || c == '1';
++   }
++   return cached;
++}
++#endif
++
+ static bool tabor_explicit_le_gfx_ib(struct amdgpu_winsys *aws, enum amd_ip_type ip)
+ {
+ #if UTIL_ARCH_BIG_ENDIAN
+    return (ip == AMD_IP_GFX || ip == AMD_IP_COMPUTE) &&
+           aws->info.family == CHIP_POLARIS11 &&
+-          debug_get_bool_option("TABOR_POLARIS11_LE_IB", false);
++          debug_get_bool_option("TABOR_POLARIS11_LE_IB", tabor_kernel_le_user_ib());
+ #else
+    return false;
+ #endif
