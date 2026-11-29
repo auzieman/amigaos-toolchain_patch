@@ -1,0 +1,57 @@
+polaris11_le_user_ib=Y 6.12.113-tabor-e2e-020
+=== Mesa 262, env: (none)
+libgallium-26.2.3.so
+GL_VERSION 4.6 (Compatibility Profile) Mesa 26.2.3 / GLSL 4.60
+GL_RENDERER AMD Radeon RX 550 Series (radeonsi, polaris11, ACO, DRM 3.61, 6.12.113-tabor-e2e-020)
+clear     ff0000ff ok    00ff00ff ok    0000ffff ok    glError 0000
+const     ff0000ff ok    00ff00ff ok    0000ffff ok    glError 0000
+uniform   ff0000ff ok    00ff00ff ok    0000ffff ok    glError 0000
+short     ff0000ff ok    00ff00ff ok    0000ffff ok    glError 0000
+inst      ff0000ff ok    00ff00ff ok    0000ffff ok    glError 0000
+RESULT PASS (0 of 15 bad)
+kernel: 0 fault/timeout/reset lines so far
+=== Mesa 251, env: (none)
+libgallium-25.0.7.so
+GL_VERSION 3.2 (Compatibility Profile) Mesa 25.0.7 (git-0c353071a0) / GLSL 1.50
+GL_RENDERER AMD Radeon RX 550 Series (radeonsi, polaris11, ACO, DRM 3.61, 6.12.113-tabor-e2e-020)
+clear     ff0000ff ok    00ff00ff ok    0000ffff ok    glError 0000
+const     00000000 BAD   00000000 BAD   00000000 BAD   glError 0000
+uniform   00000000 BAD   00000000 BAD   00000000 BAD   glError 0000
+short     00000000 BAD   00000000 BAD   00000000 BAD   glError 0000
+inst      00000000 BAD   00000000 BAD   00000000 BAD   glError 0000
+RESULT FAIL (12 of 15 bad)
+kernel: 0 fault/timeout/reset lines so far
+=== Mesa 251, env: TABOR_NATIVE_VERTEX_DATA=1
+libgallium-25.0.7.so
+GL_VERSION 3.2 (Compatibility Profile) Mesa 25.0.7 (git-0c353071a0) / GLSL 1.50
+GL_RENDERER AMD Radeon RX 550 Series (radeonsi, polaris11, ACO, DRM 3.61, 6.12.113-tabor-e2e-020)
+clear     ff0000ff ok    00ff00ff ok    0000ffff ok    glError 0000
+const     000000ff BAD   000000ff BAD   000000ff BAD   glError 0000
+uniform   00000000 BAD   00000000 BAD   00000000 BAD   glError 0000
+short     00000000 BAD   00000000 BAD   00000000 BAD   glError 0000
+inst      00000000 BAD   00000000 BAD   00000000 BAD   glError 0000
+RESULT FAIL (12 of 15 bad)
+kernel: 0 fault/timeout/reset lines so far
+=== Mesa 251, env: AMD_DEBUG=vs,ps
+libgallium-25.0.7.so
+GL_VERSION 3.2 (Compatibility Profile) Mesa 25.0.7 (git-0c353071a0) / GLSL 1.50
+GL_RENDERER AMD Radeon RX 550 Series (radeonsi, polaris11, ACO, DRM 3.61, 6.12.113-tabor-e2e-020)
+clear     ff0000ff ok    00ff00ff ok    0000ffff ok    glError 0000
+const     00000000 BAD   00000000 BAD   00000000 BAD   glError 0000
+uniform   00000000 BAD   00000000 BAD   00000000 BAD   glError 0000
+short     ff0000ff ok    00ff00ff ok    0000ffff ok    glError 0000
+inst      00000000 BAD   00000000 BAD   00000000 BAD   glError 0000
+RESULT FAIL (9 of 15 bad)
+kernel: 0 fault/timeout/reset lines so far
+=== Mesa 251, env: TABOR_NATIVE_VERTEX_DATA=1 AMD_DEBUG=vs,ps
+libgallium-25.0.7.so
+GL_VERSION 3.2 (Compatibility Profile) Mesa 25.0.7 (git-0c353071a0) / GLSL 1.50
+GL_RENDERER AMD Radeon RX 550 Series (radeonsi, polaris11, ACO, DRM 3.61, 6.12.113-tabor-e2e-020)
+clear     ff0000ff ok    00ff00ff ok    0000ffff ok    glError 0000
+const     ff0000ff ok    00ff00ff ok    0000ffff ok    glError 0000
+uniform   ff0000ff ok    00ff00ff ok    0000ffff ok    glError 0000
+short     ff0000ff ok    00ff00ff ok    0000ffff ok    glError 0000
+inst      ff0000ff ok    00ff00ff ok    0000ffff ok    glError 0000
+RESULT PASS (0 of 15 bad)
+kernel: 0 fault/timeout/reset lines so far
+taint=0

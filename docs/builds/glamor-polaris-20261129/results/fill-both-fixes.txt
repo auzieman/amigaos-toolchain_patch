@@ -1,0 +1,19 @@
+libgallium-25.0.7.so
+kms_swrast_dri.so libdril_dri.so radeonsi_dri.so swrast_dri.so 
+=== 252 (none)
+GL_VERSION 3.2 (Compatibility Profile) Mesa 25.0.7 (git-2f6b236980) / GLSL 1.50
+clear     ff0000ff ok    00ff00ff ok    0000ffff ok    glError 0000
+const     00000000 BAD   00000000 BAD   00000000 BAD   glError 0000
+uniform   00000000 BAD   00000000 BAD   00000000 BAD   glError 0000
+short     ff0000ff ok    00ff00ff ok    0000ffff ok    glError 0000
+inst      00000000 BAD   00000000 BAD   00000000 BAD   glError 0000
+RESULT FAIL (9 of 15 bad)
+=== 252 TABOR_NATIVE_VERTEX_DATA=1
+GL_VERSION 3.2 (Compatibility Profile) Mesa 25.0.7 (git-2f6b236980) / GLSL 1.50
+clear     ff0000ff ok    00ff00ff ok    0000ffff ok    glError 0000
+const     ff0000ff ok    00ff00ff ok    0000ffff ok    glError 0000
+uniform   ff0000ff ok    00ff00ff ok    0000ffff ok    glError 0000
+short     ff0000ff ok    00ff00ff ok    0000ffff ok    glError 0000
+inst      ff0000ff ok    00ff00ff ok    0000ffff ok    glError 0000
+RESULT PASS (0 of 15 bad)
+0

@@ -1,0 +1,35 @@
+diff --git a/src/gallium/auxiliary/util/u_threaded_context.c b/src/gallium/auxiliary/util/u_threaded_context.c
+index 19c30d0..6a90bb6 100644
+--- a/src/gallium/auxiliary/util/u_threaded_context.c
++++ b/src/gallium/auxiliary/util/u_threaded_context.c
+@@ -29,6 +29,8 @@
+ #include "util/format/u_format.h"
+ #include "util/u_inlines.h"
+ #include "util/u_memory.h"
++#include "util/u_math.h"
++#include "util/u_endian.h"
+ #include "util/u_upload_mgr.h"
+ #include "driver_trace/tr_context.h"
+ #include "util/log.h"
+@@ -1596,8 +1598,21 @@ tc_set_constant_buffer(struct pipe_context *_pipe,
+        * set_constant_buffer to the driver if it was done afterwards.
+        */
+       buffer = NULL;
++#if UTIL_ARCH_BIG_ENDIAN
++      /* The driver receives a real buffer, not the user buffer, so it cannot
++       * convert the constants to the GPU's little-endian order as it does for
++       * a user buffer it uploads itself (radeonsi: si_upload_const_buffer).
++       * Convert them here the same way.
++       */
++      void *ptr = NULL;
++      u_upload_alloc(tc->base.const_uploader, 0, cb->buffer_size,
++                     tc->ubo_alignment, &offset, &buffer, &ptr);
++      if (ptr)
++         util_memcpy_cpu_to_le32(ptr, cb->user_buffer, cb->buffer_size);
++#else
+       u_upload_data(tc->base.const_uploader, 0, cb->buffer_size,
+                     tc->ubo_alignment, cb->user_buffer, &offset, &buffer);
++#endif
+       u_upload_unmap(tc->base.const_uploader);
+       take_ownership = true;
+    } else {
