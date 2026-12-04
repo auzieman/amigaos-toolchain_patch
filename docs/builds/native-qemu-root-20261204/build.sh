@@ -21,7 +21,8 @@ NATIVE=/srv/data1/tabor-build/linux-live-001/work/gcc14-native-packages-20261204
 B=$W/board-repos
 SNAP=20261102T220000Z
 mkdir -p "$W/repos/gcc-native"
-cp -n "$NATIVE"/*.deb "$W/repos/gcc-native/"
+find "$W/repos/gcc-native" -maxdepth 1 -name '*.deb' -delete     # exactly the $NATIVE set, no earlier version
+cp "$NATIVE"/*.deb "$W/repos/gcc-native/"
 rm -f "$W/repos/gcc-native"/tabor-spe-gcc-14-base_*.deb     # build-root identity for cross lanes; here the real gcc-14-base
 (cd "$W/repos/gcc-native" && apt-ftparchive packages . > Packages)
 {
@@ -38,7 +39,7 @@ P="$ARCHIVE/dists/tabor-trixie/main/binary-powerpcspe/Packages $B/srv/tabor-arch
    $B/srv/tabor-ready-built/Packages $B/srv/tabor-desktop-overlay/Packages $B/opt/tabor-runtime-wave-002/Packages
    $B/opt/tabor-runtime-wave-pulse/Packages"
 sha256sum "$QEMU" $P "$LANE/dists/tabor-lane/Release" "$W/repos/gcc-native/Packages" "$W/sources.list" > "$W/inputs.sha256"
-INCLUDE=${INCLUDE:-gcc-14,g++-14,cpp-14,make,dpkg-dev,libc6-dev,fakeroot,file,less}
+INCLUDE=${INCLUDE:-gcc-14,g++-14,cpp-14,make,dpkg-dev,libc6-dev,fakeroot,debhelper,file,less}
 # mmdebstrap selects Essential: yes only from the named suite (?archive/?codename tabor-trixie); flat repos have
 # no suite, so libc-bin (ldconfig, ready-built) was skipped and dpkg refused to run. Name the Essential set from
 # every powerpcspe repo of the view explicitly (variant custom), plus apt.
