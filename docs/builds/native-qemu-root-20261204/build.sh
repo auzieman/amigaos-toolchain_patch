@@ -24,6 +24,10 @@ mkdir -p "$W/repos/gcc-native"
 find "$W/repos/gcc-native" -maxdepth 1 -name '*.deb' -delete     # exactly the $NATIVE set, no earlier version
 cp "$NATIVE"/*.deb "$W/repos/gcc-native/"
 rm -f "$W/repos/gcc-native"/tabor-spe-gcc-14-base_*.deb     # build-root identity for cross lanes; here the real gcc-14-base
+# Kernel UAPI headers with the powerpc-linux-gnuspe/asm links (the lanes' cross-core linux-libc-dev). Debian's arch:all
+# 6.12.107-1 from the snapshot only links Debian's triplets (asm/errno.h missing natively), and the cumulative
+# archive's 6.12.115-2 loses to it there (NotAutomatic, priority 1).
+cp /srv/data1/tabor-lanes/known-good/cross-core/linux-libc-dev_6.12.115-2+spe1_all.deb "$W/repos/gcc-native/"
 (cd "$W/repos/gcc-native" && apt-ftparchive packages . > Packages)
 {
   echo "deb [trusted=yes check-valid-until=no arch=all] https://snapshot.debian.org/archive/debian/$SNAP trixie main"
@@ -39,7 +43,7 @@ P="$ARCHIVE/dists/tabor-trixie/main/binary-powerpcspe/Packages $B/srv/tabor-arch
    $B/srv/tabor-ready-built/Packages $B/srv/tabor-desktop-overlay/Packages $B/opt/tabor-runtime-wave-002/Packages
    $B/opt/tabor-runtime-wave-pulse/Packages"
 sha256sum "$QEMU" $P "$LANE/dists/tabor-lane/Release" "$W/repos/gcc-native/Packages" "$W/sources.list" > "$W/inputs.sha256"
-INCLUDE=${INCLUDE:-gcc-14,g++-14,cpp-14,make,dpkg-dev,libc6-dev,fakeroot,debhelper,file,less}
+INCLUDE=${INCLUDE:-build-essential,gcc-14,g++-14,cpp-14,gfortran-14,make,dpkg-dev,libc6-dev,fakeroot,debhelper,file,less}
 # mmdebstrap selects Essential: yes only from the named suite (?archive/?codename tabor-trixie); flat repos have
 # no suite, so libc-bin (ldconfig, ready-built) was skipped and dpkg refused to run. Name the Essential set from
 # every powerpcspe repo of the view explicitly (variant custom), plus apt.
