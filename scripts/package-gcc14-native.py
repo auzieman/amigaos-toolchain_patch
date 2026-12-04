@@ -34,7 +34,7 @@ T = 'powerpc-linux-gnuspe'
 GL = f'usr/lib/gcc/{T}/14'
 GX = f'usr/libexec/gcc/{T}/14'
 MA = f'usr/lib/{T}'
-version = '14.2.0+spe5'
+version = '14.2.0+spe5.1'
 
 a.output.mkdir(parents=True, exist_ok=False)
 tree = a.output / 'source'
@@ -91,6 +91,8 @@ packages = {
                            f'{GL}/libcaf_single.a'],
     'libgomp1': [f'{MA}/libgomp.so.1.0.0', f'{MA}/libgomp.so.1'],
     'libgfortran5': [f'{MA}/libgfortran.so.5.0.0', f'{MA}/libgfortran.so.5'],
+    # Debian's marker package (docs only); gcc-defaults Build-Depends on it.
+    'gcc-14-base': [],
 }
 claimed = set()
 for name, paths in packages.items():
@@ -131,19 +133,20 @@ for name, paths in packages.items():
 
 v = '(= ${binary:Version})'
 extra = {
-    'cpp-14': [],
+    'cpp-14': [f'gcc-14-base {v}'],
     'gcc-14': [f'cpp-14 {v}', f'libgcc-14-dev {v}', 'binutils (>= 2.44)', 'libc6-dev'],
     'libgcc-14-dev': ['libgcc-s1 (>= 14.2.0)', f'libgomp1 {v}', 'libatomic1 (>= 14.2.0)'],
     'g++-14': [f'gcc-14 {v}', f'libstdc++-14-dev {v}'],
     'libstdc++-14-dev': [f'libgcc-14-dev {v}', 'libstdc++6 (>= 14.2.0)', 'libc6-dev'],
     'gfortran-14': [f'gcc-14 {v}', f'libgfortran-14-dev {v}'],
     'libgfortran-14-dev': [f'libgcc-14-dev {v}', f'libgfortran5 {v}'],
-    'libgomp1': [], 'libgfortran5': [],
+    'libgomp1': [f'gcc-14-base {v}'], 'libgfortran5': [f'gcc-14-base {v}'], 'gcc-14-base': [],
 }
 desc = {'cpp-14': 'GNU C preprocessor', 'gcc-14': 'GNU C compiler', 'libgcc-14-dev': 'GCC support library (development files)',
         'g++-14': 'GNU C++ compiler', 'libstdc++-14-dev': 'GNU Standard C++ Library v3 (development files)',
         'gfortran-14': 'GNU Fortran compiler', 'libgfortran-14-dev': 'Runtime library for GNU Fortran applications (development files)',
-        'libgomp1': 'GCC OpenMP (GOMP) support library', 'libgfortran5': 'Runtime library for GNU Fortran applications'}
+        'libgomp1': 'GCC OpenMP (GOMP) support library', 'libgfortran5': 'Runtime library for GNU Fortran applications',
+        'gcc-14-base': 'GCC, the GNU Compiler Collection (base package)'}
 control = '''Source: tabor-gcc14-native
 Section: devel
 Priority: optional
@@ -153,19 +156,21 @@ Standards-Version: 4.7.0
 Rules-Requires-Root: no
 '''
 for name, paths in packages.items():
-    runtime = name in ('libgomp1', 'libgfortran5')
+    runtime = name in ('libgomp1', 'libgfortran5', 'gcc-14-base')
     control += f'\nPackage: {name}\nArchitecture: powerpcspe\n'
     control += 'Section: libs\nMulti-Arch: same\n' if runtime else ''
     control += 'Depends: ' + ', '.join(['${misc:Depends}'] + sorted(set(extra[name] + elf_deps[name]))) + '\n'
     control += (f'Description: {desc[name]} (Tabor native e500v2 SPE build)\n'
                 ' GCC 14.2.0 +spe5 built for and running on powerpc-linux-gnuspe (Canadian cross from the\n'
                 ' recorded +spe5 cross compiler); Debian gcc-14 package layout.\n')
-    (debian / (name + '.install')).write_text(''.join(f'root/{x} {str(Path(x).parent)}/\n' for x in paths))
+    if paths:
+        (debian / (name + '.install')).write_text(''.join(f'root/{x} {str(Path(x).parent)}/\n' for x in paths))
     (debian / (name + '.docs')).write_text('licenses/*\n')
 (debian / 'control').write_text(control)
 (debian / 'changelog').write_text(f'''tabor-gcc14-native ({version}) tabor-trixie; urgency=medium
 
   * Native GCC14 (C, C++, Fortran, OpenMP) from build gcc14-native-20261204-002.
+  * gcc-14-base marker package (gcc-defaults Build-Depends on it).
 
  -- Tabor lab <root@localhost>  Fri, 04 Dec 2026 06:00:00 +0000
 ''')
