@@ -34,7 +34,7 @@ T = 'powerpc-linux-gnuspe'
 GL = f'usr/lib/gcc/{T}/14'
 GX = f'usr/libexec/gcc/{T}/14'
 MA = f'usr/lib/{T}'
-version = '14.2.0+spe5.1'
+version = '14.2.0+spe5.2'
 
 a.output.mkdir(parents=True, exist_ok=False)
 tree = a.output / 'source'
@@ -93,6 +93,9 @@ packages = {
     'libgfortran5': [f'{MA}/libgfortran.so.5.0.0', f'{MA}/libgfortran.so.5'],
     # Debian's marker package (docs only); gcc-defaults Build-Depends on it.
     'gcc-14-base': [],
+    # Build-root identity for cross lanes: Multi-Arch: same gcc-14-base:powerpcspe must match the amd64 gcc-14-base
+    # version in the sbuild root, so lanes get this name with a versioned Provides (the tabor-spe-<lib> pattern).
+    'tabor-spe-gcc-14-base': [],
 }
 claimed = set()
 for name, paths in packages.items():
@@ -140,13 +143,14 @@ extra = {
     'libstdc++-14-dev': [f'libgcc-14-dev {v}', 'libstdc++6 (>= 14.2.0)', 'libc6-dev'],
     'gfortran-14': [f'gcc-14 {v}', f'libgfortran-14-dev {v}'],
     'libgfortran-14-dev': [f'libgcc-14-dev {v}', f'libgfortran5 {v}'],
-    'libgomp1': [f'gcc-14-base {v}'], 'libgfortran5': [f'gcc-14-base {v}'], 'gcc-14-base': [],
+    'libgomp1': [f'gcc-14-base {v}'], 'libgfortran5': [f'gcc-14-base {v}'], 'gcc-14-base': [], 'tabor-spe-gcc-14-base': [],
 }
 desc = {'cpp-14': 'GNU C preprocessor', 'gcc-14': 'GNU C compiler', 'libgcc-14-dev': 'GCC support library (development files)',
         'g++-14': 'GNU C++ compiler', 'libstdc++-14-dev': 'GNU Standard C++ Library v3 (development files)',
         'gfortran-14': 'GNU Fortran compiler', 'libgfortran-14-dev': 'Runtime library for GNU Fortran applications (development files)',
         'libgomp1': 'GCC OpenMP (GOMP) support library', 'libgfortran5': 'Runtime library for GNU Fortran applications',
-        'gcc-14-base': 'GCC, the GNU Compiler Collection (base package)'}
+        'gcc-14-base': 'GCC, the GNU Compiler Collection (base package)',
+        'tabor-spe-gcc-14-base': 'GCC base package, build-root provider of gcc-14-base for cross lanes'}
 control = '''Source: tabor-gcc14-native
 Section: devel
 Priority: optional
@@ -156,9 +160,10 @@ Standards-Version: 4.7.0
 Rules-Requires-Root: no
 '''
 for name, paths in packages.items():
-    runtime = name in ('libgomp1', 'libgfortran5', 'gcc-14-base')
+    runtime = name in ('libgomp1', 'libgfortran5', 'gcc-14-base', 'tabor-spe-gcc-14-base')
     control += f'\nPackage: {name}\nArchitecture: powerpcspe\n'
     control += 'Section: libs\nMulti-Arch: same\n' if runtime else ''
+    control += 'Provides: gcc-14-base (= ${binary:Version})\n' if name == 'tabor-spe-gcc-14-base' else ''
     control += 'Depends: ' + ', '.join(['${misc:Depends}'] + sorted(set(extra[name] + elf_deps[name]))) + '\n'
     control += (f'Description: {desc[name]} (Tabor native e500v2 SPE build)\n'
                 ' GCC 14.2.0 +spe5 built for and running on powerpc-linux-gnuspe (Canadian cross from the\n'
@@ -171,6 +176,7 @@ for name, paths in packages.items():
 
   * Native GCC14 (C, C++, Fortran, OpenMP) from build gcc14-native-20261204-002.
   * gcc-14-base marker package (gcc-defaults Build-Depends on it).
+  * tabor-spe-gcc-14-base: build-root provider of gcc-14-base for cross lanes.
 
  -- Tabor lab <root@localhost>  Fri, 04 Dec 2026 06:00:00 +0000
 ''')
