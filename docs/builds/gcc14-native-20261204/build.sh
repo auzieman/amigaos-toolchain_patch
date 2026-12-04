@@ -6,6 +6,7 @@
 # Layout follows Debian gcc-14: /usr, -14 suffix, major-version dirs (lib/gcc/powerpc-linux-gnuspe/14), multiarch
 # (t-linux: powerpc-linux-gnuspe), the board's native binutils (/usr/bin/as, ld: binutils 2.44-3+spe1).
 # Host libraries (gmp, mpfr, mpc, isl, zstd) are the archive's powerpcspe debs, the ones the board installs.
+# libitm off: its powerpc port needs POWER8 HTM builtins (__builtin_tbegin), absent on e500 (run -001 failed there).
 # Inputs read-only: /work/modern (source), /sdk-sysroot (glibc + kernel headers, flat layout), /hostdeps (*.deb).
 set -eu
 J=${J:-16}
@@ -29,7 +30,7 @@ CPPFLAGS="-I$M" LDFLAGS="-L$L -Wl,-rpath-link,$L" \
   --prefix=/usr --libexecdir=/usr/libexec --program-suffix=-14 --with-gcc-major-version-only \
   --with-build-sysroot=/fresh/sysroot \
   --enable-languages=c,c++,fortran --disable-bootstrap --disable-multilib --enable-multiarch --disable-nls \
-  --enable-shared --enable-threads=posix --disable-libsanitizer --disable-libquadmath --enable-libgomp \
+  --enable-shared --enable-threads=posix --disable-libsanitizer --disable-libquadmath --disable-libitm --enable-libgomp \
   --enable-checking=release --with-cpu=8548 --with-long-double-128 --enable-e500-double \
   --with-as=/usr/bin/as --with-ld=/usr/bin/ld \
   --with-gmp-include=$M --with-gmp-lib=$L --with-mpfr-include=/fresh/sysroot/usr/include --with-mpfr-lib=$L \
