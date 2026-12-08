@@ -34,7 +34,7 @@ T = 'powerpc-linux-gnuspe'
 GL = f'usr/lib/gcc/{T}/14'
 GX = f'usr/libexec/gcc/{T}/14'
 MA = f'usr/lib/{T}'
-version = '14.2.0+spe5.3'
+version = '14.2.0+spe5.4'
 
 a.output.mkdir(parents=True, exist_ok=False)
 tree = a.output / 'source'
@@ -166,8 +166,10 @@ for name, paths in packages.items():
     control += 'Provides: gcc-14-base (= ${binary:Version})\n' if name == 'tabor-spe-gcc-14-base' else ''
     # Debian splits each compiler into <name> and <name>-<triplet> (the real binaries); gcc-defaults' native
     # gcc/g++/cpp/gfortran depend on the triplet names. Our packages carry the powerpc-linux-gnuspe-*-14 binaries.
+    # Native: host = build, so these compilers are also the <name>-for-host Debian's gcc-defaults *-for-host packages
+    # need (gfortran-for-host -> gfortran-14-for-host (>= 14.2.0-6~); lapack, cfitsio Build-Depend on it).
     if name in ('cpp-14', 'gcc-14', 'g++-14', 'gfortran-14'):
-        control += f'Provides: {name}-{T} (= ${{binary:Version}})\n'
+        control += f'Provides: {name}-{T} (= ${{binary:Version}}), {name}-for-host (= ${{binary:Version}})\n'
     control += 'Depends: ' + ', '.join(['${misc:Depends}'] + sorted(set(extra[name] + elf_deps[name]))) + '\n'
     control += (f'Description: {desc[name]} (Tabor native e500v2 SPE build)\n'
                 ' GCC 14.2.0 +spe5 built for and running on powerpc-linux-gnuspe (Canadian cross from the\n'
@@ -182,6 +184,7 @@ for name, paths in packages.items():
   * gcc-14-base marker package (gcc-defaults Build-Depends on it).
   * tabor-spe-gcc-14-base: build-root provider of gcc-14-base for cross lanes.
   * cpp/gcc/g++/gfortran-14 provide the Debian <name>-powerpc-linux-gnuspe names (gcc-defaults).
+  * and the <name>-for-host names (native: host = build; gfortran-for-host).
 
  -- Tabor lab <root@localhost>  Fri, 04 Dec 2026 06:00:00 +0000
 ''')
