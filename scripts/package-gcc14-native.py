@@ -34,7 +34,7 @@ T = 'powerpc-linux-gnuspe'
 GL = f'usr/lib/gcc/{T}/14'
 GX = f'usr/libexec/gcc/{T}/14'
 MA = f'usr/lib/{T}'
-version = '14.2.0+spe5.5'
+version = '14.2.0+spe5.6'
 
 a.output.mkdir(parents=True, exist_ok=False)
 tree = a.output / 'source'
@@ -70,12 +70,16 @@ for la in root.rglob('*.la'):
 (root / 'usr/bin' / f'{T}-gcc-tmp').unlink()
 # Debian gcc-14 keeps the python pretty-printers in libstdc++6-14-dbg; the info pages in gcc-14-doc.
 shutil.rmtree(root / 'usr/share/info', ignore_errors=True)
+# Canadian cross (build != host) defines CROSS_DIRECTORY_STRUCTURE, so collect2 looks for real-ld, collect-ld, then the
+# build-time linker name (powerpc-linux-gnu-ld), never plain ld. No --with-ld (its configure probes would run the build
+# host's x86 ld); real-ld in the libexec dir is collect2's hook for the default linker. Debian's native gcc finds ld in PATH.
+(root / GX / 'real-ld').symlink_to('/usr/bin/ld')
 
 packages = {
     'cpp-14': ['usr/bin/cpp-14', f'{GX}/cc1'],
     'gcc-14': ['usr/bin/gcc-14', 'usr/bin/gcc-ar-14', 'usr/bin/gcc-nm-14', 'usr/bin/gcc-ranlib-14', 'usr/bin/gcov-14',
                'usr/bin/gcov-dump-14', 'usr/bin/gcov-tool-14', 'usr/bin/lto-dump-14', f'usr/bin/{T}-gcc-14',
-               f'usr/bin/{T}-gcc-ar-14', f'usr/bin/{T}-gcc-nm-14', f'usr/bin/{T}-gcc-ranlib-14', f'{GX}/collect2',
+               f'usr/bin/{T}-gcc-ar-14', f'usr/bin/{T}-gcc-nm-14', f'usr/bin/{T}-gcc-ranlib-14', f'{GX}/collect2', f'{GX}/real-ld',
                f'{GX}/lto-wrapper', f'{GX}/lto1', f'{GX}/liblto_plugin.so', f'{GX}/install-tools', f'{GX}/plugin',
                f'{GL}/include-fixed', f'{GL}/install-tools', f'{GL}/plugin', 'usr/share/man'],
     'libgcc-14-dev': [f'{GL}/crtbegin.o', f'{GL}/crtbeginS.o', f'{GL}/crtbeginT.o', f'{GL}/crtend.o', f'{GL}/crtendS.o',
@@ -182,6 +186,7 @@ for name, paths in packages.items():
 
   * Native GCC14 (C, C++, Fortran, OpenMP) from build gcc14-native-20261204-003 (assembler probes run
     with powerpc binutils: native TLS, REL16, PLTSEQ; -002 emitted __emutls_*).
+  * +spe5.6: gcc-14 ships libexec real-ld -> /usr/bin/ld (collect2 found no linker in +spe5.5).
   * gcc-14-base marker package (gcc-defaults Build-Depends on it).
   * tabor-spe-gcc-14-base: build-root provider of gcc-14-base for cross lanes.
   * cpp/gcc/g++/gfortran-14 provide the Debian <name>-powerpc-linux-gnuspe names (gcc-defaults).
