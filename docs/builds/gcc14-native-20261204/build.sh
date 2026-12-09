@@ -7,6 +7,9 @@
 # (t-linux: powerpc-linux-gnuspe), the board's native binutils (/usr/bin/as, ld: binutils 2.44-3+spe1).
 # Host libraries (gmp, mpfr, mpc, isl, zstd) are the archive's powerpcspe debs, the ones the board installs.
 # libitm off: its powerpc port needs POWER8 HTM builtins (__builtin_tbegin), absent on e500 (run -001 failed there).
+# No --with-as/--with-ld: gcc/configure probes target assembler features with that path at build time, and
+# /usr/bin/as here is x86 (run -002: gcc_cv_as_tls=no -> emulated TLS, __emutls_* in suitesparse). The target
+# tools below are the powerpc binutils; the installed driver finds as/ld through PATH like Debian's gcc-14.
 # Inputs read-only: /work/modern (source), /sdk-sysroot (glibc + kernel headers, flat layout), /hostdeps (*.deb).
 set -eu
 J=${J:-16}
@@ -26,13 +29,14 @@ done
 export PATH=/fresh/xtools/bin:$PATH
 cd /fresh/obj
 CPPFLAGS="-I$M" LDFLAGS="-L$L -Wl,-rpath-link,$L" \
+AS_FOR_TARGET=powerpc-linux-gnuspe-as LD_FOR_TARGET=powerpc-linux-gnuspe-ld NM_FOR_TARGET=powerpc-linux-gnuspe-nm \
+OBJDUMP_FOR_TARGET=powerpc-linux-gnuspe-objdump READELF_FOR_TARGET=powerpc-linux-gnuspe-readelf \
 /work/modern/configure --build=x86_64-linux-gnu --host=powerpc-linux-gnuspe --target=powerpc-linux-gnuspe \
   --prefix=/usr --libexecdir=/usr/libexec --program-suffix=-14 --with-gcc-major-version-only \
   --with-build-sysroot=/fresh/sysroot \
   --enable-languages=c,c++,fortran --disable-bootstrap --disable-multilib --enable-multiarch --disable-nls \
   --enable-shared --enable-threads=posix --disable-libsanitizer --disable-libquadmath --disable-libitm --enable-libgomp \
   --enable-checking=release --with-cpu=8548 --with-long-double-128 --enable-e500-double \
-  --with-as=/usr/bin/as --with-ld=/usr/bin/ld \
   --with-gmp-include=$M --with-gmp-lib=$L --with-mpfr-include=/fresh/sysroot/usr/include --with-mpfr-lib=$L \
   --with-mpc-include=/fresh/sysroot/usr/include --with-mpc-lib=$L --with-isl-include=/fresh/sysroot/usr/include \
   --with-isl-lib=$L --with-zstd-include=/fresh/sysroot/usr/include --with-zstd-lib=$L > /fresh/configure.log 2>&1
