@@ -34,7 +34,7 @@ T = 'powerpc-linux-gnuspe'
 GL = f'usr/lib/gcc/{T}/14'
 GX = f'usr/libexec/gcc/{T}/14'
 MA = f'usr/lib/{T}'
-version = '14.2.0+spe5.4'
+version = '14.2.0+spe5.5'
 
 a.output.mkdir(parents=True, exist_ok=False)
 tree = a.output / 'source'
@@ -180,13 +180,14 @@ for name, paths in packages.items():
 (debian / 'control').write_text(control)
 (debian / 'changelog').write_text(f'''tabor-gcc14-native ({version}) tabor-trixie; urgency=medium
 
-  * Native GCC14 (C, C++, Fortran, OpenMP) from build gcc14-native-20261204-002.
+  * Native GCC14 (C, C++, Fortran, OpenMP) from build gcc14-native-20261204-003 (assembler probes run
+    with powerpc binutils: native TLS, REL16, PLTSEQ; -002 emitted __emutls_*).
   * gcc-14-base marker package (gcc-defaults Build-Depends on it).
   * tabor-spe-gcc-14-base: build-root provider of gcc-14-base for cross lanes.
   * cpp/gcc/g++/gfortran-14 provide the Debian <name>-powerpc-linux-gnuspe names (gcc-defaults).
   * and the <name>-for-host names (native: host = build; gfortran-for-host).
 
- -- Tabor lab <root@localhost>  Fri, 04 Dec 2026 06:00:00 +0000
+ -- Tabor lab <root@localhost>  Wed, 09 Dec 2026 15:00:00 +0000
 ''')
 (debian / 'rules').write_text('''#!/usr/bin/make -f
 %:
