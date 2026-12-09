@@ -19,19 +19,23 @@ p.add_argument('--output', type=Path, required=True)
 a = p.parse_args()
 
 T = 'powerpc-linux-gnuspe'
-version = '14.2.0+spe1'
+version = '14.2.0+spe2'
 assert (a.build / 'exit').read_text().strip() == 'done'   # the stage 1 recipe writes 'done' after make install
 sdk = a.build / 'stage/opt/tabor-gcc14-candidate'
-gcc_lib = f'usr/lib/tabor-spe-toolchain/lib/gcc/{T}/14.2.0'
+# Multiarch paths the cross compiler searches with --sysroot=/ (sysroot/usr/include/<T>, sysroot/usr/lib/<T>/): the
+# lanes bind-mount /usr/lib/tabor-spe-toolchain read-only from the shared SDK (+spe1 put files there: Permission denied).
+inc = f'usr/include/{T}'
+lib = f'usr/lib/{T}'
 
 a.output.mkdir(parents=True, exist_ok=False)
 root = a.output / 'tree'
-(root / gcc_lib / 'include').mkdir(parents=True)
+(root / inc).mkdir(parents=True)
+(root / lib).mkdir(parents=True)
 for h in ['omp.h', 'openacc.h', 'acc_prof.h']:
-    shutil.copy2(sdk / f'lib/gcc/{T}/14.2.0/include' / h, root / gcc_lib / 'include' / h)
-shutil.copy2(sdk / T / 'lib/libgomp.spec', root / gcc_lib / 'libgomp.spec')
-# link-time name -> the runtime tabor-spe-libgomp1 installs (sysroot / in the lanes)
-(root / gcc_lib / 'libgomp.so').symlink_to(f'/usr/lib/{T}/libgomp.so.1')
+    shutil.copy2(sdk / f'lib/gcc/{T}/14.2.0/include' / h, root / inc / h)
+shutil.copy2(sdk / T / 'lib/libgomp.spec', root / lib / 'libgomp.spec')
+# link-time name -> the runtime tabor-spe-libgomp1 installs next to it
+(root / lib / 'libgomp.so').symlink_to('libgomp.so.1')
 doc = root / 'usr/share/doc/tabor-spe-libgomp-dev'
 doc.mkdir(parents=True)
 (doc / 'README.tabor').write_text(__doc__ + f'\nsource build: {a.build.name} (configure.log sha256 '
@@ -46,9 +50,10 @@ Priority: optional
 Maintainer: Tabor lab <root@localhost>
 Depends: tabor-spe-libgomp1 (>= 14.2.0+spe5.2)
 Description: GNU OpenMP development files for the Tabor e500v2 SPE cross compiler
- omp.h, openacc.h, acc_prof.h, libgomp.spec and the libgomp.so link for
- tabor-spe-toolchain (built --disable-libgomp), from the stage 1 cross build of
- the same GCC 14.2.0 +spe5 source with libgomp enabled.
+ omp.h, openacc.h, acc_prof.h (/usr/include/<triplet>), libgomp.spec and the
+ libgomp.so link (/usr/lib/<triplet>) for tabor-spe-toolchain (built
+ --disable-libgomp), from the stage 1 cross build of the same GCC 14.2.0 +spe5
+ source with libgomp enabled.
 ''')
 deb = a.output / f'tabor-spe-libgomp-dev_{version}_powerpcspe.deb'
 subprocess.run(['dpkg-deb', '--root-owner-group', '--build', str(root), str(deb)], check=True)
