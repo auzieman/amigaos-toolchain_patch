@@ -1,0 +1,21 @@
+--- source/sound/soc/fsl/p1022_ds.c.pre-025	2026-11-26 07:14:36.425641855 -0800
++++ source/sound/soc/fsl/p1022_ds.c	2026-12-04 18:48:24.588403158 -0800
+@@ -298,6 +298,18 @@
+ 			goto error;
+ 		}
+ 		mdata->clk_frequency = be32_to_cpup(iprop);
++		/*
++		 * Tabor (AmigaOne A1222) U-Boot injects 12288000 Hz into codec@1a
++		 * during bootm, but the physical WM8776 MCLK crystal is 18.432 MHz
++		 * (causing 72 kHz / 1.5x audio at 256fs). Override to 18432000 Hz so
++		 * wm8776 selects 384fs for exact 48000 Hz.
++		 */
++		if (of_machine_is_compatible("varisys,TABOR") &&
++		    mdata->clk_frequency == 12288000) {
++			dev_info(&pdev->dev,
++				 "Tabor WM8776 MCLK fixup: overriding 12288000 Hz -> 18432000 Hz\n");
++			mdata->clk_frequency = 18432000;
++		}
+ 	} else if (strcasecmp(sprop, "i2s-master") == 0) {
+ 		mdata->dai_format = SND_SOC_DAIFMT_NB_NF |
+ 			SND_SOC_DAIFMT_I2S | SND_SOC_DAIFMT_CBC_CFC;

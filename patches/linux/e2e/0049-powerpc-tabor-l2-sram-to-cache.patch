@@ -1,0 +1,61 @@
+--- source/arch/powerpc/platforms/85xx/tabor.c.pre-028	2026-12-12 06:50:28.185354750 -0800
++++ source/arch/powerpc/platforms/85xx/tabor.c	2026-12-12 06:50:28.209354626 -0800
+@@ -38,6 +38,49 @@
+ 	mpic_init(mpic);
+ }
+ 
++#define TABOR_L2CTL_L2E		0x80000000	/* L2 enable */
++#define TABOR_L2CTL_L2I		0x40000000	/* L2 flash invalidate */
++#define TABOR_L2CTL_L2SRAM	0x00070000	/* L2 SRAM partitioning */
++
++/*
++ * The A1222 firmware leaves the whole 256 KB L2 configured as SRAM
++ * (L2CTL 0x90010000, L2SRBAR0 0xf8f80000: its early-boot RAM), so Linux
++ * runs on the 32 KB L1 alone: anything larger than L1 streams from DRAM
++ * (370 MB/s reads, 220 MB/s memcpy, measured 2026-12-12). Switch it to
++ * all-cache before the kernel hands out high memory: the SRAM window
++ * overlays RAM at 0xf8f80000, which mem_init() has not freed yet. The
++ * secondary-CPU spin table lives in reserved DRAM (0x7ff35000), not in
++ * the SRAM. Same fixup as the X-ES xMon boards (xes_mpc85xx.c).
++ */
++static void __init tabor_configure_l2(void)
++{
++	struct device_node *np;
++	void __iomem *l2;
++	u32 ctl;
++
++	np = of_find_compatible_node(NULL, NULL, "fsl,p1022-l2-cache-controller");
++	if (!np)
++		return;
++	l2 = of_iomap(np, 0);
++	of_node_put(np);
++	if (!l2)
++		return;
++
++	ctl = in_be32(l2);
++	if (ctl & TABOR_L2CTL_L2SRAM) {
++		asm volatile("msync; isync");
++		out_be32(l2, ctl & ~(TABOR_L2CTL_L2E | TABOR_L2CTL_L2SRAM));
++		asm volatile("msync; isync");
++		out_be32(l2, TABOR_L2CTL_L2E | TABOR_L2CTL_L2I);
++		asm volatile("msync; isync");
++		while (in_be32(l2) & TABOR_L2CTL_L2I)
++			cpu_relax();
++		pr_info("Tabor: L2 switched from SRAM to cache (L2CTL 0x%08x -> 0x%08x)\n",
++			ctl, in_be32(l2));
++	}
++	iounmap(l2);
++}
++
+ /*
+  * Setup the architecture
+  */
+@@ -46,6 +89,8 @@
+ 	if (ppc_md.progress)
+ 		ppc_md.progress("tabor_setup_arch()", 0);
+ 
++	tabor_configure_l2();
++
+ 
+ 	mpc85xx_smp_init();
+ 

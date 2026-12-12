@@ -1,0 +1,52 @@
+--- source/sound/soc/fsl/p1022_ds.c.pre-027	2026-12-11 18:24:38.940678408 -0800
++++ source/sound/soc/fsl/p1022_ds.c	2026-12-11 18:25:09.088422460 -0800
+@@ -119,6 +119,9 @@
+  * and serial data formats, and passes that information to the codec and
+  * transport drivers.
+  */
++#define TABOR_FRAME_RATE	60000
++#define TABOR_WM8776_MCLK	(TABOR_FRAME_RATE * 512)
++
+ static int p1022_ds_startup(struct snd_pcm_substream *substream)
+ {
+ 	struct snd_soc_pcm_runtime *rtd = snd_soc_substream_to_rtd(substream);
+@@ -145,6 +148,12 @@
+ 		return ret;
+ 	}
+ 
++	/* Tabor: the hardware frame clock is fixed (see p1022_ds_probe) */
++	if (of_machine_is_compatible("varisys,TABOR"))
++		return snd_pcm_hw_constraint_single(substream->runtime,
++						    SNDRV_PCM_HW_PARAM_RATE,
++						    TABOR_FRAME_RATE);
++
+ 	return 0;
+ }
+ 
+@@ -299,16 +308,20 @@
+ 		}
+ 		mdata->clk_frequency = be32_to_cpup(iprop);
+ 		/*
+-		 * Tabor (AmigaOne A1222) U-Boot injects 12288000 Hz into codec@1a
+-		 * during bootm, but the physical WM8776 MCLK crystal is 24.576 MHz
+-		 * (causing 96 kHz / 2.0x audio at 256fs). Override to 24576000 Hz so
+-		 * wm8776 selects 512fs for exact 48000 Hz.
++		 * Tabor (AmigaOne A1222): U-Boot injects 12288000 Hz into codec@1a,
++		 * but the frame clock the SSI receives runs at 60000 Hz whatever the
++		 * WM8776 master-mode divider says (measured 2026-12-11 against the
++		 * monotonic clock at 512fs, at a forced 768fs, and with DACMS cleared:
++		 * 59999.8 Hz each time). 30.72 MHz keeps the codec at its current
++		 * 512fs, and p1022_ds_startup() limits the streams to the one real
++		 * rate so ALSA and PulseAudio resample to it instead of playing 25% fast.
+ 		 */
+ 		if (of_machine_is_compatible("varisys,TABOR") &&
+ 		    mdata->clk_frequency == 12288000) {
+ 			dev_info(&pdev->dev,
+-				 "Tabor WM8776 MCLK fixup: overriding 12288000 Hz -> 24576000 Hz\n");
+-			mdata->clk_frequency = 24576000;
++				 "Tabor WM8776 MCLK fixup: 12288000 Hz -> %u Hz, %u Hz frames\n",
++				 TABOR_WM8776_MCLK, TABOR_FRAME_RATE);
++			mdata->clk_frequency = TABOR_WM8776_MCLK;
+ 		}
+ 	} else if (strcasecmp(sprop, "i2s-master") == 0) {
+ 		mdata->dai_format = SND_SOC_DAIFMT_NB_NF |

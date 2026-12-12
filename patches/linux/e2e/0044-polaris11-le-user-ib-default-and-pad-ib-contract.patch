@@ -1,0 +1,36 @@
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c
+@@ -160,10 +160,13 @@
+ int amdgpu_vm_block_size = -1;
+ int amdgpu_vm_fault_stop;
+ int amdgpu_vm_update_mode = -1;
+-/* Diagnostic only: callers must explicitly submit LE GFX/COMPUTE IB bytes. */
+-bool amdgpu_polaris11_le_user_ib;
++/* Polaris11 big-endian user GFX/COMPUTE IB fetch contract, published read-only in sysfs:
++ * on, IBs are LE and fetched with swap 0; off, native and fetched with swap 2. Userspace
++ * (Mesa winsys) follows the published value, so the kernel is the single owner.
++ */
++bool amdgpu_polaris11_le_user_ib = IS_ENABLED(CONFIG_CPU_BIG_ENDIAN);
+ module_param_named(polaris11_le_user_ib, amdgpu_polaris11_le_user_ib, bool, 0444);
+-MODULE_PARM_DESC(polaris11_le_user_ib, "Polaris11 BE diagnostic: fetch explicit LE userspace GFX/COMPUTE IBs without legacy hardware swapping (default off)");
++MODULE_PARM_DESC(polaris11_le_user_ib, "Polaris11 BE: fetch userspace GFX/COMPUTE IBs as explicit LE without legacy hardware swapping (default on for big-endian; userspace follows this value)");
+ int amdgpu_exp_hw_support;
+ int amdgpu_dc = -1;
+ int amdgpu_sched_jobs = 32;
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c
+@@ -124,8 +124,12 @@
+  */
+ void amdgpu_ring_generic_pad_ib(struct amdgpu_ring *ring, struct amdgpu_ib *ib)
+ {
+-	while (ib->length_dw & ring->funcs->align_mask)
+-		ib->ptr[ib->length_dw++] = ring->funcs->nop;
++	while (ib->length_dw & ring->funcs->align_mask) {
++		/* Honour the IB word contract (is_le); a raw store is native. */
++		unsigned int idx = ib->length_dw++;
++
++		amdgpu_ib_set_value(ib, idx, ring->funcs->nop);
++	}
+ }
+ 
+ /**

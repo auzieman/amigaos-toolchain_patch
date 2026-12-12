@@ -1,0 +1,18 @@
+--- a/module/system/vm/assembler.scm
++++ b/module/system/vm/assembler.scm
+@@ -2241,9 +2241,13 @@ needed."
+     (make-object asm '.rtl-text size
+                  (lambda (buf)
+                    (bytevector-copy! (asm-buf asm) 0 buf 0 size)
++                   ;; patch-relocs! reads and writes native-endian words, so
++                   ;; patch while the buffer is still in host order, then swap:
++                   ;; cross-endian builds (amd64 -> powerpc) otherwise get
++                   ;; little-endian branch and text-label offsets.
++                   (patch-relocs! buf (asm-relocs asm) (asm-labels asm))
+                    (unless (eq? (asm-endianness asm) (native-endianness))
+-                     (byte-swap/4! buf))
+-                   (patch-relocs! buf (asm-relocs asm) (asm-labels asm)))
++                     (byte-swap/4! buf)))
+                  (process-relocs (asm-relocs asm)
+                                  (asm-labels asm))
+                  (process-labels (asm-labels asm)))))

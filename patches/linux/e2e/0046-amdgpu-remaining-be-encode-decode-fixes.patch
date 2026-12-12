@@ -1,0 +1,81 @@
+From: Tabor A1222 Big-Endian Port <root@localhost>
+Date: Fri, 04 Dec 2026 08:32:00 -0800
+Subject: drm/amdgpu: fix remaining BE encode/decode sites in IH, ring debugfs, IB NOPs, and ATOM LVDS
+
+Minimal encode/decode fixes for big-endian hosts:
+1. tonga_ih_set_rptr: encode shadow *ih->rptr_cpu as LE (matching
+   tonga_ih_get_wptr, tonga_ih_decode_iv, and amdgpu_ih_ring_write).
+2. amdgpu_debugfs_ring_read: decode software-LE rings with le32_to_cpu()
+   when dumping ring words.
+3. amdgpu_gmc_flush_gpu_tlb_pasid / amdgpu_gfx_run_cleaner_shader_job:
+   write IB NOPs honoring ib->is_le via amdgpu_ib_set_value().
+4. atombios_encoders.c: decode ATOM_PANEL_RESOLUTION_PATCH_RECORD
+   usHSize/usVSize with le16_to_cpu().
+
+--- a/drivers/gpu/drm/amd/amdgpu/tonga_ih.c
++++ b/drivers/gpu/drm/amd/amdgpu/tonga_ih.c
+@@ -275,8 +275,7 @@
+ 			      struct amdgpu_ih_ring *ih)
+ {
+ 	if (ih->use_doorbell) {
+-		/* XXX check if swapping is necessary on BE */
+-		*ih->rptr_cpu = ih->rptr;
++		*ih->rptr_cpu = (__force u32)cpu_to_le32(ih->rptr);
+ 		WDOORBELL32(ih->doorbell_index, ih->rptr);
+ 	} else {
+ 		WREG32(mmIH_RB_RPTR, ih->rptr);
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c
+@@ -511,7 +511,9 @@
+ 		if (*pos >= (ring->ring_size + 12))
+ 			return result;
+ 
+-		value = ring->ring[(*pos - 12)/4];
++		value = amdgpu_ring_uses_sw_le(ring) ?
++			le32_to_cpu((__force __le32)ring->ring[(*pos - 12)/4]) :
++			ring->ring[(*pos - 12)/4];
+ 		r = put_user(value, (uint32_t *)buf);
+ 		if (r)
+ 			return r;
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_gmc.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_gmc.c
+@@ -670,7 +670,11 @@
+ 
+ 	job->vm_pd_addr = amdgpu_gmc_pd_addr(adev->gart.bo);
+ 	job->vm_needs_flush = true;
+-	job->ibs->ptr[job->ibs->length_dw++] = ring->funcs->nop;
++	{
++		unsigned int idx = job->ibs->length_dw++;
++
++		amdgpu_ib_set_value(&job->ibs[0], idx, ring->funcs->nop);
++	}
+ 	amdgpu_ring_pad_ib(ring, &job->ibs[0]);
+ 	fence = amdgpu_job_submit(job);
+ 	mutex_unlock(&adev->mman.gtt_window_lock);
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.c
+@@ -1458,8 +1458,10 @@
+ 	job->enforce_isolation = true;
+ 
+ 	ib = &job->ibs[0];
+-	memset32(ib->ptr, ring->funcs->nop, ib_size_dw);
+ 	ib->length_dw = ib_size_dw;
++	memset32(ib->ptr,
++		 ib->is_le ? (__force u32)cpu_to_le32(ring->funcs->nop) : ring->funcs->nop,
++		 ib_size_dw);
+ 
+ 	f = amdgpu_job_submit(job);
+ 
+--- a/drivers/gpu/drm/amd/amdgpu/atombios_encoders.c
++++ b/drivers/gpu/drm/amd/amdgpu/atombios_encoders.c
+@@ -2086,8 +2086,8 @@
+ 					break;
+ 				case LCD_PANEL_RESOLUTION_RECORD_TYPE:
+ 					panel_res_record = (ATOM_PANEL_RESOLUTION_PATCH_RECORD *)record;
+-					lvds->native_mode.width_mm = panel_res_record->usHSize;
+-					lvds->native_mode.height_mm = panel_res_record->usVSize;
++					lvds->native_mode.width_mm = le16_to_cpu(panel_res_record->usHSize);
++					lvds->native_mode.height_mm = le16_to_cpu(panel_res_record->usVSize);
+ 					record += sizeof(ATOM_PANEL_RESOLUTION_PATCH_RECORD);
+ 					break;
+ 				default:
