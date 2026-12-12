@@ -34,7 +34,7 @@ T = 'powerpc-linux-gnuspe'
 GL = f'usr/lib/gcc/{T}/14'
 GX = f'usr/libexec/gcc/{T}/14'
 MA = f'usr/lib/{T}'
-version = '14.2.0+spe5.6'
+version = '14.2.0+spe5.7'
 
 a.output.mkdir(parents=True, exist_ok=False)
 tree = a.output / 'source'
@@ -100,6 +100,9 @@ packages = {
     # Build-root identity for cross lanes: Multi-Arch: same gcc-14-base:powerpcspe must match the amd64 gcc-14-base
     # version in the sbuild root, so lanes get this name with a versioned Provides (the tabor-spe-<lib> pattern).
     'tabor-spe-gcc-14-base': [],
+    # The same for libgomp1 (Multi-Arch: same, and the sbuild root has libgomp1:amd64 14.2.0-19): lanes linking OpenMP
+    # need the powerpcspe runtime next to libgfortran5's gcc-14-base; the +spe5.2 lane runtime pinned its own base.
+    'tabor-spe-libgomp1': [f'{MA}/libgomp.so.1.0.0', f'{MA}/libgomp.so.1'],
 }
 claimed = set()
 for name, paths in packages.items():
@@ -134,7 +137,7 @@ for name, paths in packages.items():
                 if '(NEEDED)' in line:
                     so = line.split('[')[1].split(']')[0]
                     assert so in sonames, f'{f}: unmapped soname {so}'
-                    if not (name == 'libgomp1' and so == 'libgomp.so.1') and not (name == 'libgfortran5' and so == 'libgfortran.so.5'):
+                    if not (name in ('libgomp1', 'tabor-spe-libgomp1') and so == 'libgomp.so.1') and not (name == 'libgfortran5' and so == 'libgfortran.so.5'):
                         deps.add(sonames[so])
     elf_deps[name] = sorted(deps)
 
@@ -148,13 +151,15 @@ extra = {
     'gfortran-14': [f'gcc-14 {v}', f'libgfortran-14-dev {v}'],
     'libgfortran-14-dev': [f'libgcc-14-dev {v}', f'libgfortran5 {v}'],
     'libgomp1': [f'gcc-14-base {v}'], 'libgfortran5': [f'gcc-14-base {v}'], 'gcc-14-base': [], 'tabor-spe-gcc-14-base': [],
+    'tabor-spe-libgomp1': [f'gcc-14-base {v}'],
 }
 desc = {'cpp-14': 'GNU C preprocessor', 'gcc-14': 'GNU C compiler', 'libgcc-14-dev': 'GCC support library (development files)',
         'g++-14': 'GNU C++ compiler', 'libstdc++-14-dev': 'GNU Standard C++ Library v3 (development files)',
         'gfortran-14': 'GNU Fortran compiler', 'libgfortran-14-dev': 'Runtime library for GNU Fortran applications (development files)',
         'libgomp1': 'GCC OpenMP (GOMP) support library', 'libgfortran5': 'Runtime library for GNU Fortran applications',
         'gcc-14-base': 'GCC, the GNU Compiler Collection (base package)',
-        'tabor-spe-gcc-14-base': 'GCC base package, build-root provider of gcc-14-base for cross lanes'}
+        'tabor-spe-gcc-14-base': 'GCC base package, build-root provider of gcc-14-base for cross lanes',
+        'tabor-spe-libgomp1': 'GCC OpenMP (GOMP) support library, build-root provider of libgomp1 for cross lanes'}
 control = '''Source: tabor-gcc14-native
 Section: devel
 Priority: optional
@@ -164,10 +169,11 @@ Standards-Version: 4.7.0
 Rules-Requires-Root: no
 '''
 for name, paths in packages.items():
-    runtime = name in ('libgomp1', 'libgfortran5', 'gcc-14-base', 'tabor-spe-gcc-14-base')
+    runtime = name in ('libgomp1', 'libgfortran5', 'gcc-14-base', 'tabor-spe-gcc-14-base', 'tabor-spe-libgomp1')
     control += f'\nPackage: {name}\nArchitecture: powerpcspe\n'
     control += 'Section: libs\nMulti-Arch: same\n' if runtime else ''
     control += 'Provides: gcc-14-base (= ${binary:Version})\n' if name == 'tabor-spe-gcc-14-base' else ''
+    control += 'Provides: libgomp1 (= ${binary:Version})\n' if name == 'tabor-spe-libgomp1' else ''
     # Debian splits each compiler into <name> and <name>-<triplet> (the real binaries); gcc-defaults' native
     # gcc/g++/cpp/gfortran depend on the triplet names. Our packages carry the powerpc-linux-gnuspe-*-14 binaries.
     # Native: host = build, so these compilers are also the <name>-for-host Debian's gcc-defaults *-for-host packages
@@ -186,13 +192,15 @@ for name, paths in packages.items():
 
   * Native GCC14 (C, C++, Fortran, OpenMP) from build gcc14-native-20261204-003 (assembler probes run
     with powerpc binutils: native TLS, REL16, PLTSEQ; -002 emitted __emutls_*).
+  * +spe5.7: tabor-spe-libgomp1, build-root provider of libgomp1 for cross lanes (OpenMP consumers that
+    also need libgfortran5 could not combine the +spe5.2 lane runtime with this gcc-14-base).
   * +spe5.6: gcc-14 ships libexec real-ld -> /usr/bin/ld (collect2 found no linker in +spe5.5).
   * gcc-14-base marker package (gcc-defaults Build-Depends on it).
   * tabor-spe-gcc-14-base: build-root provider of gcc-14-base for cross lanes.
   * cpp/gcc/g++/gfortran-14 provide the Debian <name>-powerpc-linux-gnuspe names (gcc-defaults).
   * and the <name>-for-host names (native: host = build; gfortran-for-host).
 
- -- Tabor lab <root@localhost>  Wed, 09 Dec 2026 15:00:00 +0000
+ -- Tabor lab <root@localhost>  Sat, 12 Dec 2026 21:00:00 +0000
 ''')
 (debian / 'rules').write_text('''#!/usr/bin/make -f
 %:
