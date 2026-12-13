@@ -34,7 +34,7 @@ T = 'powerpc-linux-gnuspe'
 GL = f'usr/lib/gcc/{T}/14'
 GX = f'usr/libexec/gcc/{T}/14'
 MA = f'usr/lib/{T}'
-version = '14.2.0+spe5.7'
+version = '14.2.0+spe5.8'
 
 a.output.mkdir(parents=True, exist_ok=False)
 tree = a.output / 'source'
@@ -192,6 +192,8 @@ for name, paths in packages.items():
 
   * Native GCC14 (C, C++, Fortran, OpenMP) from build gcc14-native-20261204-003 (assembler probes run
     with powerpc binutils: native TLS, REL16, PLTSEQ; -002 emitted __emutls_*).
+  * +spe5.8: tabor-spe-libgomp1 shlibs map libgomp to libgomp1 (>= 14.2.0) (dpkg-shlibdeps had no
+    dependency information for consumers linked in a cross root).
   * +spe5.7: tabor-spe-libgomp1, build-root provider of libgomp1 for cross lanes (OpenMP consumers that
     also need libgfortran5 could not combine the +spe5.2 lane runtime with this gcc-14-base).
   * +spe5.6: gcc-14 ships libexec real-ld -> /usr/bin/ld (collect2 found no linker in +spe5.5).
@@ -214,6 +216,8 @@ override_dh_shlibdeps:
 	# Depends are written from DT_NEEDED by package-gcc14-native.py (explicit soname table).
 override_dh_makeshlibs:
 	dh_makeshlibs -plibgomp1 -V'libgomp1 (>= 14.2.0)' -plibgfortran5 -V'libgfortran5 (>= 14.2.0)' -n
+	# the build-root identity maps libgomp to the real runtime name, so packages built against it depend on libgomp1
+	dh_makeshlibs -ptabor-spe-libgomp1 -V'libgomp1 (>= 14.2.0)' -n
 ''')
 (debian / 'rules').chmod(0o755)
 licenses = tree / 'licenses'
