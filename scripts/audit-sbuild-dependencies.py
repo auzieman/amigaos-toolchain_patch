@@ -4,7 +4,7 @@
 Use authenticated frozen native indexes and real receipt-pinned SPE packages.
 This is metadata-only: it neither compiles nor installs/executes target programs.
 """
-import argparse, hashlib, json, lzma, shutil, subprocess
+import argparse, hashlib, json, lzma, os, shutil, subprocess
 from pathlib import Path
 from debian.deb822 import Dsc, Release, Packages
 import yaml
@@ -20,6 +20,8 @@ p.add_argument('--registry',type=Path)
 p.add_argument('--bootstrap',action='store_true')
 p.add_argument('--sources',nargs='+',help='Limit source requests, retaining the complete verified binary dependency pool')
 a=p.parse_args();a.output.mkdir(exist_ok=False)
+# Work dirs may be symlinks into the archive disk, so containment is lexical (no .. escape), not resolved.
+def in_base(f,base):return Path(os.path.normpath(f.absolute())).is_relative_to(Path(os.path.normpath(base.absolute())))
 def sha(path):
  h=hashlib.sha256()
  with path.open('rb') as f:
@@ -35,6 +37,17 @@ r={'status':'preparing','target_execution':False,'build_mode':'indep' if a.indep
 r['historical_variants_not_indexed']=[]
 policy=json.loads((a.project/'profiles/compiler-policy.json').read_text())
 try:
+ requested=list(dict.fromkeys(a.sources if a.sources is not None else profile['packages']))
+ required_specs={}
+ for name in requested:
+  override=registry.get(name,{})
+  spec=json.loads((a.project/override['spec']).read_text()) if override.get('spec') else {}
+  required_specs[name]={'package':name,**spec}
+ missing=[name for name,spec in required_specs.items() if
+          (spec.get('source_patch') or spec.get('quilt_patch_series')) and name not in prepared]
+ r['unprepared_patched_sources']=missing
+ if missing:
+  raise ValueError('Prepare the selected patched DSCs and include their receipt/hash entries in --prepared-sources before dependency audit: '+', '.join(missing))
  native=a.output/'NativePackages'
  if a.reuse_native_audit:
   previous=json.loads((a.reuse_native_audit/'receipt.json').read_text())
@@ -76,7 +89,7 @@ try:
    if not name.endswith('.deb') or name.split('_')[0] in ['libgcc-s1','libstdc++6']:continue
    if record.get('package') not in profile['packages'] and name.split('_')[0] not in explicit_specs[str(path)]['packages']:continue
    f=path.parent/name
-   assert f.resolve().is_relative_to(a.base.resolve()) and sha(f)==item['sha256']
+   assert in_base(f,a.base) and sha(f)==item['sha256']
    source_name=record.get('package')
    if source_name in profile['packages'] and str(path) not in explicit:
     settings={**profile,**profile.get('package_inputs',{}).get(source_name,{})}
@@ -178,8 +191,15 @@ try:
     assert sha(receipt)==item['receipt_sha256']
     proof=json.loads(receipt.read_text());assert proof['status']=='debian-source-prepared-not-built'
     assert proof['source_inputs']==component['files']
+    selected=required_specs[name]
+    patch=selected.get('source_patch')
+    if patch:
+     assert proof.get('patched_source',{}).get('patch_sha256')==patch['sha256'] and proof.get('source_version')==patch['version'], 'Prepared source patch/version differs: '+name
+    series=selected.get('quilt_patch_series')
+    if series:
+     assert proof.get('patched_source',{}).get('quilt_series')==series, 'Prepared quilt series differs: '+name
     dsc=receipt.parent/proof['prepared_source']['path']
-    assert dsc.resolve().is_relative_to(a.base.resolve()) and sha(dsc)==proof['prepared_source']['sha256']
+    assert in_base(dsc,a.base) and sha(dsc)==proof['prepared_source']['sha256']
    source=Dsc(dsc.open());source['Package']=source.pop('Source')
    assert source['Package']==name
    settings=registry.get(name,{})

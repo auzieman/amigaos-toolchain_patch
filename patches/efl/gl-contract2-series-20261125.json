@@ -1,0 +1,27 @@
+{
+  "source": "Debian efl 1.28.1-1 after its supplied patches",
+  "version": "1.28.1-1",
+  "scope": "GL compositor candidate: native format32 X properties, mandatory BE image shader flags independent of dithering, RGBA byte readback to native ARGB. Mapped CPU ARGB images retain the image BE contract without changing native pixmap or other format sampling.",
+  "patches": [
+    {
+      "path": "patches/efl/0001-ecore-x-icccm-wm-state-format32.patch",
+      "sha256": "4fa9ca374829e636d5dfe44d38b3f0839d41a8192f8f4565ff13872b5de1c3b8"
+    },
+    {
+      "path": "patches/efl/0002-ecore-x-dnd-xdnd-aware-version-format32.patch",
+      "sha256": "c3696fb97be83265792d22566b7f937854e1c203d0d2687509195c239ccf33fd"
+    },
+    {
+      "path": "patches/efl/0004-gl-readback-native-argb.patch",
+      "sha256": "af4bd1a5936f301063bfda9266ac24f9bc85e10effa0f66542244f80d0bb0a05"
+    },
+    {
+      "path": "patches/efl/0005-gl-endian-flag-independent-of-dither.patch",
+      "sha256": "10e7939ef3c54e3e8a9fb58b299b84a815a79148ac4e50b11866e0da2d81adba"
+    },
+    {
+      "path": "patches/efl/0006-gl-mapped-cpu-argb-contract.patch",
+      "sha256": "87cdb2e859dcdfc50f543506ff5ded5d3c3781940226a7b60655b2586eda5a95"
+    }
+  ]
+}

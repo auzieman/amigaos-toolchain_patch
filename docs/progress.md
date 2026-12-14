@@ -1,3 +1,43 @@
+## 2026-11-21 — Workstation build and app closure
+
+Counts below deduplicate source names and binary filenames across stage
+receipts. A complete source has a receipt that marks its entire declared
+package set complete. Split passes without that evidence stay incomplete
+until their outputs are reconciled. Binary totals include debug packages.
+
+| Workstation run | Sources with outputs | Complete source sets | Incomplete source sets | Sources with a failed attempt | Target or arch-all debs |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 006 | 41 | 18 | 23 | 22 | 254 |
+| 007 | 28 | 5 | 23 | 4 | 203 |
+
+Run 007's 203 files include differing outputs from sources built in multiple
+stages. Its 25 desktop-services successes include 23 sources that emitted a
+development package and five sources still missing a declared development
+output. Complete sets across run 007 were git, libgpg-error, liboauth,
+libtomcrypt and rtmpdump. These are package build results.
+
+| Producer | Fix and evidence | Remaining gate |
+| --- | --- | --- |
+| TIFF | Native Sphinx for documentation. Full build produced eight debs, including the runtime, development packages and arch-all documentation. | Consumer use verified by the GdkPixbuf build. |
+| GdkPixbuf | Run the loader-cache and thumbnailer generators through the SPE worker's executable wrapper and retain installed tests. Full build produced ten debs. The development package provides `gir1.2-gdkpixbuf-2.0-dev`. | GTK3 build and target installation. |
+| Hspell | Native Perl cleared the solver conflict. The resulting build compiled, then failed when upstream called amd64 `strip` on the target executable. The follow-up leaves stripping to debhelper. | Full binary retry queued. Require the hspell binary and arch-all dictionary. |
+| GTK3 | Full build submitted with the verified TIFF and GdkPixbuf outputs. | Complete binary receipt, including `libgtk-3-dev`. |
+| accountsservice, libfprint, libical3 | Three build fixes passed Debian source-package validation. The libfprint invocation also passed a small cross-mode Meson probe. | Full binary validation. |
+| FFTW3 | GCC14 SPE libgomp built and a two-thread reduction passed in e500v2 QEMU. The staged SDK package linked with plain `-fopenmp`. | Target runtime packaging and qualification in a clean factory build root. |
+
+R730 receipts are under `work/tiff-sphinx-validation-20261121-001`,
+`work/gdk-pixbuf-cross-outputs-20261121-001`,
+`work/gtk3-after-gdk-pixbuf-20261121-001` and
+`work/hspell-native-perl-20261121-00{1,2}`. The next full-mode dependency review
+is queued at `work/app-readiness-after-gtk-hspell-20261121-001`. Its retained
+prepared DSCs match the selected registry patches for e17, Terminology,
+Chromium, SDL2 and EFL. It includes independent build dependencies and records
+requests, missing sources, and solver reasons. Reconcile that review against
+the preceding workstation audit before dispatching the consumers. Geany and
+Galculator are the first GTK3 consumers to recheck. Enchant and Gspell are the
+spell-check producers ahead of Pluma and Mousepad. App installation and launch
+on the A1222 are still pending.
+
 ## 2026-11-15: prioritize installed netinstall base
 
 User priority is OpenSSH, initramfs and apt before desktop closure. R730

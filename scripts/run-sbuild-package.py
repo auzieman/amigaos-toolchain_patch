@@ -6,6 +6,7 @@ installed-state rewriting or manual target package installation is performed.
 """
 import argparse,hashlib,json,os,pwd,re,shutil,subprocess
 from pathlib import Path
+from factory_paths import lexical
 from debian.deb822 import Packages, Dsc
 from binary_package_completeness import package_set
 from prepared_source_reuse import verify_prepared
@@ -65,7 +66,7 @@ try:
   link_input(src,sources/src.name);r['source_inputs'].append(entry)
  extras=a.output/'extra-packages';extras.mkdir()
  for item in spec['extra_receipts']:
-  receipt=a.base/item['receipt'];assert receipt.resolve().is_relative_to(a.base.resolve())
+  receipt=a.base/item['receipt'];assert lexical(receipt).is_relative_to(lexical(a.base))
   assert sha(receipt)==item['sha256']
   record=json.loads(receipt.read_text());assert record['status']=='debian-packages-built-not-target-installed'
   assert bool(record.get('build_root_only'))==bool(item.get('build_root_only')), 'Bootstrap-only input requires explicit role'
@@ -328,7 +329,7 @@ try:
   return subprocess.run(['dpkg-architecture','-a'+host,'-i'+pattern],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL).returncode==0
  # Split builds account for their own half; admission pairs the Architecture: all half.
  scope='indep' if spec.get('indep_only') else 'arch' if spec.get('binary_nmu') or spec.get('arch_only') else 'full'
- r['package_set']=package_set(declared,produced,spec.get('host_architecture','powerpcspe'),arch_matches,scope)
+ r['package_set']=package_set(declared,produced,spec.get('host_architecture','powerpcspe'),arch_matches,scope,active_profiles=spec.get('build_profiles','cross,nocheck'))
  r['binary_output_mode']=('indep-only' if spec.get('indep_only') else 'arch-only-binnmu' if spec.get('binary_nmu')
                           else 'arch-only-split' if spec.get('arch_only') else 'arch-and-indep')
  r['omitted_binary_packages']=spec.get('omitted_binary_packages',[])

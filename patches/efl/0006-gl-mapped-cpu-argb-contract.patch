@@ -1,0 +1,21 @@
+--- a/src/modules/evas/engines/gl_common/evas_gl_shader.c
++++ b/src/modules/evas/engines/gl_common/evas_gl_shader.c
+@@ -869,7 +869,18 @@
+         flags |= (SHADER_FLAG_YUV_709 | SHADER_FLAG_YUV);
+         break;
+       case SHD_RGB_A_PAIR:
++        break;
+       case SHD_MAP:
++#ifdef WORDS_BIGENDIAN
++        /* Mapped CPU ARGB images carry the same native bytes as SHD_IMAGE.
++         * Native pixmaps, GL-only surfaces and non-ARGB formats do not.
++         * Keep SHD_MAP's sampling behavior; only select its pixel contract.
++         */
++        if (!tex_only && tex && tex->im && tex->pt &&
++            tex->im->cs.space == EVAS_COLORSPACE_ARGB8888 &&
++            !tex->im->native.data && !tex->pt->dyn.img)
++          flags |= SHADER_FLAG_IMG;
++#endif
+         break;
+       case SHD_FILTER_DISPLACE:
+         flags |= SHADER_FLAG_FILTER_DISPLACE;

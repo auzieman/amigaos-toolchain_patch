@@ -1,0 +1,50 @@
+--- a/src/gallium/frontends/va/surface.c
++++ b/src/gallium/frontends/va/surface.c
+@@ -1598,6 +1598,8 @@
+       return VA_STATUS_ERROR_INVALID_SURFACE;
+ #else
+    int i, p;
++   const bool composed = (flags & VA_EXPORT_SURFACE_COMPOSED_LAYERS) != 0;
++
+    if (mem_type != VA_SURFACE_ATTRIB_MEM_TYPE_DRM_PRIME_2 &&
+        mem_type != VA_SURFACE_ATTRIB_MEM_TYPE_DRM_PRIME_3)
+       return VA_STATUS_ERROR_UNSUPPORTED_MEMORY_TYPE;
+@@ -1665,10 +1667,16 @@
+ 
+       resource = surfaces[p]->texture;
+ 
+-      drm_format = pipe_format_to_drm_format(resource->format);
+-      if (drm_format == DRM_FORMAT_INVALID) {
+-         ret = VA_STATUS_ERROR_UNSUPPORTED_MEMORY_TYPE;
+-         goto fail;
++      /* A composed descriptor uses the whole surface's DRM format.
++       * The individual resources only supply offsets, pitches and handles.
++       */
++      drm_format = DRM_FORMAT_INVALID;
++      if (!composed) {
++         drm_format = pipe_format_to_drm_format(resource->format);
++         if (drm_format == DRM_FORMAT_INVALID) {
++            ret = VA_STATUS_ERROR_UNSUPPORTED_MEMORY_TYPE;
++            goto fail;
++         }
+       }
+ 
+       /* If the driver stores all planes contiguously in memory, only one
+@@ -1694,7 +1702,7 @@
+          desc->num_objects++;
+       }
+ 
+-      if (flags & VA_EXPORT_SURFACE_COMPOSED_LAYERS) {
++      if (composed) {
+          desc->layers[0].object_index[p] = desc->num_objects - 1;
+ 
+          if (supports_contiguous_planes) {
+@@ -1717,7 +1725,7 @@
+       }
+    }
+ 
+-   if (flags & VA_EXPORT_SURFACE_COMPOSED_LAYERS) {
++   if (composed) {
+       uint32_t drm_format = pipe_format_to_drm_format(surf->buffer->buffer_format);
+       if (drm_format == DRM_FORMAT_INVALID) {
+          ret = VA_STATUS_ERROR_UNSUPPORTED_MEMORY_TYPE;

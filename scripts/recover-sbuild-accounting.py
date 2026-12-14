@@ -35,7 +35,7 @@ produced = [subprocess.check_output(['dpkg-deb', '-f', str(path), 'Package'], te
             for pattern in ('*.deb', '*.udeb') for path in a.receipt.parent.glob(pattern)]
 def matches(host, pattern):
     return subprocess.run(['dpkg-architecture', '-a' + host, '-i' + pattern], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0
-r['package_set'] = package_set(d.get('Package-List', ''), produced, 'powerpcspe', matches)
+r['package_set'] = package_set(d.get('Package-List', ''), produced, 'powerpcspe', matches, active_profiles=r.get('build_profiles'))
 r['build_metadata'] = {x.name: sha(x) for pattern in ('*.changes', '*.buildinfo') for x in a.receipt.parent.glob(pattern)}
 r['binary_output_mode'] = 'arch-only-binnmu' if r.get('binary_nmu') else 'arch-and-indep'
 r['status'] = 'debian-packages-built-not-target-installed'

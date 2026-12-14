@@ -1,0 +1,52 @@
+--- a/src/modules/evas/engines/gl_common/evas_gl_shader.c
++++ b/src/modules/evas/engines/gl_common/evas_gl_shader.c
+@@ -13,9 +13,9 @@
+ #define I(p) ((int)(intptr_t)(p))
+ 
+ #ifdef WORDS_BIGENDIAN
+-# define BASEFLAG SHADER_FLAG_DITHER | SHADER_FLAG_BIGENDIAN
++# define BASEFLAG SHADER_FLAG_BIGENDIAN
+ #else
+-# define BASEFLAG SHADER_FLAG_DITHER
++# define BASEFLAG 0
+ #endif
+ 
+ typedef enum {
+@@ -582,7 +582,8 @@
+    unsigned int baseflags = 0;
+ 
+    if (!shared) return NULL;
+-   if (_do_dither) baseflags |= BASEFLAG;
++   baseflags |= BASEFLAG;
++   if (_do_dither) baseflags |= SHADER_FLAG_DITHER;
+    // rect
+    li = eina_list_append(li, P(baseflags));
+ 
+@@ -705,12 +706,11 @@
+    if (getenv("EVAS_GL_RENDER_DISABLE_DITHER"))
+      _do_dither = EINA_FALSE;
+ 
+-   if (_do_dither)
+-     {
+-        autoload[0] |= BASEFLAG;
+-        autoload[1] |= BASEFLAG;
+-        autoload[2] |= BASEFLAG;
+-        autoload[3] |= BASEFLAG;
++   /* Endian decoding is mandatory even when optional dithering is disabled. */
++   for (i = 0; i < sizeof(autoload) / sizeof(autoload[0]); i++)
++     {
++        autoload[i] |= BASEFLAG;
++        if (_do_dither) autoload[i] |= SHADER_FLAG_DITHER;
+      }
+    shared->shaders_hash = eina_hash_int32_new(_shaders_hash_free_cb);
+    if (_evas_gl_common_shader_binary_init(shared))
+@@ -809,7 +809,8 @@
+    int nomul = 1, bgra = 0, k;
+    unsigned int flags = 0;
+ 
+-   if (_do_dither) flags |= BASEFLAG;
++   flags |= BASEFLAG;
++   if (_do_dither) flags |= SHADER_FLAG_DITHER;
+    // image downscale sampling
+    if (smooth && ((type == SHD_IMAGE) || (type == SHD_IMAGENATIVE)))
+      {

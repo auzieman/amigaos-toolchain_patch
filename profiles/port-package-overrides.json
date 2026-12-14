@@ -327,6 +327,10 @@
     "terminology": {
       "spec": "profiles/sbuild/terminology-app-20261119.json",
       "purpose": "One reviewed source patch and exact version shared by SPE executable and Architecture: all data"
+    },
+    "libsoup3": {
+      "build_profiles": "cross,nocheck,noinsttest",
+      "purpose": "Debian marks apache2/php/curl '<!nocheck> <!noinsttest>' (ORed restriction lists); nocheck alone keeps them. Same as glib2.0/dbus. Drops only libsoup-3.0-tests (profile=!noinsttest); runtime, dev, GIR and common outputs retained for WebKitGTK."
     }
   }
 }

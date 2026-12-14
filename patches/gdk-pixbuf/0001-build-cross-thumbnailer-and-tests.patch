@@ -1,0 +1,22 @@
+--- a/meson.build
++++ b/meson.build
+@@ -390,7 +390,7 @@
+ # i18n
+ subdir('po')
+ 
+-if not meson.is_cross_build()
++if meson.can_run_host_binaries()
+   if get_option('tests')
+     subdir('tests')
+   endif
+--- a/gdk-pixbuf/meson.build
++++ b/gdk-pixbuf/meson.build
+@@ -349,7 +349,7 @@
+   set_variable(bin_name.underscorify(), bin)
+ endforeach
+ 
+-if not meson.is_cross_build()
++if meson.can_run_host_binaries()
+   # The 'loaders.cache' used for testing, so we don't accidentally
+   # load the installed cache; we always build it by default
+   loaders_cache = custom_target('loaders.cache',

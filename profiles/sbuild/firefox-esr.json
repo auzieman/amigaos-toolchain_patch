@@ -1,0 +1,13 @@
+{
+  "package": "firefox-esr",
+  "source_patch": {
+    "path": "patches/firefox-esr/0001-powerpcspe-cross.patch",
+    "sha256": "452f8b277db021fd2a24e58d9ef7e79b0daf0c10f2a686178931654b78a44713",
+    "version": "153.6.0esr-1~deb13u1+spe9",
+    "changelog_entry": "Cross build for powerpcspe: native Rust/clang/node tooling, tabor-rust-web-spe-cross target std, GCC14 SPE C/C++ compilers, e500 Rust codegen. PPC32 XPTCall: IsIndirect() marshalling."
+  },
+  "quilt_patch_series": {
+    "path": "patches/firefox-esr/series.json",
+    "sha256": "a8188d86e177742744e3400e8d9a9170f0523042840e00c82eaaae0fba71a214"
+  }
+}

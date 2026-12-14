@@ -25,16 +25,43 @@ def dependency_references(value):
     return sorted(set(refs))
 
 
+def multiarch_conflicts(reasons):
+    conflicts = []
+    for reason in reasons:
+        conflict = reason.get('conflict', {})
+        first = conflict.get('pkg1', {})
+        second = conflict.get('pkg2', {})
+        name = first.get('package')
+        if (name and name == second.get('package')
+                and first.get('architecture') != second.get('architecture')):
+            conflicts.append({
+                'package': name,
+                'architectures': [first.get('architecture'), second.get('architecture')],
+                'versions': [first.get('version'), second.get('version')],
+            })
+    return conflicts
+
+
 def queue_views(receipt):
     waiting = []
     evaluation = []
     for item in receipt.get('role_holds', []):
         waiting.append({'package':item['package'],'action':'Correct mixed native/target Python roles or record a justified exception','evidence':item['issues']})
     for item in receipt.get('blocked', []):
+        reasons = item.get('reasons', [])
+        conflicts = multiarch_conflicts(reasons)
+        if conflicts:
+            action = 'Review build-tool roles and exact native/target package coinstallation before retry'
+        else:
+            action = 'Build/reconcile referenced producers; retry only after Debian solver reports ready'
         waiting.append({'package': item['package'],
-                        'requirements': dependency_references(item.get('reasons', [])),
-                        'action': 'Build/reconcile referenced producers; retry only after Debian solver reports ready',
-                        'evidence': item.get('reasons', [])})
+                        'requirements': dependency_references(reasons),
+                        'action': action,
+                        'evidence': reasons})
+        if conflicts:
+            evaluation.append({'package': item['package'],
+                               'failure_category': 'package-coinstallation',
+                               'conflicts': conflicts, 'evidence': reasons})
     for item in receipt.get('latest_items', receipt.get('items', [])):
         if item.get('status') == 'evaluation-required' or item.get('exit'):
             evaluation.append(dict(item))

@@ -1,0 +1,34 @@
+--- a/debian/control
++++ b/debian/control
+@@ -5,7 +5,7 @@
+ Build-Depends: debhelper-compat (= 13),
+                libefl-all-dev,
+                libgstreamer1.0-dev,
+-               libedje-bin:native,
++               libedje-bin,
+                pkgconf,
+                python3:native,
+                python3-fonttools:native
+--- a/debian/rules
++++ b/debian/rules
+@@ -1,6 +1,8 @@
+ #!/usr/bin/make -f
+ export DEB_BUILD_MAINT_OPTIONS = hardening=+all
+ include /usr/share/dpkg/default.mk
++include /usr/share/dpkg/buildtools.mk
++export PKG_CONFIG = $(DEB_HOST_GNU_TYPE)-pkg-config
+ 
+ %:
+ 	dh $@
+@@ -8,9 +9,9 @@
+ override_dh_auto_build:
+ 	mkdir -p output
+ 	$(CC) -std=gnu11 -Wall -Wextra $(CPPFLAGS) $(CFLAGS) \
+-	  $$(pkg-config --cflags elementary gstreamer-1.0 ecore-x) \
++	  $$($(PKG_CONFIG) --cflags elementary gstreamer-1.0 ecore-x) \
+ 	  src/ui/prototype.c -o output/ejamz $(LDFLAGS) \
+-	  $$(pkg-config --libs elementary gstreamer-1.0 ecore-x)
++	  $$($(PKG_CONFIG) --libs elementary gstreamer-1.0 ecore-x)
+ 	python3 -m fontTools.varLib.instancer assets/fonts/Doto-variable.ttf \
+ 	  wght=800 ROND=0 -o output/EJamzLCD.ttf
+ 	edje_cc -fd output -id assets/skins/blue-steel/assets src/ui/player.edc output/player.edj

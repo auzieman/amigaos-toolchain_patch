@@ -1,0 +1,24 @@
+--- a/debian/rules
++++ b/debian/rules
+@@ -22,8 +22,15 @@
+ %:
+ 	dh $@
+ 
++# SPE builders provide e500v2 binfmt for target build helpers.
++ifneq ($(DEB_BUILD_ARCH),$(DEB_HOST_ARCH))
++ifeq ($(DEB_HOST_ARCH),powerpcspe)
++SPE_MESON_CROSS = --cross-file $(CURDIR)/debian/meson-spe.ini
++endif
++endif
++
+ override_dh_auto_configure:
+-	dh_auto_configure -- \
++	dh_auto_configure -- $(SPE_MESON_CROSS) \
+ 		$(BUILD_DOCS) \
+ 		-Dauto_features=enabled \
+ 		-Dinstalled_tests=true \
+--- /dev/null
++++ b/debian/meson-spe.ini
+@@ -0,0 +1,2 @@
++[binaries]
++exe_wrapper = ['env']

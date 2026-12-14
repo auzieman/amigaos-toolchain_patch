@@ -1,0 +1,42 @@
+--- a/string/wordcopy.c
++++ b/string/wordcopy.c
+@@ -46,6 +46,33 @@
+ {
+   op_t a0, a1;
+ 
++
++#ifdef E500_WORDCOPY_PREFETCH
++  /* Copy one 32-byte cache line per iteration, prefetching eight lines
++     ahead.  Leave the tail to the generic loop.  Keep the hinted address
++     inside the source range, including for a copy ending at a guard page.  */
++  if (len >= 8192 / OPSIZ)
++    while (len > 64)
++      {
++        const op_t *src = (const op_t *) srcp;
++        op_t *dst = (op_t *) dstp;
++
++        __asm__ ("dcbt 0,%0" : : "r" (src + 64));
++        op_t w0 = src[0], w1 = src[1], w2 = src[2], w3 = src[3];
++        op_t w4 = src[4], w5 = src[5], w6 = src[6], w7 = src[7];
++        dst[0] = w0;
++        dst[1] = w1;
++        dst[2] = w2;
++        dst[3] = w3;
++        dst[4] = w4;
++        dst[5] = w5;
++        dst[6] = w6;
++        dst[7] = w7;
++        srcp += 8 * OPSIZ;
++        dstp += 8 * OPSIZ;
++        len -= 8;
++      }
++#endif
+   switch (len % 8)
+     {
+     case 2:
+--- /dev/null
++++ b/sysdeps/powerpc/powerpc32/e500/wordcopy.c
+@@ -0,0 +1,3 @@
++/* Use the e500 cache touch for aligned forward word copies.  */
++#define E500_WORDCOPY_PREFETCH 1
++#include <string/wordcopy.c>

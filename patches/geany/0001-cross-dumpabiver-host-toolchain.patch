@@ -1,0 +1,21 @@
+--- a/debian/rules
++++ b/debian/rules
+@@ -1,6 +1,9 @@
+ #!/usr/bin/make -f
+ 
+ include /usr/share/dpkg/architecture.mk
++# Tabor: dumpabiver reports the target ABI (t64 token), so build it with the
++# host compiler and pkg-config; cross runs use the builder's e500v2 binfmt.
++include /usr/share/dpkg/buildtools.mk
+ 
+ %:
+ 	dh $@ --with=autoreconf
+@@ -38,7 +41,7 @@
+ debian/dumpabiver: debian/dumpabiver.c
+ 	$(CC) -o $@ $< \
+ 		-Isrc -Isrc/tagmanager -Iscintilla/include \
+-		$(shell pkg-config --cflags --libs glib-2.0 gtk+-3.0 gthread-2.0) \
++		$(shell $(PKG_CONFIG) --cflags --libs glib-2.0 gtk+-3.0 gthread-2.0) \
+ 		-DGTK -DGEANY_PRIVATE
+ 
+ debian/debian-abi-helper: debian/dumpabiver

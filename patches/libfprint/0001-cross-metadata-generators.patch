@@ -1,0 +1,42 @@
+--- a/libfprint/meson.build
++++ b/libfprint/meson.build
+@@ -318,6 +318,12 @@
+     ]
+ )
+ 
++# The Debian cross worker executes target helpers through binfmt.
++helper_runner = []
++if meson.is_cross_build()
++    helper_runner = [find_program('env', native: true)]
++endif
++
+ udev_hwdb = executable('fprint-list-udev-hwdb',
+     'fprint-list-udev-hwdb.c',
+     dependencies: libfprint_private_dep,
+@@ -328,7 +334,7 @@
+     output: 'autosuspend.hwdb',
+     depend_files: drivers_sources,
+     capture: true,
+-    command: [ udev_hwdb ],
++    command: helper_runner + [ udev_hwdb ],
+     install: false,
+ )
+ 
+@@ -342,7 +348,7 @@
+     output: 'org.freedesktop.libfprint.metainfo.xml',
+     depend_files: drivers_sources,
+     capture: true,
+-    command: [ metainfo ],
++    command: helper_runner + [ metainfo ],
+     install: true,
+     install_dir: datadir / 'metainfo'
+ )
+@@ -358,7 +364,7 @@
+         output: '70-@0@.rules'.format(versioned_libname),
+         depend_files: drivers_sources,
+         capture: true,
+-        command: [ udev_rules ],
++        command: helper_runner + [ udev_rules ],
+         install: true,
+         install_dir: udev_rules_dir,
+     )

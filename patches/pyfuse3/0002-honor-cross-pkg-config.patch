@@ -1,0 +1,24 @@
+--- a/setup.py
++++ b/setup.py
+@@ -144,10 +144,10 @@
+     '''Frontend to ``pkg-config``'''
+ 
+     if min_ver:
+-        cmd = ['pkg-config', pkg, '--atleast-version', min_ver ]
++        cmd = [os.environ.get('PKG_CONFIG', 'pkg-config'), pkg, '--atleast-version', min_ver ]
+ 
+         if subprocess.call(cmd) != 0:
+-            cmd = ['pkg-config', '--modversion', pkg ]
++            cmd = [os.environ.get('PKG_CONFIG', 'pkg-config'), '--modversion', pkg ]
+             proc = subprocess.Popen(cmd, stdout=subprocess.PIPE)
+             version = proc.communicate()[0].strip()
+             if not version:
+@@ -156,7 +156,7 @@
+                 raise SystemExit('%s version too old (found: %s, required: %s)'
+                                  % (pkg, version, min_ver))
+ 
+-    cmd = ['pkg-config', pkg ]
++    cmd = [os.environ.get('PKG_CONFIG', 'pkg-config'), pkg ]
+     if cflags:
+         cmd.append('--cflags')
+     if ldflags:

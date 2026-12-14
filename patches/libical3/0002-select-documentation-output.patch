@@ -1,0 +1,12 @@
+--- a/debian/rules
++++ b/debian/rules
+@@ -7,7 +7,8 @@
+ %:
+ 	dh $@ --with gir --buildsystem=cmake --no-parallel
+ 
+-CONFIGURE_FLAGS = -DGOBJECT_INTROSPECTION=true -DICAL_GLIB_VAPI=true
++CONFIGURE_FLAGS = -DGOBJECT_INTROSPECTION=true -DICAL_GLIB_VAPI=true \
++  -DICAL_BUILD_DOCS=$(if $(filter libical-doc,$(shell dh_listpackages)),ON,OFF)
+ 
+ override_dh_auto_configure:
+ ifeq ($(DEB_BUILD_ARCH),$(DEB_HOST_ARCH))

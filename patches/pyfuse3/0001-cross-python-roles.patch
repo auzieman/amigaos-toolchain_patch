@@ -1,0 +1,39 @@
+--- a/debian/control
++++ b/debian/control
+@@ -4,19 +4,20 @@
+ Maintainer: Debian Python Team <team+python@tracker.debian.org>
+ Uploaders: Nikolaus Rath <Nikolaus@rath.org>,
+            Francesco Paolo Lovergine <frankie@debian.org>
+-Build-Depends: cython3,
++Build-Depends: cython3:native,
+                debhelper-compat (= 13),
+                dh-python,
+                fuse3,
+                libattr1-dev,
+                libfuse3-dev,
+                pkgconf,
+-               python3-all-dev,
++               python3-all-dev:native,
++               libpython3-all-dev,
+                python3-doc <!nodoc>,
+-               python3-pytest,
++               python3-pytest:native,
+                python3-setuptools,
+-               python3-sphinx,
+-               python3-trio (>= 0.15),
++               python3-sphinx:native,
++               python3-trio:native (>= 0.15),
+                python-trio-doc <!nodoc>
+ Standards-Version: 4.7.0
+ Rules-Requires-Root: no
+--- a/debian/rules
++++ b/debian/rules
+@@ -1,5 +1,8 @@
+ #!/usr/bin/make -f
+ # -*- makefile -*-
++
++include /usr/share/dpkg/architecture.mk
++export PKG_CONFIG = $(DEB_HOST_GNU_TYPE)-pkg-config
+ 
+ export DH_VERBOSE=1
+ export PYBUILD_NAME=pyfuse3

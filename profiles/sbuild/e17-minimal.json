@@ -1,10 +1,10 @@
 {
   "package": "e17",
   "source_patch": {
-    "path": "patches/e17/0004-software-x11-minimal-profile.patch",
-    "sha256": "1af3e5580c5cab22c9a08718ca4ea12b1856e9cfbd9c8f17eb5ba2908a63c28a",
-    "version": "0.27.1-1+spe6",
-    "changelog_entry": "Install pixman headers and omit unavailable audio, battery, gesture and Wayland files in the minimal X11 desktop."
+    "path": "patches/e17/0006-software-x11-minimal-profile-pulse.patch",
+    "sha256": "f78c3f5725e91c0110ef1710ccfd817c74879695cd239c63c91372e2a32f1507",
+    "version": "0.27.1-1+spe7",
+    "changelog_entry": "Build the mixer (module and emixer) PulseAudio backend: build-depend on libpulse-dev, which Debian receives through libefl-all-dev but our audio-less EFL does not carry."
   },
   "quilt_patch_series": {
     "path": "patches/e17/series.json",

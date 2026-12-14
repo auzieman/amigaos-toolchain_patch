@@ -1,0 +1,47 @@
+Subject: radeonsi: read UVD ENC and VCE feedback as little endian
+
+Firmware returns feedback words in device byte order. Decode them before
+interpreting the status or computing the produced bitstream size.
+
+--- a/src/gallium/drivers/radeonsi/radeon_uvd_enc.c
++++ b/src/gallium/drivers/radeonsi/radeon_uvd_enc.c
+@@ -11,6 +11,7 @@
+ #include "pipe/p_video_codec.h"
+ #include "radeon_video.h"
+ #include "radeonsi/si_pipe.h"
++#include "util/u_math.h"
+ #include "util/u_memory.h"
+ #include "util/u_video.h"
+ #include "vl/vl_video_buffer.h"
+@@ -321,8 +322,8 @@
+    radeon_uvd_enc_feedback_t *fb_data = (radeon_uvd_enc_feedback_t *)enc->ws->buffer_map(
+       enc->ws, fb->res->buf, &enc->cs, PIPE_MAP_READ_WRITE | RADEON_MAP_TEMPORARY);
+ 
+-   if (!fb_data->status)
+-      *size = fb_data->bitstream_size;
++   if (!util_le32_to_cpu(fb_data->status))
++      *size = util_le32_to_cpu(fb_data->bitstream_size);
+    else
+       *size = 0;
+ 
+--- a/src/gallium/drivers/radeonsi/radeon_vce.c
++++ b/src/gallium/drivers/radeonsi/radeon_vce.c
+@@ -11,6 +11,7 @@
+ #include "pipe/p_video_codec.h"
+ #include "radeon_video.h"
+ #include "radeonsi/si_pipe.h"
++#include "util/u_math.h"
+ #include "util/u_memory.h"
+ #include "util/u_video.h"
+ #include "vl/vl_video_buffer.h"
+@@ -301,8 +302,8 @@
+    uint32_t *ptr = enc->ws->buffer_map(enc->ws, fb->res->buf, &enc->cs,
+                                        PIPE_MAP_READ_WRITE | RADEON_MAP_TEMPORARY);
+ 
+-   if (ptr[1]) {
+-      *size = ptr[4] - ptr[9];
++   if (util_le32_to_cpu(ptr[1])) {
++      *size = util_le32_to_cpu(ptr[4]) - util_le32_to_cpu(ptr[9]);
+    } else {
+       *size = 0;
+    }

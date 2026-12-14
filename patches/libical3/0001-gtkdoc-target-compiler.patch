@@ -1,0 +1,20 @@
+--- a/cmake/modules/GtkDoc.cmake
++++ b/cmake/modules/GtkDoc.cmake
+@@ -156,6 +156,8 @@
+       ${_srcdirs}
+ 
+     COMMAND ${CMAKE_COMMAND} -E chdir "${CMAKE_CURRENT_BINARY_DIR}" ${_scangobj_prefix} ${GTKDOC_SCANGOBJ}
++      --cc=${CMAKE_C_COMPILER}
++      --ld=${CMAKE_C_COMPILER}
+       --module=${_module}
+       --cflags=${_scangobj_cflags}
+       --ldflags=${_scangobj_ldflags}
+@@ -216,6 +218,8 @@
+       ${_srcdirs}
+ 
+     COMMAND ${CMAKE_COMMAND} -E chdir "${CMAKE_CURRENT_BINARY_DIR}" ${_scangobj_prefix} ${GTKDOC_SCANGOBJ}
++      --cc=${CMAKE_C_COMPILER}
++      --ld=${CMAKE_C_COMPILER}
+       --module=${_module}
+       ${_scangobj_cflags}
+       ${_scangobj_ldflags}

@@ -1,0 +1,11 @@
+{
+  "source": "Debian gdk-pixbuf 2.42.12+dfsg-4+deb13u1 after supplied patches",
+  "version": "2.42.12+dfsg-4+deb13u1",
+  "scope": "Build the thumbnailer, loader cache and installed tests when Meson can execute target helpers. On powerpcspe, use the existing e500v2 binfmt path via a Meson exe wrapper. Keep Debian\u2019s full binary package set and nocheck behavior.",
+  "patches": [
+    {
+      "path": "patches/gdk-pixbuf/0001-build-cross-thumbnailer-and-tests.patch",
+      "sha256": "c882d54c4b81ce4b7df54e4934f54c962a9474aca99abcc755ca901dd45eb3f3"
+    }
+  ]
+}

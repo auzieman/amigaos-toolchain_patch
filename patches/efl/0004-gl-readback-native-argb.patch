@@ -1,0 +1,20 @@
+--- a/src/modules/evas/engines/gl_common/evas_gl_context.c
++++ b/src/modules/evas/engines/gl_common/evas_gl_context.c
+@@ -4756,10 +4756,13 @@
+            int idx1 = (j * gc->w) + i;
+            int idx2 = ((gc->h - 1) - j) * gc->w + i;
+ 
+-           d = data1[idx1];
+-           data2[idx2] = ((d & 0x000000ff) << 16) +
+-              ((d & 0x00ff0000) >> 16)  +
+-              ((d & 0xff00ff00));
++           /* GL_RGBA/GL_UNSIGNED_BYTE returns byte components; Evas needs
++             * native DATA32 ARGB words on either host endian.
++             */
++            const unsigned char *pixel = (const unsigned char *)&data1[idx1];
++            d = ((DATA32)pixel[3] << 24) | ((DATA32)pixel[0] << 16) |
++                ((DATA32)pixel[1] << 8) | (DATA32)pixel[2];
++            data2[idx2] = d;
+         }
+ 
+    evas_common_convert_argb_premul(data2, gc->w * gc->h);

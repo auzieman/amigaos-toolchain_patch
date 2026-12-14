@@ -1,0 +1,11 @@
+{
+  "source": "Debian accountsservice 23.13.9-7 after its supplied patches",
+  "version": "23.13.9-7",
+  "scope": "Use the target header macro directly for PATH_WTMP. The configure-time program only printed a value that was discarded.",
+  "patches": [
+    {
+      "path": "patches/accountsservice/0001-wtmp-header-probe.patch",
+      "sha256": "700e88db78c69ded0c01945d9ec793185ad7705720b833469c0a375067a0edb2"
+    }
+  ]
+}

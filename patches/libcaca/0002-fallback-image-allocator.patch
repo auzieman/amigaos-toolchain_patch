@@ -1,0 +1,32 @@
+--- a/src/common-image.c
++++ b/src/common-image.c
+@@ -29,6 +29,12 @@
+ static unsigned int u32fread(caca_file_t *);
+ static unsigned int u16fread(caca_file_t *);
+ static unsigned int u8fread(caca_file_t *);
++static void *alloc_image_pixels(size_t width, size_t height, size_t depth)
++{
++    if (!width || !height || !depth || SIZE_MAX / width / height < depth)
++        return NULL;
++    return calloc(width * height, depth);
++}
+ #endif
+ 
+ struct image * load_image(char const * name)
+@@ -161,7 +167,7 @@
+     uint32_t depth = (bpp + 7) / 8;
+ 
+     /* Allocate the pixel buffer */
+-    im->pixels = _caca_alloc2d(im->w, im->h, depth);
++    im->pixels = alloc_image_pixels(im->w, im->h, depth);
+     if (!im->pixels)
+     {
+         caca_file_close(f);
+@@ -169,7 +175,6 @@
+         return NULL;
+     }
+ 
+-    memset(im->pixels, 0, im->w * im->h * depth);
+ 
+     /* Read the bitmap data */
+     for (size_t y = im->h; y--; )
